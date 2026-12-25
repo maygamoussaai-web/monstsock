@@ -23,6 +23,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           bakery_id: string
@@ -54,6 +55,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -70,6 +72,7 @@ export type Database = {
           is_primary: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           is_primary?: boolean
@@ -87,6 +90,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           value: string
@@ -108,6 +112,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -141,6 +146,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -180,6 +186,7 @@ export type Database = {
           role: Database["public"]["Enums"]["bakery_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -216,6 +223,7 @@ export type Database = {
           raw_material_id: string
           unit_cost: number
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           batch_id: string
@@ -267,6 +275,7 @@ export type Database = {
           quantity_produced: number
           unit_material_cost: number
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           batch_id: string
@@ -316,6 +325,7 @@ export type Database = {
           raw_material_id: string
           template_id: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -364,6 +374,7 @@ export type Database = {
           product_id: string
           template_id: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           id?: string
@@ -411,6 +422,7 @@ export type Database = {
           notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -452,6 +464,7 @@ export type Database = {
           total_material_cost: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           completed_at?: string | null
@@ -509,6 +522,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string | null
@@ -544,6 +558,7 @@ export type Database = {
           reason: string | null
           source_sale_item_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string | null
@@ -593,6 +608,7 @@ export type Database = {
           client_ref: string
           created_at: string
         }
+        ComputedFields: never
         Insert: {
           client_ref: string
           created_at?: string
@@ -612,6 +628,7 @@ export type Database = {
           quantity_per_unit: number | null
           raw_material_id: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -667,6 +684,7 @@ export type Database = {
           unit: Database["public"]["Enums"]["product_unit"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -715,6 +733,7 @@ export type Database = {
           p256dh: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth_key: string
           bakery_id: string
@@ -756,6 +775,7 @@ export type Database = {
           total_price: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -808,6 +828,7 @@ export type Database = {
           raw_material_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -861,6 +882,7 @@ export type Database = {
           unit: Database["public"]["Enums"]["material_unit"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avg_cost?: number
           bakery_id: string
@@ -928,6 +950,7 @@ export type Database = {
           unsold_quantity: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           closing_stock?: number
@@ -1005,6 +1028,7 @@ export type Database = {
           total_revenue: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           closed_at?: string | null
@@ -1057,6 +1081,7 @@ export type Database = {
           ref_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bakery_id: string
           created_at?: string
@@ -1123,6 +1148,7 @@ export type Database = {
           user_id: string
           whatsapp_contact: string | null
         }
+        ComputedFields: never
         Insert: {
           bakery_id?: string | null
           created_at?: string | null
@@ -1176,6 +1202,7 @@ export type Database = {
           used_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           email: string
           used_at?: string
@@ -1222,7 +1249,7 @@ export type Database = {
         }[]
       }
       admin_list_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           bakery_id: string
           bakery_name: string
@@ -1259,7 +1286,10 @@ export type Database = {
         Returns: string
       }
       claim_client_ref: { Args: { _ref: string }; Returns: boolean }
-      cleanup_old_client_refs: { Args: never; Returns: undefined }
+      cleanup_old_client_refs: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       close_sales_session: {
         Args: { _client_ref?: string; _session_id: string }
         Returns: undefined
@@ -1268,7 +1298,7 @@ export type Database = {
         Args: { _bakery_id: string }
         Returns: string
       }
-      current_bakery_id: { Args: never; Returns: string }
+      current_bakery_id: { Args: Record<PropertyKey, never>; Returns: string }
       get_invitation_preview: {
         Args: { _token: string }
         Returns: {
@@ -1277,7 +1307,7 @@ export type Database = {
           valid: boolean
         }[]
       }
-      get_user_bakery_id: { Args: never; Returns: string }
+      get_user_bakery_id: { Args: Record<PropertyKey, never>; Returns: string }
       has_bakery_access: { Args: { _bakery_id: string }; Returns: boolean }
       internal_send_push: {
         Args: {
@@ -1370,7 +1400,7 @@ export type Database = {
         Args: { p_body: string; p_title: string; p_url: string }
         Returns: undefined
       }
-      send_test_push: { Args: never; Returns: undefined }
+      send_test_push: { Args: Record<PropertyKey, never>; Returns: undefined }
       subscription_active: { Args: { _bakery_id: string }; Returns: boolean }
       transfer_bakery_ownership: {
         Args: { _bakery_id: string; _new_owner_id: string }
