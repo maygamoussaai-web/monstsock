@@ -237,14 +237,14 @@ function AuthPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-                <Field label="Votre adresse e-mail"><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="auth-input mt-1" placeholder="vous@boulangerie.fr" /></Field>
+                <Field label="Votre adresse e-mail" htmlFor="recovery-email"><input id="recovery-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="auth-input mt-1" placeholder="vous@boulangerie.fr" /></Field>
                 <SubmitButton loading={loading} label="Envoyer le lien" />
               </form>
             ))}
 
             {mode === "reset" && (
               <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-                <div><label className="text-xs font-medium text-muted-foreground">Nouveau mot de passe</label><div className="relative mt-1"><input type={showNewPwd ? "text" : "password"} required minLength={8} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="auth-input pr-11" placeholder="••••••••" /><EyeToggle show={showNewPwd} onToggle={() => setShowNewPwd((v) => !v)} /></div></div>
+                <div><label htmlFor="new-password" className="text-xs font-medium text-muted-foreground">Nouveau mot de passe</label><div className="relative mt-1"><input id="new-password" type={showNewPwd ? "text" : "password"} required minLength={8} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="auth-input pr-11" placeholder="••••••••" /><EyeToggle show={showNewPwd} onToggle={() => setShowNewPwd((v) => !v)} /></div></div>
                 <SubmitButton loading={loading} label="Enregistrer le nouveau mot de passe" />
               </form>
             )}
@@ -252,14 +252,14 @@ function AuthPage() {
             {(mode === "signin" || mode === "signup") && (
               <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                 {mode === "signup" && <>
-                  <Field label="Votre nom complet"><input type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="auth-input mt-1" placeholder="Aïcha Traoré" /></Field>
-                  <Field label="Nom de la boulangerie"><input type="text" required value={bakeryName} onChange={(e) => setBakeryName(e.target.value)} className="auth-input mt-1" placeholder="Ma Boulangerie" /></Field>
-                  <Field label="Téléphone du gérant"><div className="mt-1 grid grid-cols-[8.5rem_1fr] gap-2"><select value={countryCode} onChange={(e) => setCC(e.target.value)} className="auth-input px-2">{COUNTRY_CODES.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}</select><input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="auth-input min-w-0" placeholder="70 00 00 00" /></div></Field>
-                  {signupPath === "code" && <Field label="Code d'inscription"><input type="text" required value={invCode} onChange={(e) => setInvCode(e.target.value.trim())} className="auth-input mt-1 uppercase tracking-widest" placeholder="XXXXXX" /><p className="mt-1.5 text-[11px] text-muted-foreground">Pas de code ? <button type="button" onClick={() => setSignupPath("trial")} className="font-medium text-accent underline underline-offset-2">Essayez gratuitement pendant 7 jours</button></p></Field>}
+                  <Field label="Votre nom complet" htmlFor="full-name"><input id="full-name" type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="auth-input mt-1" placeholder="Aïcha Traoré" /></Field>
+                  <Field label="Nom de la boulangerie" htmlFor="bakery-name"><input id="bakery-name" type="text" required value={bakeryName} onChange={(e) => setBakeryName(e.target.value)} className="auth-input mt-1" placeholder="Ma Boulangerie" /></Field>
+                  <Field label="Téléphone du gérant" htmlFor="phone"><div className="mt-1 grid grid-cols-[8.5rem_1fr] gap-2"><select aria-label="Indicatif téléphonique" value={countryCode} onChange={(e) => setCC(e.target.value)} className="auth-input px-2">{COUNTRY_CODES.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}</select><input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="auth-input min-w-0" placeholder="70 00 00 00" /></div></Field>
+                  {signupPath === "code" && <Field label="Code d'inscription" htmlFor="invitation-code"><input id="invitation-code" type="text" required value={invCode} onChange={(e) => setInvCode(e.target.value.trim())} className="auth-input mt-1 uppercase tracking-widest" placeholder="XXXXXX" /><p className="mt-1.5 text-[11px] text-muted-foreground">Pas de code ? <button type="button" onClick={() => setSignupPath("trial")} className="font-medium text-accent underline underline-offset-2">Essayez gratuitement pendant 7 jours</button></p></Field>}
                   <a href={WA_LINK} target="_blank" rel="noreferrer" className="btn-press flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-3 text-xs font-semibold transition-colors hover:bg-secondary"><WhatsAppIcon /> Échanger avec nous sur WhatsApp</a>
                 </>}
-                <Field label="Adresse e-mail"><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="auth-input mt-1" placeholder="vous@boulangerie.fr" /></Field>
-                <div><div className="flex items-center justify-between"><label className="text-xs font-medium text-muted-foreground">Mot de passe</label>{mode === "signin" && <button type="button" onClick={() => setMode("forgot")} className="text-[11px] font-medium text-accent hover:underline">Mot de passe oublié ?</button>}</div><div className="relative mt-1"><input type={showPwd ? "text" : "password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="auth-input pr-11" placeholder="••••••••" /><EyeToggle show={showPwd} onToggle={() => setShowPwd((v) => !v)} /></div></div>
+                <Field label="Adresse e-mail" htmlFor="email"><input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="auth-input mt-1" placeholder="vous@boulangerie.fr" /></Field>
+                <div><div className="flex items-center justify-between"><label htmlFor="password" className="text-xs font-medium text-muted-foreground">Mot de passe</label>{mode === "signin" && <button type="button" onClick={() => setMode("forgot")} className="text-[11px] font-medium text-accent hover:underline">Mot de passe oublié ?</button>}</div><div className="relative mt-1"><input id="password" type={showPwd ? "text" : "password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="auth-input pr-11" placeholder="••••••••" /><EyeToggle show={showPwd} onToggle={() => setShowPwd((v) => !v)} /></div></div>
                 <SubmitButton loading={loading} label={mode === "signin" ? "Accéder à ma boulangerie" : signupPath === "trial" ? "Démarrer mon essai gratuit" : "Créer mon espace"} />
                 {mode === "signup" && signupPath === "trial" && <p className="text-center text-[11px] text-muted-foreground">Sans carte bancaire. Un seul essai gratuit par boulangerie.</p>}
               </form>
@@ -274,8 +274,8 @@ function AuthPage() {
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div><label className="text-xs text-muted-foreground">{label}</label>{children}</div>;
+function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
+  return <div><label htmlFor={htmlFor} className="text-xs text-muted-foreground">{label}</label>{children}</div>;
 }
 
 function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
@@ -290,7 +290,7 @@ function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
 
 function EyeToggle({ show, onToggle }: { show: boolean; onToggle: () => void }) {
   return (
-    <button type="button" onClick={onToggle} tabIndex={-1}
+    <button type="button" onClick={onToggle}
       aria-label={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}
       className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground transition-colors">
       {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

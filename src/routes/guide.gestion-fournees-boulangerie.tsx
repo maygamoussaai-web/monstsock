@@ -3,11 +3,12 @@ import { ArrowRight, Wheat, Clock, Flame, ClipboardList, AlertTriangle } from "l
 
 export const Route = createFileRoute("/guide/gestion-fournees-boulangerie")({ 
   head: () => ({
+    links: [{ rel: "canonical", href: "https://monstock-mali.netlify.app/guide/gestion-fournees-boulangerie" }],
     meta: [
       { title: "Gestion des fournées en boulangerie : planification et suivi — MonStock" },
       { name: "description", content: "Comment planifier, suivre et optimiser vos fournées en boulangerie ? Modèles, consommation matières, coûts de production : le guide complet." },
       { name: "robots", content: "index, follow" },
-      { tagName: "link", rel: "canonical", href: "https://monstock-mali.netlify.app/guide/gestion-fournees-boulangerie" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:title", content: "Gestion des fournées en boulangerie : planification et suivi" },
       { property: "og:description", content: "Planifiez, suivez et optimisez vos fournées pour réduire les coûts et améliorer votre rentabilité." },
       { property: "og:url", content: "https://monstock-mali.netlify.app/guide/gestion-fournees-boulangerie" },
@@ -158,11 +159,11 @@ function GuideGestionFournees() {
               La production réelle est rarement identique à la production prévue. Suivre les écarts permet de détecter les problèmes récurrents.
             </p>
             <div className="mt-4 space-y-3">
-              {[
+              {([
                 [AlertTriangle, "Pièces défectueuses", "Pains mal levés, brûlés ou cassés. À enregistrer comme perte pour avoir des chiffres justes."],
                 [AlertTriangle, "Surconsommation de matières", "Si une fournée consomme 15 % de farine de plus que prévu, la recette ou le grammage doit être revu."],
                 [AlertTriangle, "Invendus en fin de journée", "Les produits non vendus réduisent la marge réelle. Ajustez les quantités produites par période."],
-              ].map(([Icon, titre, texte]) => (
+              ] as const).map(([Icon, titre, texte]) => (
                 <div key={titre} className="flex gap-4 rounded-xl border border-border bg-card p-4">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-destructive/10 text-destructive">
                     <Icon className="h-4 w-4" />

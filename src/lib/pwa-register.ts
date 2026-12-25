@@ -30,12 +30,15 @@ export function registerServiceWorker() {
     return;
   }
 
-  window.addEventListener("load", () => {
+  const register = () => {
     navigator.serviceWorker.register("/push-sw.js").catch(() => {
       // Échec silencieux : l'app doit continuer à fonctionner normalement même
       // si le service worker ne peut pas s'installer.
     });
-  });
+  };
+  // Cache restoration can finish after `load` has already fired.
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register, { once: true });
 }
 
 export function ensureNoStaleServiceWorker() {

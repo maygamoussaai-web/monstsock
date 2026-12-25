@@ -3,11 +3,12 @@ import { ArrowRight, Wheat, TrendingUp, TrendingDown, Calculator, PieChart } fro
 
 export const Route = createFileRoute("/guide/calculer-marge-boulangerie")({ 
   head: () => ({
+    links: [{ rel: "canonical", href: "https://monstock-mali.netlify.app/guide/calculer-marge-boulangerie" }],
     meta: [
       { title: "Comment calculer la marge de votre boulangerie — MonStock" },
       { name: "description", content: "Marge brute, marge nette, seuil de rentabilité : apprenez à calculer et piloter la rentabilité de votre boulangerie artisanale étape par étape." },
       { name: "robots", content: "index, follow" },
-      { tagName: "link", rel: "canonical", href: "https://monstock-mali.netlify.app/guide/calculer-marge-boulangerie" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:title", content: "Comment calculer la marge de votre boulangerie — MonStock" },
       { property: "og:description", content: "Marge brute, marge nette, seuil de rentabilité : pilotez la rentabilité de votre boulangerie." },
       { property: "og:url", content: "https://monstock-mali.netlify.app/guide/calculer-marge-boulangerie" },
@@ -174,12 +175,12 @@ function GuideMargeCalcul() {
           <section>
             <h2 className="font-display text-2xl">5. Comment améliorer votre marge</h2>
             <div className="mt-4 space-y-3">
-              {[
+              {([
                 [TrendingUp, "Négocier les prix fournisseurs", "Une réduction de 5 % sur la farine peut représenter plusieurs dizaines de milliers de francs par an."],
                 [TrendingDown, "Réduire les pertes", "Chaque pain invendu ou raté est une perte directe. Suivre et analyser les pertes permet d'ajuster la production."],
                 [Calculator, "Revoir les prix de vente", "Si votre marge sur un produit est inférieure à 55 %, soit vous augmentez le prix, soit vous reformulez la recette."],
                 [PieChart, "Mettre en avant les produits rentables", "Boostez les ventes de vos produits à forte marge en les positionnant mieux en vitrine."],
-              ].map(([Icon, titre, texte]) => (
+              ] as const).map(([Icon, titre, texte]) => (
                 <div key={titre} className="flex gap-4 rounded-xl border border-border bg-card p-4">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-secondary text-accent">
                     <Icon className="h-4 w-4" />

@@ -24,6 +24,9 @@ import { Route as AuthenticatedRawMaterialsRouteImport } from './routes/_authent
 import { Route as AuthenticatedSalesRouteImport } from './routes/_authenticated/sales'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as AuthenticatedSyncRouteImport } from './routes/_authenticated/sync'
+import { Route as GuideCalculerMargeBoulangerieRouteImport } from './routes/guide.calculer-marge-boulangerie'
+import { Route as GuideGestionFourneesBoulangerieRouteImport } from './routes/guide.gestion-fournees-boulangerie'
+import { Route as GuideGestionStockBoulangerieRouteImport } from './routes/guide.gestion-stock-boulangerie'
 import { Route as JoinTokenRouteImport } from './routes/join.$token'
 
 const IndexRoute = IndexRouteImport.update({
@@ -102,6 +105,24 @@ const AuthenticatedSyncRoute = AuthenticatedSyncRouteImport.update({
   path: '/sync',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const GuideCalculerMargeBoulangerieRoute =
+  GuideCalculerMargeBoulangerieRouteImport.update({
+    id: '/guide/calculer-marge-boulangerie',
+    path: '/guide/calculer-marge-boulangerie',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuideGestionFourneesBoulangerieRoute =
+  GuideGestionFourneesBoulangerieRouteImport.update({
+    id: '/guide/gestion-fournees-boulangerie',
+    path: '/guide/gestion-fournees-boulangerie',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuideGestionStockBoulangerieRoute =
+  GuideGestionStockBoulangerieRouteImport.update({
+    id: '/guide/gestion-stock-boulangerie',
+    path: '/guide/gestion-stock-boulangerie',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const JoinTokenRoute = JoinTokenRouteImport.update({
   id: '/join/$token',
   path: '/join/$token',
@@ -123,6 +144,9 @@ export interface FileRoutesByFullPath {
   '/sales': typeof AuthenticatedSalesRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/sync': typeof AuthenticatedSyncRoute
+  '/guide/calculer-marge-boulangerie': typeof GuideCalculerMargeBoulangerieRoute
+  '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
+  '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
   '/join/$token': typeof JoinTokenRoute
 }
 export interface FileRoutesByTo {
@@ -140,6 +164,9 @@ export interface FileRoutesByTo {
   '/sales': typeof AuthenticatedSalesRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/sync': typeof AuthenticatedSyncRoute
+  '/guide/calculer-marge-boulangerie': typeof GuideCalculerMargeBoulangerieRoute
+  '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
+  '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
   '/join/$token': typeof JoinTokenRoute
 }
 export interface FileRoutesById {
@@ -159,6 +186,9 @@ export interface FileRoutesById {
   '/_authenticated/sales': typeof AuthenticatedSalesRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/_authenticated/sync': typeof AuthenticatedSyncRoute
+  '/guide/calculer-marge-boulangerie': typeof GuideCalculerMargeBoulangerieRoute
+  '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
+  '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
   '/join/$token': typeof JoinTokenRoute
 }
 export interface FileRouteTypes {
@@ -178,6 +208,9 @@ export interface FileRouteTypes {
     | '/sales'
     | '/staff'
     | '/sync'
+    | '/guide/calculer-marge-boulangerie'
+    | '/guide/gestion-fournees-boulangerie'
+    | '/guide/gestion-stock-boulangerie'
     | '/join/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -195,6 +228,9 @@ export interface FileRouteTypes {
     | '/sales'
     | '/staff'
     | '/sync'
+    | '/guide/calculer-marge-boulangerie'
+    | '/guide/gestion-fournees-boulangerie'
+    | '/guide/gestion-stock-boulangerie'
     | '/join/$token'
   id:
     | '__root__'
@@ -213,6 +249,9 @@ export interface FileRouteTypes {
     | '/_authenticated/sales'
     | '/_authenticated/staff'
     | '/_authenticated/sync'
+    | '/guide/calculer-marge-boulangerie'
+    | '/guide/gestion-fournees-boulangerie'
+    | '/guide/gestion-stock-boulangerie'
     | '/join/$token'
   fileRoutesById: FileRoutesById
 }
@@ -220,6 +259,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  GuideCalculerMargeBoulangerieRoute: typeof GuideCalculerMargeBoulangerieRoute
+  GuideGestionFourneesBoulangerieRoute: typeof GuideGestionFourneesBoulangerieRoute
+  GuideGestionStockBoulangerieRoute: typeof GuideGestionStockBoulangerieRoute
   JoinTokenRoute: typeof JoinTokenRoute
 }
 
@@ -330,6 +372,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSyncRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/guide/calculer-marge-boulangerie': {
+      id: '/guide/calculer-marge-boulangerie'
+      path: '/guide/calculer-marge-boulangerie'
+      fullPath: '/guide/calculer-marge-boulangerie'
+      preLoaderRoute: typeof GuideCalculerMargeBoulangerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide/gestion-fournees-boulangerie': {
+      id: '/guide/gestion-fournees-boulangerie'
+      path: '/guide/gestion-fournees-boulangerie'
+      fullPath: '/guide/gestion-fournees-boulangerie'
+      preLoaderRoute: typeof GuideGestionFourneesBoulangerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide/gestion-stock-boulangerie': {
+      id: '/guide/gestion-stock-boulangerie'
+      path: '/guide/gestion-stock-boulangerie'
+      fullPath: '/guide/gestion-stock-boulangerie'
+      preLoaderRoute: typeof GuideGestionStockBoulangerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/join/$token': {
       id: '/join/$token'
       path: '/join/$token'
@@ -377,6 +440,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  GuideCalculerMargeBoulangerieRoute: GuideCalculerMargeBoulangerieRoute,
+  GuideGestionFourneesBoulangerieRoute: GuideGestionFourneesBoulangerieRoute,
+  GuideGestionStockBoulangerieRoute: GuideGestionStockBoulangerieRoute,
   JoinTokenRoute: JoinTokenRoute,
 }
 export const routeTree = rootRouteImport

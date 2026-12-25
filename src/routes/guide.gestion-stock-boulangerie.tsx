@@ -3,11 +3,12 @@ import { ArrowRight, Wheat, CheckCircle2, AlertTriangle, TrendingUp, Package, Ba
 
 export const Route = createFileRoute("/guide/gestion-stock-boulangerie")({ 
   head: () => ({
+    links: [{ rel: "canonical", href: "https://monstock-mali.netlify.app/guide/gestion-stock-boulangerie" }],
     meta: [
       { title: "Gestion de stock boulangerie : le guide complet 2026 — MonStock" },
       { name: "description", content: "Comment gérer efficacement le stock d'une boulangerie artisanale ? Matières premières, seuils d'alerte, coût moyen pondéré : tout ce qu'il faut savoir." },
       { name: "robots", content: "index, follow" },
-      { tagName: "link", rel: "canonical", href: "https://monstock-mali.netlify.app/guide/gestion-stock-boulangerie" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:title", content: "Gestion de stock boulangerie : le guide complet 2026" },
       { property: "og:description", content: "Matières premières, seuils d'alerte, coût moyen : gérez le stock de votre boulangerie comme un professionnel." },
       { property: "og:url", content: "https://monstock-mali.netlify.app/guide/gestion-stock-boulangerie" },

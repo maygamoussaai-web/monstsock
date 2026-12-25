@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Netlify hosting: when `NETLIFY=true`, `vite.config.ts` disables Nitro and uses `@netlify/vite-plugin-tanstack-start` (publish `dist/client`); Lovable builds keep Nitro — never enable both at once.
+- Load the Netlify adapter only inside the Netlify condition; its Node runtime must not execute in Lovable's preview config loader.
