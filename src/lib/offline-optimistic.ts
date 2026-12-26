@@ -62,7 +62,7 @@ function upsertInExactList(
 export function applyOptimistic(qc: QueryClient, kind: QueuedActionKind, payload: Row) {
   switch (kind) {
     case "bakery.update":
-      qc.setQueryData(["bakery"], (old: any) => (old ? { ...old, ...payload.patch } : old));
+      qc.setQueriesData({ queryKey: ["bakery", payload.id] }, (old: any) => (old ? { ...old, ...payload.patch } : old));
       break;
 
     case "raw_material.create":

@@ -28,7 +28,17 @@ export function createIDBPersister(): Persister {
       await set(IDB_KEY, client, getStore());
     },
     restoreClient: async () => {
-      return await get<PersistedClient>(IDB_KEY, getStore());
+      const cached = await get<PersistedClient>(IDB_KEY, getStore());
+      if (cached) {
+        cached.clientState.queries = cached.clientState.queries.filter((query) => {
+          const key = query.queryKey;
+          if (key[0] === "current-member") return key.length === 2 && query.state.data != null;
+          if (key[0] === "subscription") return key.length === 3 && query.state.data != null;
+          if (key[0] === "bakery") return key.length === 2 && query.state.data != null;
+          return true;
+        });
+      }
+      return cached;
     },
     removeClient: async () => {
       await del(IDB_KEY, getStore());
@@ -42,7 +52,10 @@ export function createIDBPersister(): Persister {
 // bénéfices) sont désormais conservées hors ligne. Les tailles de requêtes ont
 // déjà été limitées ailleurs dans le projet (300 à 800 lignes selon la page),
 // donc l'impact sur la vitesse de sauvegarde reste modéré.
-export function shouldPersistQuery(): boolean {
+export function shouldPersistQuery(query: Query): boolean {
+  if (["current-member", "subscription", "bakery"].includes(String(query.queryKey[0]))) {
+    return query.state.status === "success" && query.state.data != null;
+  }
   return true;
 }
 // Efface le cache persistant : appelé à la déconnexion pour ne pas laisser les

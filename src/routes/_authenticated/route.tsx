@@ -15,6 +15,7 @@ import { clearPersistedQueryCache } from "@/lib/query-persist";
 import { getResilientUser, isOffline } from "@/lib/auth-local";
 import { usePrefetchOfflineEssentials } from "@/lib/offline-prefetch";
 import { useOnlineStatus } from "@/lib/offline";
+import { decideAccess } from "@/lib/access-policy";
 
 const SUPPORT_WA_URL =
   "https://wa.me/22360673302?text=Bonjour%2C%20je%20souhaite%20obtenir%20un%20code%20d%27inscription%20pour%20MonStock";
@@ -94,7 +95,7 @@ function AnimatedLoadingBackground() {
   );
 }
 
-function NoBakeryScreen({ onSignOut }: { onSignOut: () => void }) {
+function NoBakeryScreen({ onSignOut, onRetry }: { onSignOut: () => void; onRetry: () => void }) {
   return (
     <div className="grid min-h-screen place-items-center bg-background px-6">
       <div className="max-w-sm w-full text-center animate-fade-up">
@@ -108,6 +109,9 @@ function NoBakeryScreen({ onSignOut }: { onSignOut: () => void }) {
           ou créez un nouveau compte gérant avec un code d'inscription.
         </p>
         <div className="mt-8 space-y-3">
+          <button onClick={onRetry} className="btn-press w-full rounded-xl border border-border px-4 py-3 text-sm">
+            Réessayer la vérification
+          </button>
           <a
             href={SUPPORT_WA_URL}
             target="_blank"
@@ -181,10 +185,12 @@ function AuthedLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const { data: bakery } = useBakery();
-  const { data: currentMember, isLoading: memberLoading } = useCurrentMember();
-  const { data: subscription, isLoading: subLoading } = useSubscription(
+  const memberQuery = useCurrentMember();
+  const currentMember = memberQuery.data;
+  const subscriptionQuery = useSubscription(
     currentMember?.bakery_id ?? undefined
   );
+  const subscription = subscriptionQuery.data;
 
   const isOwner = currentMember?.role === "owner";
   const navItems = isOwner
@@ -197,25 +203,16 @@ function AuthedLayout() {
 
   const [accessCheckTimedOut, setAccessCheckTimedOut] = useState(false);
   useEffect(() => {
+    setAccessCheckTimedOut(false);
     const t = setTimeout(() => setAccessCheckTimedOut(true), 4000);
     return () => clearTimeout(t);
-  }, []);
+  }, [user.id, online, memberQuery.isFetching, subscriptionQuery.isFetching]);
 
-  // Juste après une connexion, la toute première vérification peut arriver
-  // avant que la session soit pleinement établie côté serveur et revenir
-  // "aucune boulangerie" par erreur, avant de se corriger d'elle-même une
-  // fraction de seconde plus tard. On attend un court instant avant de croire
-  // à un vrai "aucune boulangerie", pour ne plus jamais afficher cet écran par
-  // erreur.
-  const [confirmedNoBakery, setConfirmedNoBakery] = useState(false);
-  useEffect(() => {
-    if (currentMember !== null) {
-      setConfirmedNoBakery(false);
-      return;
-    }
-    const t = setTimeout(() => setConfirmedNoBakery(true), 1500);
-    return () => clearTimeout(t);
-  }, [currentMember]);
+  async function retryAccess() {
+    setAccessCheckTimedOut(false);
+    await memberQuery.refetch();
+    await subscriptionQuery.refetch();
+  }
 
   async function signOut() {
     await qc.cancelQueries();
@@ -225,12 +222,17 @@ function AuthedLayout() {
     router.navigate({ to: "/auth", replace: true });
   }
 
-  const isLoadingAccess =
-    !accessCheckTimedOut &&
-    (memberLoading ||
-      (currentMember !== null && currentMember !== undefined && subLoading));
+  const decision = decideAccess({
+    member: currentMember,
+    subscription,
+    online,
+    memberVerified: memberQuery.isFetchedAfterMount && !memberQuery.isFetching && !memberQuery.isError,
+    subscriptionVerified: subscriptionQuery.isFetchedAfterMount && !subscriptionQuery.isFetching && !subscriptionQuery.isError,
+    failed: memberQuery.isError || (!!currentMember && subscriptionQuery.isError),
+    timedOut: accessCheckTimedOut,
+  });
 
-  if (isLoadingAccess) {
+  if (decision === "loading") {
     return (
       <div className="relative grid min-h-screen place-items-center overflow-hidden bg-background">
         <AnimatedLoadingBackground />
@@ -242,25 +244,27 @@ function AuthedLayout() {
     );
   }
 
-  if (online && currentMember === null && confirmedNoBakery) {
-    return <NoBakeryScreen onSignOut={signOut} />;
+  if (decision === "no-bakery") {
+    return <NoBakeryScreen onSignOut={signOut} onRetry={retryAccess} />;
   }
 
-  const now = Date.now();
-  const pastEnd = (iso: string | null | undefined) => !!iso && new Date(iso).getTime() < now;
-  const isNaturallyExpired =
-    (subscription?.status === "active" && pastEnd(subscription.subscription_end)) ||
-    (subscription?.status === "trial" && pastEnd(subscription.trial_end));
+  if (decision === "unavailable") {
+    return (
+      <div className="grid min-h-screen place-items-center bg-background px-6">
+        <div className="w-full max-w-sm text-center">
+          <h1 className="font-display text-2xl">Vérification indisponible</h1>
+          <p className="mt-3 text-sm text-muted-foreground">
+            {online ? "Impossible de confirmer votre accès pour le moment. Cela ne signifie pas que votre abonnement est expiré." : "Les informations d’accès ne sont pas encore disponibles sur cet appareil. Connectez-vous au réseau pour les récupérer."}
+          </p>
+          <button onClick={retryAccess} className="btn-press mt-6 w-full rounded-xl bg-primary px-4 py-3 text-sm text-primary-foreground">Réessayer la vérification</button>
+          <button onClick={signOut} className="btn-press mt-3 w-full rounded-xl border border-border px-4 py-3 text-sm">Se déconnecter</button>
+        </div>
+      </div>
+    );
+  }
 
-  const accessStatus: "blocked" | "expired" | null =
-    subscription?.status === "blocked"
-      ? "blocked"
-      : subscription?.status === "expired" || isNaturallyExpired
-      ? "expired"
-      : null;
-
-  if (accessStatus) {
-    return <SuspendedScreen status={accessStatus} onSignOut={signOut} />;
+  if (decision === "blocked" || decision === "expired") {
+    return <SuspendedScreen status={decision} onSignOut={signOut} />;
   }
 
   return (

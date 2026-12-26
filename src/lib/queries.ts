@@ -1,6 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { getLocalUser } from "@/lib/auth-local";
+import { useRouteContext } from "@tanstack/react-router";
+import { confirmMembership } from "@/lib/access-policy";
 import type { Database } from "@/integrations/supabase/types";
 import { toast } from "sonner";
 import { useEffect } from "react";
@@ -33,15 +35,12 @@ export type LedgerEntry = DB["stock_ledger"]["Row"];
 
 // ------- Bakery --------
 export function useBakery() {
+  const { data: member } = useCurrentMember();
   return useQuery({
-    queryKey: ["bakery"],
+    queryKey: ["bakery", member?.bakery_id],
+    enabled: !!member?.bakery_id,
     queryFn: async () => {
-      const { data: mems, error: e1 } = await supabase
-        .from("bakery_members").select("bakery_id").limit(1);
-      if (e1) throw e1;
-      const id = mems?.[0]?.bakery_id;
-      if (!id) return null;
-      const { data, error } = await supabase.from("bakeries").select("*").eq("id", id).maybeSingle();
+      const { data, error } = await supabase.from("bakeries").select("*").eq("id", member!.bakery_id).maybeSingle();
       if (error) throw error;
       return data as Bakery | null;
     },
@@ -843,19 +842,26 @@ export function useLedger(limit = 200) {
 export type MemberRole = "owner" | "staff";
 
 export function useCurrentMember() {
+  const { user } = useRouteContext({ from: "/_authenticated" });
   return useQuery({
-    queryKey: ["current-member"],
-    queryFn: async () => {
-      const u = getLocalUser();
-      if (!u) return null;
-      const { data, error } = await supabase
-        .from("bakery_members")
-        .select("bakery_id, role, user_id, phone, full_name")
-        .eq("user_id", u.id)
-        .maybeSingle();
-      if (error) throw error;
-      return data as { bakery_id: string; role: MemberRole; user_id: string; phone: string | null; full_name: string | null } | null;
-    },
+    queryKey: ["current-member", user.id],
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnReconnect: "always",
+    queryFn: async ({ signal }) => confirmMembership(async () => {
+        const { data, error } = await supabase
+          .from("bakery_members")
+          .select("bakery_id, role, user_id, phone, full_name")
+          .eq("user_id", user.id)
+          .abortSignal(signal)
+          .maybeSingle();
+        if (error) throw error;
+        return data;
+      }, async () => {
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        if (data.session?.user.id !== user.id) throw new Error("Session indisponible. Réessayez la vérification.");
+      }),
   });
 }
 
@@ -997,21 +1003,23 @@ export function useTransferOwnership() {
 }
 
 export function useSubscription(bakeryId: string | undefined) {
+  const { user } = useRouteContext({ from: "/_authenticated" });
   return useQuery({
-    queryKey: ["subscription", bakeryId],
+    queryKey: ["subscription", bakeryId, user.id],
     enabled: !!bakeryId,
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnReconnect: "always",
     queryFn: async () => {
-      const { data, error } = await (supabase.from("subscriptions" as any) as any)
+      const { data, error } = await supabase.from("subscriptions")
         .select("*")
-        .eq("bakery_id", bakeryId)
+        .eq("bakery_id", bakeryId!)
         .maybeSingle();
       if (error) throw error;
-      return data as null | {
-        status: "trial" | "active" | "expired" | "blocked";
-        plan: "monthly" | "annual" | null;
-        trial_end: string | null;
-        subscription_end: string | null;
-      };
+      if (!data) return null;
+      const { data: active, error: accessError } = await supabase.rpc("subscription_active", { _bakery_id: bakeryId! });
+      if (accessError) throw accessError;
+      return { ...data, server_active: active };
     },
   });
 }
