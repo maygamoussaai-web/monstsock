@@ -463,8 +463,8 @@ function SubscriptionBlock({
     | null
     | undefined
     | {
-        status: "trial" | "active" | "expired" | "blocked";
-        plan: "monthly" | "annual" | null;
+        status: string | null;
+        plan: string | null;
         trial_end: string | null;
         subscription_end: string | null;
       };
