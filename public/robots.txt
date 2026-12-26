@@ -1,5 +1,5 @@
 # robots.txt — MonStock
-# https://monstock-mali.netlify.app/robots.txt
+# Update the Sitemap URL when you set a stable production domain (VITE_SITE_URL).
 
 User-agent: *
 Allow: /
@@ -18,5 +18,5 @@ Disallow: /batch-templates
 Disallow: /join/
 Disallow: /api/
 
-# Sitemap
-Sitemap: https://monstock-mali.netlify.app/sitemap.xml
+# Prefer an absolute Sitemap once the production origin is fixed.
+Sitemap: /sitemap.xml

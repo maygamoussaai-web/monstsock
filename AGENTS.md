@@ -8,6 +8,3 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
-
-- Netlify hosting: when `NETLIFY=true`, `vite.config.ts` disables Nitro and uses `@netlify/vite-plugin-tanstack-start` (publish `dist/client`); Lovable builds keep Nitro — never enable both at once.
-- Load the Netlify adapter only inside the Netlify condition; its Node runtime must not execute in Lovable's preview config loader.
