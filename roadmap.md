@@ -7,4 +7,3 @@
 
 ## Vérifications antérieures restant ouvertes
 - Stocks, fournées, ventes et finances : parcours complets non vérifiés.
-- Déploiement Netlify réel : aucun accès au site Netlify connecté.
