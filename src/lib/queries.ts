@@ -1017,9 +1017,15 @@ export function useSubscription(bakeryId: string | undefined) {
         .maybeSingle();
       if (error) throw error;
       if (!data) return null;
+      if (data.status !== "active" && data.status !== "trial" && data.status !== "expired" && data.status !== "blocked") {
+        throw new Error("Statut d’abonnement indisponible. Réessayez la vérification.");
+      }
+      if (data.plan !== null && data.plan !== "monthly" && data.plan !== "annual") {
+        throw new Error("Plan d’abonnement indisponible. Réessayez la vérification.");
+      }
       const { data: active, error: accessError } = await supabase.rpc("subscription_active", { _bakery_id: bakeryId! });
       if (accessError) throw accessError;
-      return { ...data, server_active: active };
+      return { ...data, status: data.status, plan: data.plan, server_active: active };
     },
   });
 }

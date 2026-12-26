@@ -482,6 +482,8 @@ function SubscriptionBlock({
 
   if (sub.status === "trial") {
     label = `Essai gratuit — encore ${daysLeft(sub.trial_end)} jours`;
+  } else if (sub.status === "active" && !sub.subscription_end) {
+    label = "Accès actif — sans date d’expiration";
   } else if (sub.status === "active" && sub.plan === "monthly") {
     label = `Abonnement mensuel — encore ${daysLeft(sub.subscription_end)} jours`;
   } else if (sub.status === "active" && sub.plan === "annual") {
