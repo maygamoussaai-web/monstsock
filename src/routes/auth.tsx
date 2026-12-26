@@ -28,6 +28,9 @@ export const Route = createFileRoute("/auth")({
     ],
   }),
   beforeLoad: async () => {
+    // Never bounce away while the user is completing a password recovery.
+    // A leftover local session must not swallow the recovery link.
+    if (typeof window !== "undefined" && isPasswordRecoveryUrl()) return;
     if (hasLocalSession()) throw redirect({ to: "/dashboard" });
   },
   component: AuthPage,
@@ -65,6 +68,20 @@ function isNetworkIssue(err: any) {
   );
 }
 
+/** True when the URL carries a Supabase password-recovery token (hash or query). */
+function isPasswordRecoveryUrl(): boolean {
+  if (typeof window === "undefined") return false;
+  const { hash, search } = window.location;
+  if (hash.includes("type=recovery") || hash.includes("type%3Drecovery")) return true;
+  try {
+    const params = new URLSearchParams(search);
+    if (params.get("type") === "recovery") return true;
+    // PKCE flow sometimes lands with ?code=... after the recovery email link
+    if (params.has("code") && (params.get("type") === "recovery" || hash.includes("type=recovery"))) return true;
+  } catch { /* ignore */ }
+  return false;
+}
+
 function AuthPage() {
   const router = useRouter();
 
@@ -85,7 +102,17 @@ function AuthPage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.location.hash.includes("type=recovery")) setMode("reset");
+
+    // Immediate fallback from the URL (hash or query) in case the auth
+    // event already fired before this listener was attached.
+    if (isPasswordRecoveryUrl()) setMode("reset");
+
+    // Canonical Supabase signal for recovery sessions.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") setMode("reset");
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -281,7 +308,7 @@ function Field({ label, htmlFor, children }: { label: string; htmlFor: string; c
 function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
   return (
     <button type="submit" disabled={loading}
-      className="btn-press btn-shimmer inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-lift)] transition-opacity hover:opacity-95 disabled:opacity-60">
+      className="btn-press btn-shimmer inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-soft)] transition-opacity hover:opacity-95 disabled:opacity-60">
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
       {label}
     </button>
