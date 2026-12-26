@@ -20,6 +20,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
 import { registerServiceWorker } from "@/lib/pwa-register";
+import { absoluteUrl } from "@/lib/site";
 import {
   createIDBPersister,
   QUERY_CACHE_BUSTER,
@@ -100,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "MonStock",
           alternateName: "MonStock Boulangerie",
           description: "Application de gestion pour boulangeries artisanales : stocks, fournées, ventes, marge brute et finances. Fonctionne hors ligne.",
-          url: "https://monstock-mali.netlify.app/",
+          url: absoluteUrl("/"),
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web, Android, iOS",
           offers: {
@@ -125,7 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           provider: {
             "@type": "Organization",
             name: "MonStock",
-            url: "https://monstock-mali.netlify.app/",
+            url: absoluteUrl("/"),
           },
         }),
       },
