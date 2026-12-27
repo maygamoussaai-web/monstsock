@@ -64,7 +64,7 @@ function Dashboard() {
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Tableau de bord</p>
+            <p className="text-caption uppercase tracking-[0.28em] text-accent">Tableau de bord</p>
             <h1 className="mt-1 font-display text-2xl sm:text-3xl md:text-4xl leading-tight break-words">{bakery?.name ?? "Ma boulangerie"}</h1>
             <p className="mt-1.5 text-sm text-muted-foreground">
               {lowStock.length > 0
@@ -187,12 +187,12 @@ function Kpi({ icon: Icon, label, value, sub, index = 0, accent = false }: { ico
         <div className="grid h-7 w-7 place-items-center rounded-lg bg-accent/12 text-accent shrink-0">
           <Icon className="h-3.5 w-3.5" />
         </div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+        <p className="text-caption uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
       </div>
       <p className="mt-2.5 stat-figure text-2xl sm:text-3xl">
         <AnimatedNumber value={value} format={(v) => formatMoney(v)} />
       </p>
-      {sub && <p className="mt-1 text-[11px] text-muted-foreground line-clamp-2">{sub}</p>}
+      {sub && <p className="mt-1 text-caption text-muted-foreground line-clamp-2">{sub}</p>}
     </div>
   );
 }

@@ -58,7 +58,7 @@ function ProductsPage() {
               <Croissant className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Produits fabriqués</p>
+              <p className="text-caption uppercase tracking-[0.28em] text-accent">Produits fabriqués</p>
               <h1 className="mt-1 font-display text-3xl sm:text-4xl">Baguettes, croissants, pains…</h1>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span>Valeur totale du stock <strong className="stat-figure text-foreground">{formatMoney(totalValue)}</strong></span>
@@ -243,7 +243,7 @@ function ProductDetail({
               </p>
             </div>
           )}
-          <p className="text-[11px] text-muted-foreground italic pt-2">
+          <p className="text-caption text-muted-foreground italic pt-2">
             Le stock évolue uniquement lors d'une fournée ou d'une vente.
           </p>
           <div className="flex gap-2 pt-3">
@@ -326,7 +326,7 @@ function ProductDetail({
               className={inputCls}
             />
           </Field>
-          <p className="text-[11px] text-muted-foreground italic">
+          <p className="text-caption text-muted-foreground italic">
             Le stock n'est pas modifiable ici.
           </p>
           <div className="flex gap-2">
@@ -586,7 +586,7 @@ function RecipeEditor({ product }: { product: Product }) {
         <p className="text-xs text-destructive">Une même matière est ajoutée plusieurs fois.</p>
       )}
 
-      <p className="text-[11px] text-muted-foreground italic">
+      <p className="text-caption text-muted-foreground italic">
         Les quantités seront précisées lors de chaque fournée.
       </p>
 

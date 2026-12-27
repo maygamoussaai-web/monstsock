@@ -71,7 +71,7 @@ function SalesPage() {
               <ShoppingBag className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Ventes</p>
+              <p className="text-caption uppercase tracking-[0.28em] text-accent">Ventes</p>
               <h1 className="mt-1 font-display text-3xl sm:text-4xl">Enregistrer une vente</h1>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <Wallet className="h-3.5 w-3.5" />

@@ -1,9 +1,11 @@
-# Fiabilisation de l’accès et remise à zéro
+# Lisibilité de MonStock
 
-- [ ] Fiabiliser l’appartenance et l’abonnement, préserver l’accès hors ligne et ajouter des tests.
-- [ ] Créer la boulangerie de démonstration de maygamoussa.ai@gmail.com sans toucher à Aya.
-- [ ] Supprimer les autres boulangeries, données métier et comptes via les outils officiels, puis contrôler les restes.
-- [ ] Vérifier les scénarios d’accès dans l’application et sauvegarder les corrections.
+- [x] Relever les petites tailles de texte sur toutes les pages et les formulaires.
+- [x] Élargir le cadrage sur ordinateur en conservant la palette et les polices.
+- [x] Rétablir le guide financier qui bloquait la compilation.
+- [x] Vérifier les pages publiques et l’inscription à 375, 1280 et 1536 px ; compilation sans erreur.
+- [ ] Pages de gestion : contrôle visuel avec un compte réel, indisponible sans session autorisée.
 
 ## Vérifications antérieures restant ouvertes
 - Stocks, fournées, ventes et finances : parcours complets non vérifiés.
+- Scénarios d’accès avec un compte réel : vérification non terminée.

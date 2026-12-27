@@ -272,7 +272,7 @@ function AuthedLayout() {
       <AppBackground />
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
         <OfflineBanner />
-        <div className="mx-auto flex max-w-7xl items-center justify-center pt-2">
+        <div className="mx-auto flex page-frame items-center justify-center pt-2">
           <p
             className="text-2xl sm:text-3xl text-accent"
             style={{ fontFamily: "var(--font-brand)" }}
@@ -280,20 +280,20 @@ function AuthedLayout() {
             MonStock
           </p>
         </div>
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4">
+        <div className="mx-auto flex page-frame items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
           <Link to="/dashboard" className="flex items-center gap-3">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-primary-foreground shadow-[var(--shadow-soft)]">
               <Wheat className="h-5 w-5" />
             </div>
             <div className="hidden sm:block">
               <p className="font-display text-lg leading-none text-foreground">MonStock</p>
-              <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground truncate max-w-[220px]">
+              <p className="text-caption uppercase tracking-[0.22em] text-muted-foreground truncate max-w-[220px]">
                 {bakery?.name ?? "Ma boulangerie"}
               </p>
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden 2xl:flex items-center gap-1">
             {navItems.map((item) => {
               const active = pathname.startsWith(item.to);
               return (
@@ -322,7 +322,7 @@ function AuthedLayout() {
                 <CloudUpload className="h-3.5 w-3.5 icon-pop" />
                 <span className="hidden sm:inline">À synchroniser</span>
                 <span
-                  className={`grid h-4 min-w-4 place-items-center rounded-full px-1 text-[10px] font-medium ${
+                  className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-caption font-medium ${
                     failed > 0
                       ? "bg-destructive text-destructive-foreground"
                       : "bg-accent text-accent-foreground"
@@ -350,7 +350,7 @@ function AuthedLayout() {
           </div>
         </div>
 
-        <nav className="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 pb-3">
+        <nav className="2xl:hidden flex items-center gap-1.5 overflow-x-auto px-4 pb-3 sm:px-6 lg:px-8">
           {navItems.map((item) => {
             const active = pathname.startsWith(item.to);
             const Icon = item.icon;
@@ -358,7 +358,7 @@ function AuthedLayout() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`btn-press inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] ${
+                className={`btn-press inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-caption ${
                   active ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"
                 }`}
               >
@@ -369,7 +369,7 @@ function AuthedLayout() {
         </nav>
       </header>
 
-      <main key={pathname} className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10 animate-page-in">
+      <main key={pathname} className="mx-auto page-frame px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 animate-page-in">
         <Outlet />
       </main>
 

@@ -63,7 +63,7 @@ function StaffPage() {
   if (member?.role !== "owner") {
     return (
       <div className="max-w-xl mx-auto card-elegant p-8 text-center">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Accès restreint</p>
+        <p className="text-caption uppercase tracking-[0.24em] text-muted-foreground">Accès restreint</p>
         <h1 className="mt-2 font-display text-2xl">Cette page est réservée au gérant</h1>
       </div>
     );
@@ -105,9 +105,9 @@ function OwnerView({ bakeryId, bakeryName }: { bakeryId: string; bakeryName: str
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 lg:space-y-8">
       <div>
-        <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Équipe</p>
+        <p className="text-caption uppercase tracking-[0.24em] text-muted-foreground">Équipe</p>
         <h1 className="mt-1 font-display text-3xl sm:text-4xl">Mon personnel</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Gérez les employés de {bakeryName || "votre boulangerie"} (3 maximum).
@@ -184,7 +184,7 @@ function OwnerView({ bakeryId, bakeryName }: { bakeryId: string; bakeryName: str
                     <p className="text-sm truncate group-hover:text-accent transition-colors">
                       {m.email ?? m.user_id.slice(0, 8)}
                     </p>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                    <p className="text-caption uppercase tracking-[0.18em] text-muted-foreground">
                       {m.role === "owner" ? "Gérant" : "Employé"}
                     </p>
                   </div>
@@ -292,7 +292,7 @@ function MemberActivityModal({
               <Icon className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="text-caption uppercase tracking-[0.18em] text-muted-foreground">
                 {meta.label}
               </p>
               <p className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
@@ -305,7 +305,7 @@ function MemberActivityModal({
             </div>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-1">
+            <p className="text-caption uppercase tracking-[0.18em] text-muted-foreground mb-1">
               Description
             </p>
             <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
@@ -345,12 +345,12 @@ function MemberActivityModal({
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                    <p className="text-caption uppercase tracking-[0.18em] text-muted-foreground">
                       {meta.label}
                     </p>
                     <p className="mt-0.5 truncate">{a.description ?? "—"}</p>
                   </div>
-                  <span className="shrink-0 text-[11px] text-muted-foreground">
+                  <span className="shrink-0 text-caption text-muted-foreground">
                     {new Date(a.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}
                   </span>
                 </button>

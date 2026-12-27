@@ -40,7 +40,7 @@ function TemplatesPage() {
               <Layers className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Modèles de fournée</p>
+              <p className="text-caption uppercase tracking-[0.28em] text-accent">Modèles de fournée</p>
               <h1 className="mt-1 font-display text-3xl sm:text-4xl">Vos fournées récurrentes</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 {templates.length} modèle{templates.length > 1 ? "s" : ""} prêt{templates.length > 1 ? "s" : ""} à réutiliser

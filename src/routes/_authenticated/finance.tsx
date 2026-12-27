@@ -68,7 +68,7 @@ function FinancePage() {
               <LineChart className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Finances</p>
+              <p className="text-caption uppercase tracking-[0.28em] text-accent">Finances</p>
               <h1 className="mt-1 font-display text-3xl sm:text-4xl">Rapport financier</h1>
               <p className="mt-2 text-sm text-muted-foreground">Cliquez sur une carte pour voir le détail.</p>
             </div>
@@ -157,12 +157,12 @@ function Kpi({ icon: Icon, label, value, sub, onClick, index = 0, accent = false
         <div className="grid h-7 w-7 place-items-center rounded-lg bg-accent/12 text-accent shrink-0">
           <Icon className="h-3.5 w-3.5" />
         </div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+        <p className="text-caption uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
       </div>
       <p className="mt-2.5 stat-figure text-2xl sm:text-3xl">
         <AnimatedNumber value={value} format={(v) => formatMoney(v)} />
       </p>
-      {sub && <p className="mt-1 text-[11px] text-muted-foreground line-clamp-2">{sub}</p>}
+      {sub && <p className="mt-1 text-caption text-muted-foreground line-clamp-2">{sub}</p>}
     </button>
   );
 }

@@ -51,7 +51,7 @@ function BatchesPage() {
               <Flame className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Fournées</p>
+              <p className="text-caption uppercase tracking-[0.28em] text-accent">Fournées</p>
               <h1 className="mt-1 font-display text-3xl sm:text-4xl">Production du fournil</h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 Coût matière (7 j) <strong className="stat-figure text-foreground">{formatMoney(totalCost7d)}</strong>

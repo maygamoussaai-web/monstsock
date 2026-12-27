@@ -83,7 +83,7 @@ function RawMaterialsPage() {
               <Wheat className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Matières premières</p>
+              <p className="text-caption uppercase tracking-[0.28em] text-accent">Matières premières</p>
               <h1 className="mt-1 font-display text-3xl sm:text-4xl">Farine, sucre, levure…</h1>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span>Valeur totale du stock <strong className="stat-figure text-foreground">{formatMoney(totalValue)}</strong></span>
@@ -278,7 +278,7 @@ function MaterialDetail({ material, onClose }: { material: RawMaterial; onClose:
 
           <CustomUnitsSection material={material} classicUnitLabel={unitLabel} units={units} />
 
-          <p className="text-[11px] text-muted-foreground italic pt-2">
+          <p className="text-caption text-muted-foreground italic pt-2">
             Le stock évolue uniquement via réapprovisionnement ou consommation en fournée.
           </p>
           <div className="flex gap-2 pt-3">
@@ -367,7 +367,7 @@ function MaterialDetail({ material, onClose }: { material: RawMaterial; onClose:
               className={inputCls}
             />
           </Field>
-          <p className="text-[11px] text-muted-foreground italic">
+          <p className="text-caption text-muted-foreground italic">
             Le stock n'est pas modifiable ici.
           </p>
           <div className="flex gap-2">

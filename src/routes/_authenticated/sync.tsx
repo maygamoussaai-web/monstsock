@@ -44,7 +44,7 @@ function SyncPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-4xl py-6 sm:py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl">À synchroniser</h1>
@@ -84,7 +84,7 @@ function SyncPage() {
                   <CloudUpload className="h-4 w-4 shrink-0 text-muted-foreground" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm">{a.label}</p>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-caption text-muted-foreground">
                       {new Date(a.queued_at).toLocaleString("fr-FR")}
                     </p>
                   </div>
@@ -108,10 +108,10 @@ function SyncPage() {
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm">{a.label}</p>
-                      <p className="mt-1 text-[11px] leading-relaxed text-destructive">
+                      <p className="mt-1 text-caption leading-relaxed text-destructive">
                         {a.last_error ?? "Erreur inconnue"}
                       </p>
-                      <p className="mt-1 text-[11px] text-muted-foreground">
+                      <p className="mt-1 text-caption text-muted-foreground">
                         {new Date(a.queued_at).toLocaleString("fr-FR")} · {a.attempts} tentative
                         {a.attempts > 1 ? "s" : ""}
                       </p>

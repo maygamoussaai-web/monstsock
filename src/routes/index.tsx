@@ -127,7 +127,7 @@ function Brand() {
       </span>
       <span>
         <span className="block font-display text-lg leading-none">MonStock</span>
-        <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Gestion pour boulangeries</span>
+        <span className="mt-1 block text-caption font-semibold uppercase tracking-[0.22em] text-muted-foreground">Gestion pour boulangeries</span>
       </span>
     </div>
   );
@@ -136,7 +136,7 @@ function Brand() {
 function Header() {
   return (
     <header className="absolute inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6 sm:pt-6">
-      <div className="mx-auto flex max-w-7xl items-center justify-between border-b border-border/70 pb-4">
+      <div className="mx-auto flex page-frame items-center justify-between border-b border-border/70 pb-4">
         <Brand />
         <nav className="flex items-center gap-2" aria-label="Navigation principale">
           <a href="#solutions" className="hidden px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">Solutions</a>
@@ -155,7 +155,7 @@ function FinancePreview() {
       <div className="ledger-panel relative overflow-hidden border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7">
         <div className="flex items-start justify-between border-b border-border pb-5">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Vue financière</p>
+            <p className="text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground">Vue financière</p>
             <p className="mt-1 font-display text-2xl">Ce mois-ci</p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground">
@@ -166,7 +166,7 @@ function FinancePreview() {
         <div className="grid grid-cols-2 gap-px overflow-hidden border-b border-border bg-border">
           {financeSignals.map((item) => (
             <div key={item.label} className="bg-card px-3 py-5 sm:px-5">
-              <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{item.label}</p>
+              <p className="text-caption uppercase tracking-[0.12em] text-muted-foreground">{item.label}</p>
               <p className={`mt-2 font-display text-xl sm:text-2xl ${item.tone === "warning" ? "text-destructive" : item.tone === "positive" ? "text-accent" : "text-foreground"}`}>
                 {item.value}
               </p>
@@ -177,7 +177,7 @@ function FinancePreview() {
         <div className="pt-5">
           <div className="mb-4 flex items-end justify-between">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground">Marge brute estimée</p>
+              <p className="text-caption uppercase tracking-[0.15em] text-muted-foreground">Marge brute estimée</p>
               <p className="mt-1 text-sm font-medium">Évolution sur 7 jours</p>
             </div>
             <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent"><TrendingUp className="h-4 w-4" /> +8,4 %</span>
@@ -187,7 +187,7 @@ function FinancePreview() {
               <span key={height + index} className="finance-bar flex-1 rounded-t-sm bg-accent/25" style={{ "--bar-height": `${height}%`, animationDelay: `${220 + index * 70}ms` } as React.CSSProperties} />
             ))}
           </div>
-          <div className="mt-3 flex justify-between text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+          <div className="mt-3 flex justify-between text-caption uppercase tracking-[0.15em] text-muted-foreground">
             <span>Lun.</span><span>Mar.</span><span>Mer.</span><span>Jeu.</span><span>Ven.</span><span>Sam.</span><span>Dim.</span>
           </div>
         </div>
@@ -212,9 +212,9 @@ function Landing() {
             <div className="finance-grid absolute inset-0 opacity-45" />
             <div className="landing-ray absolute -right-24 top-0 h-full w-2/3" />
           </div>
-          <div className="relative mx-auto grid w-full max-w-7xl gap-14 px-6 py-14 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:py-20">
+          <div className="relative mx-auto grid w-full page-frame gap-14 px-6 py-14 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:py-20">
             <div className="max-w-3xl">
-              <div className="animate-fade-up inline-flex items-center gap-2 border-l-2 border-accent pl-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <div className="animate-fade-up inline-flex items-center gap-2 border-l-2 border-accent pl-3 text-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Le pilotage financier de votre fournil
               </div>
               <h1 className="mt-6 text-balance font-display text-[clamp(2.8rem,6.4vw,6.5rem)] leading-[.96]">
@@ -243,17 +243,17 @@ function Landing() {
         </section>
 
         <section className="bg-primary py-8 text-primary-foreground">
-          <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:grid-cols-3 sm:divide-x sm:divide-primary-foreground/15">
+          <div className="mx-auto grid page-frame gap-6 px-6 sm:grid-cols-3 sm:divide-x sm:divide-primary-foreground/15">
             <div><p className="font-display text-3xl"><AnimatedNumber value={4} /> vues</p><p className="mt-1 text-xs text-primary-foreground/65">chiffre d’affaires, coûts, marge et pertes</p></div>
             <div className="sm:pl-8"><p className="font-display text-3xl"><AnimatedNumber value={1} /> historique</p><p className="mt-1 text-xs text-primary-foreground/65">pour retrouver chaque mouvement important</p></div>
             <div className="sm:pl-8"><p className="font-display text-3xl"><AnimatedNumber value={24} format={(n) => `${Math.round(n)} h`} /></p><p className="mt-1 text-xs text-primary-foreground/65">vos données restent consultables chaque jour</p></div>
           </div>
         </section>
 
-        <section id="finance" className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
+        <section id="finance" className="mx-auto page-frame px-6 py-24 sm:py-32">
           <Reveal className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Votre argent devient visible</p>
+              <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">Votre argent devient visible</p>
               <h2 className="mt-4 max-w-xl font-display text-4xl leading-tight sm:text-5xl">La rentabilité ne doit plus être une impression.</h2>
             </div>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground lg:ml-auto">
@@ -279,9 +279,9 @@ function Landing() {
         </section>
 
         <section id="solutions" className="border-y border-border bg-secondary/30 py-24 sm:py-32">
-          <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto page-frame px-6">
             <Reveal className="max-w-3xl">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">De la matière à la marge</p>
+              <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">De la matière à la marge</p>
               <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Chaque sac acheté doit servir une production rentable.</h2>
               <p className="mt-5 text-muted-foreground">Le contrôle opérationnel représente la base de chiffres financiers fiables. MonStock suit ce qui entre, ce qui est transformé et ce qui est réellement vendu.</p>
             </Reveal>
@@ -297,10 +297,10 @@ function Landing() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
+        <section className="mx-auto page-frame px-6 py-24 sm:py-32">
           <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
             <Reveal>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Diriger avec confiance</p>
+              <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">Diriger avec confiance</p>
               <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Une boulangerie moderne, sans perdre votre manière de travailler.</h2>
               <p className="mt-5 text-muted-foreground">Adoptez les mêmes réflexes de contrôle que les grandes maisons internationales, avec un outil simple, adapté à votre quotidien et accessible depuis le Mali.</p>
             </Reveal>
@@ -316,11 +316,11 @@ function Landing() {
         </section>
 
         <section className="px-4 pb-6 sm:px-6 sm:pb-8">
-          <Reveal className="cta-ledger relative mx-auto max-w-7xl overflow-hidden bg-primary px-6 py-16 text-primary-foreground sm:px-12 sm:py-20">
+          <Reveal className="cta-ledger relative mx-auto page-frame overflow-hidden bg-primary px-6 py-16 text-primary-foreground sm:px-12 sm:py-20">
             <div className="finance-grid pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" />
             <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-3xl">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary-foreground/60">Passez du doute au contrôle</p>
+                <p className="text-caption font-semibold uppercase tracking-[0.22em] text-primary-foreground/60">Passez du doute au contrôle</p>
                 <h2 className="mt-4 font-display text-4xl leading-tight sm:text-6xl">Dès ce soir, regardez votre boulangerie avec des chiffres plus clairs.</h2>
                 <p className="mt-5 max-w-2xl text-sm leading-relaxed text-primary-foreground/70">Commencez avec vos matières et vos produits. MonStock construit progressivement la vue financière qui vous aide à protéger chaque franc investi.</p>
               </div>
@@ -332,7 +332,7 @@ function Landing() {
         </section>
       </main>
 
-      <footer className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-10 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mx-auto flex page-frame flex-col gap-4 px-6 py-10 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <Brand />
         <p>© {new Date().getFullYear()} MonStock · Conçu pour les boulangeries artisanales et industrielles.</p>
       </footer>

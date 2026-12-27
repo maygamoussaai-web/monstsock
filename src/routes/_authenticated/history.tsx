@@ -111,7 +111,7 @@ function HistoryPage() {
             <History className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Historique</p>
+            <p className="text-caption uppercase tracking-[0.28em] text-accent">Historique</p>
             <h1 className="mt-1 font-display text-3xl sm:text-4xl">Journal des mouvements</h1>
             <p className="mt-2 text-sm text-muted-foreground">Chaque entrée est immuable et horodatée — traçabilité totale.</p>
           </div>

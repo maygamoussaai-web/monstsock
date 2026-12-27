@@ -10,7 +10,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
     <label className="block">
       <span className="text-xs text-muted-foreground">{label}</span>
       <div className="mt-1">{children}</div>
-      {hint && <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p>}
+      {hint && <p className="mt-1 text-caption text-muted-foreground">{hint}</p>}
     </label>
   );
 }

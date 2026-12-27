@@ -211,11 +211,11 @@ function AuthPage() {
         <div className="finance-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative flex items-center gap-3">
           <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-soft)]"><Wheat className="h-5 w-5" /></div>
-          <div><p className="font-display text-lg leading-none">MonStock</p><p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Gestion pour boulangeries</p></div>
+          <div><p className="font-display text-lg leading-none">MonStock</p><p className="mt-1 text-caption font-semibold uppercase tracking-[0.22em] text-muted-foreground">Gestion pour boulangeries</p></div>
         </div>
 
         <div className="relative max-w-xl py-10">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Votre fournil. Vos chiffres. Vos décisions.</p>
+          <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">Votre fournil. Vos chiffres. Vos décisions.</p>
           <h2 className="mt-5 font-display text-5xl leading-[1.02] xl:text-6xl">La maîtrise financière commence par des opérations bien suivies.</h2>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">Retrouvez ventes, coûts matières, pertes et marge brute estimée dans un espace conçu pour la réalité quotidienne de votre boulangerie.</p>
           <div className="mt-8 grid grid-cols-3 gap-px overflow-hidden border border-border bg-border">
@@ -227,10 +227,10 @@ function AuthPage() {
       </aside>
 
       <main className="flex min-h-screen items-start justify-center px-5 py-6 sm:px-8 sm:py-10 lg:items-center lg:overflow-y-auto lg:px-12">
-        <div className="w-full max-w-md animate-fade-up">
+        <div className="w-full max-w-md xl:max-w-lg animate-fade-up">
           <div className="mb-7 flex items-center justify-between lg:hidden">
-            <div className="flex items-center gap-2.5"><div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Wheat className="h-4 w-4" /></div><div><p className="font-display leading-none">MonStock</p><p className="mt-1 text-[8px] uppercase tracking-[0.2em] text-muted-foreground">Gestion pour boulangeries</p></div></div>
-            <span className="rounded-full border border-border bg-card px-3 py-1.5 text-[10px] font-medium text-muted-foreground">Essai 7 jours</span>
+            <div className="flex items-center gap-2.5"><div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Wheat className="h-4 w-4" /></div><div><p className="font-display leading-none">MonStock</p><p className="mt-1 text-caption uppercase tracking-[0.2em] text-muted-foreground">Gestion pour boulangeries</p></div></div>
+            <span className="rounded-full border border-border bg-card px-3 py-1.5 text-caption font-medium text-muted-foreground">Essai 7 jours</span>
           </div>
 
           <div className="auth-form-panel border border-border bg-card/75 p-5 shadow-[var(--shadow-lift)] backdrop-blur-xl sm:p-8">
@@ -240,7 +240,7 @@ function AuthPage() {
               </button>
             )}
 
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">{eyebrow}</p>
+            <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">{eyebrow}</p>
             <h1 className="mt-2 font-display text-4xl">{title}</h1>
             <p className="mt-2 text-sm text-muted-foreground">{subtitle}</p>
 
@@ -282,19 +282,19 @@ function AuthPage() {
                   <Field label="Votre nom complet" htmlFor="full-name"><input id="full-name" type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="auth-input mt-1" placeholder="Aïcha Traoré" /></Field>
                   <Field label="Nom de la boulangerie" htmlFor="bakery-name"><input id="bakery-name" type="text" required value={bakeryName} onChange={(e) => setBakeryName(e.target.value)} className="auth-input mt-1" placeholder="Ma Boulangerie" /></Field>
                   <Field label="Téléphone du gérant" htmlFor="phone"><div className="mt-1 grid grid-cols-[8.5rem_1fr] gap-2"><select aria-label="Indicatif téléphonique" value={countryCode} onChange={(e) => setCC(e.target.value)} className="auth-input px-2">{COUNTRY_CODES.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}</select><input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="auth-input min-w-0" placeholder="70 00 00 00" /></div></Field>
-                  {signupPath === "code" && <Field label="Code d'inscription" htmlFor="invitation-code"><input id="invitation-code" type="text" required value={invCode} onChange={(e) => setInvCode(e.target.value.trim())} className="auth-input mt-1 uppercase tracking-widest" placeholder="XXXXXX" /><p className="mt-1.5 text-[11px] text-muted-foreground">Pas de code ? <button type="button" onClick={() => setSignupPath("trial")} className="font-medium text-accent underline underline-offset-2">Essayez gratuitement pendant 7 jours</button></p></Field>}
+                  {signupPath === "code" && <Field label="Code d'inscription" htmlFor="invitation-code"><input id="invitation-code" type="text" required value={invCode} onChange={(e) => setInvCode(e.target.value.trim())} className="auth-input mt-1 uppercase tracking-widest" placeholder="XXXXXX" /><p className="mt-1.5 text-caption text-muted-foreground">Pas de code ? <button type="button" onClick={() => setSignupPath("trial")} className="font-medium text-accent underline underline-offset-2">Essayez gratuitement pendant 7 jours</button></p></Field>}
                   <a href={WA_LINK} target="_blank" rel="noreferrer" className="btn-press flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-3 text-xs font-semibold transition-colors hover:bg-secondary"><WhatsAppIcon /> Échanger avec nous sur WhatsApp</a>
                 </>}
                 <Field label="Adresse e-mail" htmlFor="email"><input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="auth-input mt-1" placeholder="vous@boulangerie.fr" /></Field>
-                <div><div className="flex items-center justify-between"><label htmlFor="password" className="text-xs font-medium text-muted-foreground">Mot de passe</label>{mode === "signin" && <button type="button" onClick={() => setMode("forgot")} className="text-[11px] font-medium text-accent hover:underline">Mot de passe oublié ?</button>}</div><div className="relative mt-1"><input id="password" type={showPwd ? "text" : "password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="auth-input pr-11" placeholder="••••••••" /><EyeToggle show={showPwd} onToggle={() => setShowPwd((v) => !v)} /></div></div>
+                <div><div className="flex items-center justify-between"><label htmlFor="password" className="text-xs font-medium text-muted-foreground">Mot de passe</label>{mode === "signin" && <button type="button" onClick={() => setMode("forgot")} className="text-caption font-medium text-accent hover:underline">Mot de passe oublié ?</button>}</div><div className="relative mt-1"><input id="password" type={showPwd ? "text" : "password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="auth-input pr-11" placeholder="••••••••" /><EyeToggle show={showPwd} onToggle={() => setShowPwd((v) => !v)} /></div></div>
                 <SubmitButton loading={loading} label={mode === "signin" ? "Accéder à ma boulangerie" : signupPath === "trial" ? "Démarrer mon essai gratuit" : "Créer mon espace"} />
-                {mode === "signup" && signupPath === "trial" && <p className="text-center text-[11px] text-muted-foreground">Sans carte bancaire. Un seul essai gratuit par boulangerie.</p>}
+                {mode === "signup" && signupPath === "trial" && <p className="text-center text-caption text-muted-foreground">Sans carte bancaire. Un seul essai gratuit par boulangerie.</p>}
               </form>
             )}
 
             {(mode === "signin" || mode === "signup") && <p className="mt-6 border-t border-border pt-5 text-center text-sm text-muted-foreground">{mode === "signin" ? "Nouveau sur MonStock ?" : "Vous avez déjà un compte ?"} <button onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="font-semibold text-foreground underline decoration-accent underline-offset-4">{mode === "signin" ? "Créer un espace" : "Se connecter"}</button></p>}
           </div>
-          <p className="mt-5 text-center text-[11px] leading-relaxed text-muted-foreground lg:hidden">Suivez vos ventes, vos coûts, vos pertes et votre marge depuis un seul espace.</p>
+          <p className="mt-5 text-center text-caption leading-relaxed text-muted-foreground lg:hidden">Suivez vos ventes, vos coûts, vos pertes et votre marge depuis un seul espace.</p>
         </div>
       </main>
     </div>

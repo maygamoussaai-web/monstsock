@@ -235,7 +235,7 @@ export function BaguetteFlourish() {
         </g>
       </svg>
 
-      <p className="mt-2 text-[11px] italic text-muted-foreground text-center max-w-[220px]">
+      <p className="mt-2 text-caption italic text-muted-foreground text-center max-w-[220px]">
         Chaque grain compte, jusqu’à la dernière baguette.
       </p>
     </div>

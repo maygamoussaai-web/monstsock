@@ -47,7 +47,7 @@ function GuideGestionStock() {
           "url": absoluteUrl("/guide/gestion-stock-boulangerie"),
         }) }} />
 
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Guide pratique</p>
+        <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">Guide pratique</p>
         <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Gestion de stock en boulangerie : le guide complet</h1>
         <p className="mt-4 text-muted-foreground">Matières premières, seuils d'alerte, coût moyen pondéré : les bases pour ne plus perdre d'argent dans le fournil.</p>
 

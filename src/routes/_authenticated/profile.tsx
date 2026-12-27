@@ -140,9 +140,9 @@ function ProfilePage() {
       : "Employé";
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6 lg:space-y-8">
       <div>
-        <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Profil</p>
+        <p className="text-caption uppercase tracking-[0.24em] text-muted-foreground">Profil</p>
         <h1 className="mt-1 font-display text-3xl sm:text-4xl">Votre compte & boulangerie</h1>
       </div>
 
@@ -250,7 +250,7 @@ function ProfilePage() {
             ) : (
               <div className="space-y-3 text-sm">
                 <Row label="Boulangerie" value={bakery?.name ?? "—"} />
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   Seul le gérant peut modifier le nom, le logo et le téléphone de la boulangerie.
                 </p>
               </div>
@@ -280,7 +280,7 @@ function ProfilePage() {
 
       {isOwner && bakery && (
         <div className="card-elegant p-6 space-y-3">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Zone danger</p>
+          <p className="text-caption uppercase tracking-[0.24em] text-muted-foreground">Zone danger</p>
           <p className="text-sm text-muted-foreground">
             Supprimer définitivement votre boulangerie, vos employés et toutes les données associées.
           </p>
@@ -407,7 +407,7 @@ function NotificationsBlock({ bakeryId, userId }: { bakeryId: string; userId: st
           {subscribed ? <BellRing className="h-5 w-5" /> : <Bell className="h-5 w-5" />}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Notifications</p>
+          <p className="text-caption uppercase tracking-[0.24em] text-muted-foreground">Notifications</p>
           <p className="mt-0.5 font-display text-lg">
             {subscribed ? "Activées sur cet appareil" : "Désactivées sur cet appareil"}
           </p>
@@ -505,7 +505,7 @@ function SubscriptionBlock({
           <CreditCard className="h-5 w-5" />
         </div>
         <div className="min-w-0">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">Abonnement</p>
+          <p className="text-caption uppercase tracking-[0.24em] text-muted-foreground">Abonnement</p>
           <p className={`mt-0.5 font-display text-lg ${danger ? "text-destructive" : ""}`}>
             {label}
           </p>
