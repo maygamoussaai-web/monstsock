@@ -14,9 +14,9 @@
 
 @media (min-width: 64rem) {
   :root {
-    --text-xs: 0.875rem;
-    --text-sm: 1rem;
-    --text-base: 1.0625rem;
+    --text-xs: 0.9375rem;
+    --text-sm: 1.0625rem;
+    --text-base: 1.125rem;
     --text-base--line-height: 1.65;
   }
 }
@@ -25,13 +25,13 @@
   font-size: 0.75rem;
   line-height: 1.5;
   @media (min-width: 64rem) {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 }
 
 @utility page-frame {
   width: 100%;
-  max-width: 90rem;
+  max-width: 100rem;
 }
 
 @theme inline {

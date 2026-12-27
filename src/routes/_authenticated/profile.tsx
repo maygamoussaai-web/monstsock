@@ -140,7 +140,7 @@ function ProfilePage() {
       : "Employé";
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 lg:space-y-8">
+    <div className="max-w-5xl mx-auto space-y-6 lg:space-y-8">
       <div>
         <p className="text-caption uppercase tracking-[0.24em] text-muted-foreground">Profil</p>
         <h1 className="mt-1 font-display text-3xl sm:text-4xl">Votre compte & boulangerie</h1>

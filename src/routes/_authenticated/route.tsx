@@ -293,14 +293,14 @@ function AuthedLayout() {
             </div>
           </Link>
 
-          <nav className="hidden 2xl:flex items-center gap-1">
+          <nav className="hidden 2xl:flex items-center gap-0.5">
             {navItems.map((item) => {
               const active = pathname.startsWith(item.to);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`rounded-full px-3 py-2 text-xs transition-all duration-200 hover:-translate-y-0.5 ${
+                  className={`whitespace-nowrap rounded-full px-2.5 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                     active
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -358,7 +358,7 @@ function AuthedLayout() {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`btn-press inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-caption ${
+                className={`btn-press inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-caption lg:px-4 lg:py-2 lg:text-sm ${
                   active ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"
                 }`}
               >
