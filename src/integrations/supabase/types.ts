@@ -603,6 +603,87 @@ export type Database = {
           },
         ]
       }
+      monstock_announcement_reads: {
+        Row: {
+          announcement_id: string
+          created_at: string
+          read_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          announcement_id: string
+          created_at?: string
+          read_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          announcement_id?: string
+          created_at?: string
+          read_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "monstock_announcement_reads_announcement_id_fkey"
+            columns: ["announcement_id"]
+            isOneToOne: false
+            referencedRelation: "monstock_announcements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      monstock_announcements: {
+        Row: {
+          audience: string
+          bakery_id: string | null
+          body: string
+          created_at: string
+          expires_at: string | null
+          id: string
+          published_at: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: string
+          bakery_id?: string | null
+          body: string
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          published_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          audience?: string
+          bakery_id?: string | null
+          body?: string
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          published_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "monstock_announcements_bakery_id_fkey"
+            columns: ["bakery_id"]
+            isOneToOne: false
+            referencedRelation: "bakeries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       processed_client_refs: {
         Row: {
           client_ref: string
@@ -1307,6 +1388,33 @@ export type Database = {
           valid: boolean
         }[]
       }
+      get_my_monstock_announcements: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          audience: string
+          bakery_id: string
+          body: string
+          expires_at: string
+          id: string
+          published_at: string
+          read_at: string
+          remove_at: string
+          title: string
+        }[]
+      }
+      get_subscription_alerts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          bakery_id: string
+          bakery_name: string
+          days_remaining: number
+          ends_at: string
+          plan: string
+          reminder_days: number
+          status: string
+          subscription_id: string
+        }[]
+      }
       get_user_bakery_id: { Args: Record<PropertyKey, never>; Returns: string }
       has_bakery_access: { Args: { _bakery_id: string }; Returns: boolean }
       internal_send_push: {
@@ -1328,6 +1436,14 @@ export type Database = {
           role: Database["public"]["Enums"]["bakery_role"]
           user_id: string
         }[]
+      }
+      mark_monstock_announcement_read: {
+        Args: { p_announcement_id: string }
+        Returns: string
+      }
+      monstock_announcement_read_visible: {
+        Args: { p_now: string; p_read_at: string }
+        Returns: boolean
       }
       owner_delete_bakery: { Args: { _bakery_id: string }; Returns: undefined }
       owner_soft_delete_bakery: {
@@ -1402,6 +1518,16 @@ export type Database = {
       }
       send_test_push: { Args: Record<PropertyKey, never>; Returns: undefined }
       subscription_active: { Args: { _bakery_id: string }; Returns: boolean }
+      subscription_reminder_due: {
+        Args: {
+          p_now: string
+          p_plan: string
+          p_status: string
+          p_subscription_end: string
+          p_trial_end: string
+        }
+        Returns: boolean
+      }
       transfer_bakery_ownership: {
         Args: { _bakery_id: string; _new_owner_id: string }
         Returns: undefined
