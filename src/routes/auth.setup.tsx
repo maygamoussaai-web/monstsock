@@ -57,20 +57,31 @@ function GoogleSignupSetup() {
   useEffect(() => {
     let active = true;
     const saved = getSavedDetails();
-    supabase.auth
-      .getUser()
-      .then(async ({ data }) => {
-        if (!active) return;
-        const authUser = data.user;
+    void (async () => {
+      try {
+        // OAuth PKCE may have just returned while the auth client is still
+        // restoring the session. Prefer the locally persisted session first,
+        // then refresh the user with Supabase when the network is available.
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        let authUser = sessionData.session?.user ?? null;
         if (!authUser) {
+          const { data, error } = await supabase.auth.getUser();
+          if (error) throw error;
+          authUser = data.user;
+        }
+        if (!active) return;
+        if (!authUser) {
+          sessionStorage.removeItem("google_auth_pending");
           router.navigate({ to: "/auth", replace: true });
           return;
         }
-        const { data: member } = await supabase
+        const { data: member, error: memberError } = await supabase
           .from("bakery_members")
           .select("user_id")
           .eq("user_id", authUser.id)
           .maybeSingle();
+        if (memberError) throw memberError;
         if (!active) return;
         if (member) {
           sessionStorage.removeItem("google_auth_pending");
@@ -100,10 +111,14 @@ function GoogleSignupSetup() {
         setInvitationCode(saved.invitationCode ?? "");
         sessionStorage.removeItem("google_auth_pending");
         setReady(true);
-      })
-      .catch(() => {
-        if (active) toast.error("Impossible de charger votre profil Google.");
-      });
+      } catch (error) {
+        console.error("Google signup setup could not load", error);
+        if (active) {
+          toast.error("Impossible de charger la session Google. Rechargez cette page ou reconnectez-vous.");
+          setReady(false);
+        }
+      }
+    })();
     return () => {
       active = false;
     };
