@@ -3,12 +3,16 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, Loader2, Wheat } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { getResilientUser } from "@/lib/auth-local";
+import { hasLocalSession } from "@/lib/auth-local";
 
 export const Route = createFileRoute("/auth/setup")({
   ssr: false,
   beforeLoad: async () => {
-    if (!(await getResilientUser())) throw redirect({ to: "/auth" });
+    // Keep this guard aligned with /auth's synchronous guard. Awaiting an
+    // independent Supabase session refresh here can report no user while the
+    // OAuth callback is still persisting the session, sending /auth back to
+    // /auth/setup and creating a redirect loop.
+    if (!hasLocalSession()) throw redirect({ to: "/auth" });
   },
   component: GoogleSignupSetup,
 });

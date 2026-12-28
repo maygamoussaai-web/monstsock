@@ -50,12 +50,17 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error }: ErrorComponentProps) {
   useEffect(() => { reportLovableError(error, { boundary: "root" }); }, [error]);
+  const redirectLoop = error instanceof Error && error.message === "Too many redirects";
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl">Un incident est survenu</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Réessayez ou revenez à l'accueil.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {redirectLoop
+            ? "Le parcours de connexion a rencontré une boucle. Revenez à la connexion et relancez-le."
+            : "Réessayez ou revenez à l'accueil."}
+        </p>
         <div className="mt-6 flex justify-center gap-2">
           <button
             onClick={() => window.location.reload()}
