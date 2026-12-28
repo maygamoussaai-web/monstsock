@@ -31,7 +31,14 @@ export const Route = createFileRoute("/auth")({
     // Never bounce away while the user is completing a password recovery.
     // A leftover local session must not swallow the recovery link.
     if (typeof window !== "undefined" && isPasswordRecoveryUrl()) return;
-    if (hasLocalSession()) throw redirect({ to: "/dashboard" });
+    if (hasLocalSession()) {
+      const pending = typeof window !== "undefined" ? sessionStorage.getItem("pending_join_token") : null;
+      if (pending) throw redirect({ to: "/join/$token", params: { token: pending } });
+      if (typeof window !== "undefined" && sessionStorage.getItem("google_auth_pending")) {
+        throw redirect({ to: "/auth/setup" });
+      }
+      throw redirect({ to: "/dashboard" });
+    }
   },
   component: AuthPage,
 });
@@ -98,6 +105,7 @@ function AuthPage() {
   const [countryCode, setCC]          = useState("+223");
   const [phone, setPhone]             = useState("");
   const [loading, setLoading]         = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [forgotSent, setForgotSent]   = useState(false);
 
   useEffect(() => {
@@ -106,14 +114,24 @@ function AuthPage() {
     // Immediate fallback from the URL (hash or query) in case the auth
     // event already fired before this listener was attached.
     if (isPasswordRecoveryUrl()) setMode("reset");
+    if (sessionStorage.getItem("google_auth_pending")) {
+      void supabase.auth.getSession().then(({ data }) => {
+        if (data.session && sessionStorage.getItem("google_auth_pending")) {
+          router.navigate({ to: "/auth/setup", replace: true });
+        }
+      });
+    }
 
     // Canonical Supabase signal for recovery sessions.
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") setMode("reset");
+      if (event === "SIGNED_IN" && sessionStorage.getItem("google_auth_pending")) {
+        router.navigate({ to: "/auth/setup", replace: true });
+      }
     });
 
     return () => subscription.unsubscribe();
-  }, []);
+  }, [router]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -197,6 +215,29 @@ function AuthPage() {
     }
   }
 
+  async function handleGoogleSignIn() {
+    setGoogleLoading(true);
+    try {
+      sessionStorage.setItem("google_auth_pending", "1");
+      if (mode === "signup") {
+        sessionStorage.setItem("google_signup_details", JSON.stringify({
+          fullName: fullName.trim(), bakeryName: bakeryName.trim(), phone: phone.trim(), countryCode,
+          signupPath, invitationCode: invCode.trim(),
+        }));
+      }
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/auth` },
+      });
+      if (error) throw error;
+    } catch {
+      sessionStorage.removeItem("google_auth_pending");
+      sessionStorage.removeItem("google_signup_details");
+      setGoogleLoading(false);
+      toast.error("La connexion Google n’a pas pu démarrer. Réessayez dans un instant.");
+    }
+  }
+
   const labels: Record<AuthMode, { eyebrow: string; title: string; subtitle: string }> = {
     signin: { eyebrow: "Connexion",            title: "Bon retour",               subtitle: "Accédez à votre boulangerie." },
     signup: { eyebrow: "Créer un compte",      title: "Bienvenue",                subtitle: signupPath === "trial" ? "7 jours pour essayer, sans engagement." : "Ouvrez votre espace en une minute." },
@@ -277,6 +318,16 @@ function AuthPage() {
             )}
 
             {(mode === "signin" || mode === "signup") && (
+              <>
+              <div className="mt-6 space-y-4">
+                <button type="button" onClick={handleGoogleSignIn} disabled={googleLoading || loading}
+                  className="btn-press inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground shadow-[var(--shadow-soft)] transition-colors hover:bg-secondary disabled:opacity-60">
+                  {googleLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleIcon />}
+                  {mode === "signin" ? "Continuer avec Google" : "S’inscrire avec Google"}
+                </button>
+                <div className="flex items-center gap-3 text-caption text-muted-foreground"><span className="h-px flex-1 bg-border" /><span>ou avec votre e-mail</span><span className="h-px flex-1 bg-border" /></div>
+                <p className="text-center text-caption text-muted-foreground">Connexion ou création de compte avec Google.</p>
+              </div>
               <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                 {mode === "signup" && <>
                   <Field label="Votre nom complet" htmlFor="full-name"><input id="full-name" type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="auth-input mt-1" placeholder="Aïcha Traoré" /></Field>
@@ -290,6 +341,7 @@ function AuthPage() {
                 <SubmitButton loading={loading} label={mode === "signin" ? "Accéder à ma boulangerie" : signupPath === "trial" ? "Démarrer mon essai gratuit" : "Créer mon espace"} />
                 {mode === "signup" && signupPath === "trial" && <p className="text-center text-caption text-muted-foreground">Sans carte bancaire. Un seul essai gratuit par boulangerie.</p>}
               </form>
+              </>
             )}
 
             {(mode === "signin" || mode === "signup") && <p className="mt-6 border-t border-border pt-5 text-center text-sm text-muted-foreground">{mode === "signin" ? "Nouveau sur MonStock ?" : "Vous avez déjà un compte ?"} <button onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="font-semibold text-foreground underline decoration-accent underline-offset-4">{mode === "signin" ? "Créer un espace" : "Se connecter"}</button></p>}
@@ -299,6 +351,15 @@ function AuthPage() {
       </main>
     </div>
   );
+}
+
+function GoogleIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 48 48" className="h-5 w-5">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" />
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.72 7.18l7.62 5.91c4.45-4.11 7.14-10.16 7.14-17.56Z" />
+    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z" />
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.83 2.27-8.28 2.27-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" />
+  </svg>;
 }
 
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {

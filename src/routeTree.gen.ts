@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedAnnouncementsRouteImport } from './routes/_authenticated/announcements'
 import { Route as AuthenticatedBatchTemplatesRouteImport } from './routes/_authenticated/batch-templates'
 import { Route as AuthenticatedBatchesRouteImport } from './routes/_authenticated/batches'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -24,6 +25,7 @@ import { Route as AuthenticatedRawMaterialsRouteImport } from './routes/_authent
 import { Route as AuthenticatedSalesRouteImport } from './routes/_authenticated/sales'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as AuthenticatedSyncRouteImport } from './routes/_authenticated/sync'
+import { Route as AuthSetupRouteImport } from './routes/auth.setup'
 import { Route as GuideCalculerMargeBoulangerieRouteImport } from './routes/guide.calculer-marge-boulangerie'
 import { Route as GuideGestionFourneesBoulangerieRouteImport } from './routes/guide.gestion-fournees-boulangerie'
 import { Route as GuideGestionStockBoulangerieRouteImport } from './routes/guide.gestion-stock-boulangerie'
@@ -43,6 +45,12 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAnnouncementsRoute =
+  AuthenticatedAnnouncementsRouteImport.update({
+    id: '/announcements',
+    path: '/announcements',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedBatchTemplatesRoute =
   AuthenticatedBatchTemplatesRouteImport.update({
     id: '/batch-templates',
@@ -105,6 +113,11 @@ const AuthenticatedSyncRoute = AuthenticatedSyncRouteImport.update({
   path: '/sync',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthSetupRoute = AuthSetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => AuthRoute,
+} as any)
 const GuideCalculerMargeBoulangerieRoute =
   GuideCalculerMargeBoulangerieRouteImport.update({
     id: '/guide/calculer-marge-boulangerie',
@@ -131,7 +144,8 @@ const JoinTokenRoute = JoinTokenRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
+  '/announcements': typeof AuthenticatedAnnouncementsRoute
   '/batch-templates': typeof AuthenticatedBatchTemplatesRoute
   '/batches': typeof AuthenticatedBatchesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -144,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/sales': typeof AuthenticatedSalesRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/sync': typeof AuthenticatedSyncRoute
+  '/auth/setup': typeof AuthSetupRoute
   '/guide/calculer-marge-boulangerie': typeof GuideCalculerMargeBoulangerieRoute
   '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
   '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
@@ -151,7 +166,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
+  '/announcements': typeof AuthenticatedAnnouncementsRoute
   '/batch-templates': typeof AuthenticatedBatchTemplatesRoute
   '/batches': typeof AuthenticatedBatchesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -164,6 +180,7 @@ export interface FileRoutesByTo {
   '/sales': typeof AuthenticatedSalesRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/sync': typeof AuthenticatedSyncRoute
+  '/auth/setup': typeof AuthSetupRoute
   '/guide/calculer-marge-boulangerie': typeof GuideCalculerMargeBoulangerieRoute
   '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
   '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
@@ -173,7 +190,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
+  '/_authenticated/announcements': typeof AuthenticatedAnnouncementsRoute
   '/_authenticated/batch-templates': typeof AuthenticatedBatchTemplatesRoute
   '/_authenticated/batches': typeof AuthenticatedBatchesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -186,6 +204,7 @@ export interface FileRoutesById {
   '/_authenticated/sales': typeof AuthenticatedSalesRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/_authenticated/sync': typeof AuthenticatedSyncRoute
+  '/auth/setup': typeof AuthSetupRoute
   '/guide/calculer-marge-boulangerie': typeof GuideCalculerMargeBoulangerieRoute
   '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
   '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
@@ -196,6 +215,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/announcements'
     | '/batch-templates'
     | '/batches'
     | '/dashboard'
@@ -208,6 +228,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/staff'
     | '/sync'
+    | '/auth/setup'
     | '/guide/calculer-marge-boulangerie'
     | '/guide/gestion-fournees-boulangerie'
     | '/guide/gestion-stock-boulangerie'
@@ -216,6 +237,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/announcements'
     | '/batch-templates'
     | '/batches'
     | '/dashboard'
@@ -228,6 +250,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/staff'
     | '/sync'
+    | '/auth/setup'
     | '/guide/calculer-marge-boulangerie'
     | '/guide/gestion-fournees-boulangerie'
     | '/guide/gestion-stock-boulangerie'
@@ -237,6 +260,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/announcements'
     | '/_authenticated/batch-templates'
     | '/_authenticated/batches'
     | '/_authenticated/dashboard'
@@ -249,6 +273,7 @@ export interface FileRouteTypes {
     | '/_authenticated/sales'
     | '/_authenticated/staff'
     | '/_authenticated/sync'
+    | '/auth/setup'
     | '/guide/calculer-marge-boulangerie'
     | '/guide/gestion-fournees-boulangerie'
     | '/guide/gestion-stock-boulangerie'
@@ -258,7 +283,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
+  AuthRoute: typeof AuthRouteWithChildren
   GuideCalculerMargeBoulangerieRoute: typeof GuideCalculerMargeBoulangerieRoute
   GuideGestionFourneesBoulangerieRoute: typeof GuideGestionFourneesBoulangerieRoute
   GuideGestionStockBoulangerieRoute: typeof GuideGestionStockBoulangerieRoute
@@ -287,6 +312,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/announcements': {
+      id: '/_authenticated/announcements'
+      path: '/announcements'
+      fullPath: '/announcements'
+      preLoaderRoute: typeof AuthenticatedAnnouncementsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/batch-templates': {
       id: '/_authenticated/batch-templates'
@@ -372,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSyncRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/auth/setup': {
+      id: '/auth/setup'
+      path: '/setup'
+      fullPath: '/auth/setup'
+      preLoaderRoute: typeof AuthSetupRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/guide/calculer-marge-boulangerie': {
       id: '/guide/calculer-marge-boulangerie'
       path: '/guide/calculer-marge-boulangerie'
@@ -404,6 +443,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAnnouncementsRoute: typeof AuthenticatedAnnouncementsRoute
   AuthenticatedBatchTemplatesRoute: typeof AuthenticatedBatchTemplatesRoute
   AuthenticatedBatchesRoute: typeof AuthenticatedBatchesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
@@ -419,6 +459,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAnnouncementsRoute: AuthenticatedAnnouncementsRoute,
   AuthenticatedBatchTemplatesRoute: AuthenticatedBatchTemplatesRoute,
   AuthenticatedBatchesRoute: AuthenticatedBatchesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
@@ -436,10 +477,20 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface AuthRouteChildren {
+  AuthSetupRoute: typeof AuthSetupRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthSetupRoute: AuthSetupRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
+  AuthRoute: AuthRouteWithChildren,
   GuideCalculerMargeBoulangerieRoute: GuideCalculerMargeBoulangerieRoute,
   GuideGestionFourneesBoulangerieRoute: GuideGestionFourneesBoulangerieRoute,
   GuideGestionStockBoulangerieRoute: GuideGestionStockBoulangerieRoute,

@@ -1366,6 +1366,15 @@ export type Database = {
         Args: { _bakery_name: string; _code: string }
         Returns: string
       }
+      complete_google_signup: {
+        Args: {
+          _bakery_name: string
+          _full_name: string
+          _invitation_code?: string | null
+          _phone: string
+        }
+        Returns: string
+      }
       claim_client_ref: { Args: { _ref: string }; Returns: boolean }
       cleanup_old_client_refs: {
         Args: Record<PropertyKey, never>
