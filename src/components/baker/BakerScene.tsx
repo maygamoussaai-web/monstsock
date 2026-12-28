@@ -1,11 +1,10 @@
 /**
  * src/components/baker/BakerScene.tsx
  * ─────────────────────────────────────────────────────────────
- * Scène Three.js — boulanger 3D + avion en papier SVG.
+ * Scène Three.js dédiée au boulanger 3D procédural.
  *
  * Props :
- *  flying   – true dès que l'utilisateur clique sur "Se connecter"
- *  onFlown  – appelé ~1.6 s après l'envol (navigation vers /dashboard)
+ *  flying   – true quand la carte commence à s'envoler (déclenche sa chute)
  *  compact  – cadrage mobile (hauteur réduite, caméra rapprochée)
  *
  * Garanties :
@@ -16,26 +15,27 @@
  *  • prefers-reduced-motion respecté.
  */
 
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
 import { Baker } from "./Baker";
 
 interface Props {
   flying: boolean;
-  onFlown?: () => void;
   compact?: boolean;
 }
 
-export function BakerScene({ flying, onFlown, compact = false }: Props) {
-  const onFlownRef = useRef(onFlown);
-  onFlownRef.current = onFlown;
+export function BakerScene({ flying, compact = false }: Props) {
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 
   useEffect(() => {
-    if (!flying) return;
-    const t = setTimeout(() => onFlownRef.current?.(), 1600);
-    return () => clearTimeout(t);
-  }, [flying]);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   const cam = compact
     ? { position: [-0.1, 1.3, 7.8] as [number, number, number], fov: 32 }
@@ -86,7 +86,7 @@ export function BakerScene({ flying, onFlown, compact = false }: Props) {
             standX={compact ? 0.05 : 0.18}
             scale={compact ? 0.96 : 1.06}
             flying={flying}
-            reduced={compact}
+            reduced={reducedMotion}
           />
         </Suspense>
 
@@ -106,92 +106,6 @@ export function BakerScene({ flying, onFlown, compact = false }: Props) {
         </mesh>
       </Canvas>
 
-      <PaperPlane active={flying} compact={compact} />
-      <style>{SCENE_CSS}</style>
     </div>
   );
 }
-
-function PaperPlane({ active, compact }: { active: boolean; compact: boolean }) {
-  if (!active) return null;
-  return (
-    <div className={`plane-root${compact ? " plane-compact" : ""}`}>
-      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <polygon className="plane-body"     points="0,40 120,20 80,50 70,78" />
-        <polygon className="plane-wing-top" points="0,40 120,20 80,40" />
-        <polygon className="plane-wing-bot" points="0,40 80,40 70,78" />
-        <line className="plane-fold"  x1="0" y1="40" x2="80" y2="40" strokeWidth="1" strokeLinecap="round" />
-        <line className="plane-shine" x1="10" y1="38" x2="75" y2="22" strokeWidth="1.5" strokeLinecap="round" opacity="0.55" />
-        <g className="plane-trail">
-          <line x1="-18" y1="40" x2="-58" y2="42" strokeWidth="1.5" strokeLinecap="round" opacity="0.35" />
-          <line x1="-18" y1="44" x2="-48" y2="46" strokeWidth="1"   strokeLinecap="round" opacity="0.22" />
-          <line x1="-18" y1="36" x2="-43" y2="37" strokeWidth="1"   strokeLinecap="round" opacity="0.16" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-const SCENE_CSS = `
-.plane-body     { fill: #f5f0e8; }
-.plane-wing-top { fill: #ede6d5; }
-.plane-wing-bot { fill: #e0d8c4; }
-.plane-fold     { stroke: #c2b89a; }
-.plane-shine    { stroke: #ffffff; }
-.plane-trail    { stroke: #c97c3d; }
-
-.plane-root {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 148px;
-  transform: translate(-50%, -50%) rotate(-8deg);
-  pointer-events: none;
-  z-index: 20;
-  animation:
-    plane-appear  0.20s cubic-bezier(0.34,1.36,0.64,1) 0s    both,
-    plane-hover   0.35s ease-in-out                     0.16s both,
-    plane-fly-out 0.95s cubic-bezier(0.55,0,0.75,0.1)  0.48s both;
-}
-.plane-compact { width: 100px; }
-
-@keyframes plane-appear {
-  0%   { opacity:0; transform:translate(-50%,-50%) scale(0.5)  rotate(-20deg); }
-  100% { opacity:1; transform:translate(-50%,-50%) scale(1)    rotate(-8deg);  }
-}
-@keyframes plane-hover {
-  0%   { transform:translate(-50%,-50%)  scale(1)    rotate(-8deg);  }
-  50%  { transform:translate(-50%,-56%)  scale(1.04) rotate(-12deg); }
-  100% { transform:translate(-50%,-52%)  scale(1)    rotate(-9deg);  }
-}
-@keyframes plane-fly-out {
-  0%   { opacity:1;   transform:translate(-50%,-52%)  scale(1)    rotate(-9deg);  }
-  28%  { opacity:1;   transform:translate(0%,-100%)   scale(0.82) rotate(-24deg); }
-  60%  { opacity:0.9; transform:translate(60%,-160%)  scale(0.60) rotate(-34deg); }
-  100% { opacity:0;   transform:translate(140%,-240%) scale(0.26) rotate(-44deg); }
-}
-
-.plane-root .plane-wing-top {
-  animation: wing-top 0.16s ease-in-out 0.48s infinite alternate;
-  transform-origin: 0 40px;
-}
-.plane-root .plane-wing-bot {
-  animation: wing-bot 0.20s ease-in-out 0.52s infinite alternate;
-  transform-origin: 0 40px;
-}
-.plane-root .plane-trail {
-  animation: trail-fade 0.26s ease-in-out 0.48s infinite alternate;
-}
-@keyframes wing-top   { 0%{transform:skewY(-1deg)}  100%{transform:skewY(1.5deg)}  }
-@keyframes wing-bot   { 0%{transform:skewY(1.5deg)} 100%{transform:skewY(-1deg)}   }
-@keyframes trail-fade { 0%{opacity:1}               100%{opacity:0.3}               }
-
-@media (prefers-reduced-motion: reduce) {
-  .plane-root {
-    animation: plane-appear 0.001ms both, plane-fly-out 0.001ms 0.001ms both !important;
-  }
-  .plane-root .plane-wing-top,
-  .plane-root .plane-wing-bot,
-  .plane-root .plane-trail { animation: none !important; }
-}
-`;

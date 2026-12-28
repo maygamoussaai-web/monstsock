@@ -567,13 +567,34 @@
 
 .auth-brand-reveal { animation: auth-rise-in 760ms cubic-bezier(.2,.75,.25,1) both; }
 .auth-story-copy > * { animation: auth-rise-in 820ms cubic-bezier(.2,.75,.25,1) both; }
+.auth-story-copy, .auth-brand-reveal, .auth-footer { position: relative; z-index: 2; }
+.auth-baker-overlay { position: absolute; z-index: 1; inset: 9% 0 3%; pointer-events: none; }
+.auth-baker-overlay > div { width: 100%; height: 100%; min-height: 280px; }
 .auth-story-eyebrow { animation-delay: 100ms !important; }
 .auth-story-title { animation-delay: 190ms !important; }
 .auth-story-description { animation-delay: 280ms !important; }
-.auth-bread-art { animation: auth-rise-in 900ms 390ms cubic-bezier(.2,.75,.25,1) both; }
 .auth-benefit { animation: auth-rise-in 700ms cubic-bezier(.2,.75,.25,1) both; }
 .auth-footer { animation: auth-rise-in 800ms 540ms cubic-bezier(.2,.75,.25,1) both; }
 .auth-form-reveal { animation: auth-form-arrive 900ms cubic-bezier(.18,.78,.2,1) both; }
+
+.auth-form-panel { position: relative; z-index: 2; transform-origin: 54% 50%; transform-style: preserve-3d; }
+.auth-form-panel--folding { pointer-events: none; animation: auth-card-lift-fold 1.85s cubic-bezier(.2,.72,.18,1) both; }
+.auth-form-panel--folding > :not(.auth-paper-fold) { animation: auth-card-content-fold 420ms ease-in both; }
+.auth-paper-fold { position: absolute; z-index: 5; inset: 0; overflow: hidden; border-radius: inherit; opacity: 0; pointer-events: none; perspective: 900px; animation: auth-paper-sheet 1.15s cubic-bezier(.28,.65,.24,1) .18s both; }
+.auth-paper-fold > span { position: absolute; display: block; background: linear-gradient(145deg, #fffdf8, #e9e0d2); box-shadow: inset 0 0 0 1px rgb(123 91 62 / .13); backface-visibility: hidden; }
+.auth-paper-back { inset: 0; clip-path: polygon(0 0,100% 0,50% 54%); transform-origin: 50% 0; animation: auth-fold-top 680ms cubic-bezier(.3,.7,.22,1) .2s both; }
+.auth-paper-left { inset: 0; clip-path: polygon(0 0,50% 54%,0 100%); transform-origin: 0 50%; animation: auth-fold-side 620ms cubic-bezier(.3,.7,.22,1) .36s both; }
+.auth-paper-right { inset: 0; clip-path: polygon(100% 0,50% 54%,100% 100%); transform-origin: 100% 50%; animation: auth-fold-side 620ms cubic-bezier(.3,.7,.22,1) .44s both reverse; }
+.auth-paper-bottom { inset: 0; clip-path: polygon(0 100%,50% 54%,100% 100%); transform-origin: 50% 100%; animation: auth-fold-bottom 520ms cubic-bezier(.3,.7,.22,1) .53s both; }
+.auth-paper-crease { left: 12%; right: 12%; top: 54%; height: 1px; opacity: .55; background: #bbaa91 !important; transform: scaleX(.1); transform-origin: left; animation: auth-fold-crease 360ms ease-out .38s both; }
+.auth-plane-flight { position: fixed; z-index: 100; width: clamp(104px, 10vw, 152px); aspect-ratio: 160 / 104; pointer-events: none; transform: translate(-50%,-50%); animation: auth-plane-launch 1.14s cubic-bezier(.48,.02,.78,.25) .5s both; }
+.auth-plane-flight svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 50%; animation: auth-plane-fold-open 500ms cubic-bezier(.2,.75,.25,1) both; }
+.auth-plane-shadow { fill: rgb(64 43 28 / .12); transform: translate(0, 5px); }
+.auth-plane-wing-back { fill: #eee7da; stroke: #c9baa3; stroke-width: 1; stroke-linejoin: round; transform-origin: 50% 58%; animation: auth-wing-flex-back 260ms ease-in-out .5s infinite alternate; }
+.auth-plane-wing-front { fill: #fffdf8; stroke: #bba98e; stroke-width: 1; stroke-linejoin: round; transform-origin: 50% 56%; animation: auth-wing-flex-front 320ms ease-in-out .52s infinite alternate; }
+.auth-plane-fold { fill: #e2d7c5; stroke: #bba98e; stroke-width: 1; stroke-linejoin: round; }
+.auth-plane-highlight { stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: .8; }
+.auth-plane-trail { stroke: var(--color-accent); stroke-linecap: round; animation: auth-plane-trail 250ms ease-in-out .5s infinite alternate; }
 
 .auth-loading-screen { background: var(--color-background); }
 .auth-loading-card { animation: auth-loading-enter 900ms cubic-bezier(.18,.78,.2,1) both; }
@@ -590,18 +611,6 @@
 .ms-mark-line { stroke: var(--color-primary); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90; stroke-dashoffset: 90; animation: ms-mark-draw 1.8s ease-in-out infinite alternate; }
 .ms-mark-point { fill: var(--color-accent); transform-box: fill-box; transform-origin: center; animation: ms-mark-point 1.8s ease-in-out infinite alternate; }
 
-.auth-ledger-scene { width: 100%; max-width: 520px; }
-.auth-ledger-art { display: block; width: 100%; height: auto; }
-.auth-ledger-kicker, .auth-ledger-label, .auth-ledger-foot { fill: var(--color-muted-foreground); font-family: var(--font-sans); font-size: 10px; font-weight: 650; letter-spacing: 1.1px; }
-.auth-ledger-title { fill: var(--color-foreground); font-family: var(--font-display); font-size: 23px; font-weight: 500; letter-spacing: -.5px; }
-.auth-ledger-subtitle { fill: var(--color-muted-foreground); font-family: var(--font-sans); font-size: 12px; }
-.auth-ledger-label { font-size: 9px; letter-spacing: .8px; }
-.auth-ledger-foot { font-size: 8px; letter-spacing: .8px; }
-.auth-ledger-bar { transform-box: fill-box; transform-origin: center bottom; animation: auth-ledger-bar-rise 2.8s cubic-bezier(.2,.7,.2,1) both infinite alternate; }
-.auth-ledger-bar-two { animation-delay: 160ms; }
-.auth-ledger-bar-three { animation-delay: 320ms; }
-.auth-ledger-line { stroke-dasharray: 360; stroke-dashoffset: 360; animation: auth-ledger-line-draw 3.8s cubic-bezier(.45,0,.2,1) both infinite alternate; }
-.auth-ledger-point { transform-box: fill-box; transform-origin: center; animation: auth-ledger-point 2.8s ease-in-out infinite alternate; }
 
 .auth-input {
   width: 100%;
@@ -634,22 +643,52 @@
 @keyframes ms-mark-rise { from { transform: scaleY(.82); opacity: .68; } to { transform: scaleY(1); opacity: 1; } }
 @keyframes ms-mark-draw { from { stroke-dashoffset: 90; opacity: .5; } to { stroke-dashoffset: 0; opacity: 1; } }
 @keyframes ms-mark-point { from { transform: scale(.88); } to { transform: scale(1.08); } }
-@keyframes auth-ledger-bar-rise { from { transform: scaleY(.94); } to { transform: scaleY(1.04); } }
-@keyframes auth-ledger-line-draw { from { stroke-dashoffset: 360; opacity: .65; } to { stroke-dashoffset: 0; opacity: 1; } }
-@keyframes auth-ledger-point { from { transform: scale(.9); } to { transform: scale(1.08); } }
+@keyframes auth-card-lift-fold {
+  0%, 8% { transform: perspective(1000px) translateY(0) rotateX(0) scale(1); opacity: 1; }
+  20% { transform: perspective(1000px) translateY(-12px) rotateX(5deg) scale(1.015); }
+  48% { transform: perspective(1000px) translateY(-16px) rotateX(1deg) scale(.9,.96); }
+  75% { transform: perspective(1000px) translateY(-30px) rotateX(8deg) rotateZ(-8deg) scale(.45,.58); opacity: .92; }
+  100% { transform: perspective(1000px) translateY(-68px) rotateX(14deg) rotateZ(-24deg) scale(.12,.2); opacity: 0; }
+}
+@keyframes auth-card-content-fold { 0% { opacity: 1; filter: blur(0); } 100% { opacity: 0; filter: blur(2px); } }
+@keyframes auth-paper-sheet { 0%, 10% { opacity: 0; } 24%, 62% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes auth-fold-top { 0% { transform: rotateX(0); filter: brightness(1); } 55% { transform: rotateX(58deg); filter: brightness(1.04); } 100% { transform: rotateX(0); filter: brightness(.98); } }
+@keyframes auth-fold-side { 0% { transform: rotateY(0); } 55% { transform: rotateY(62deg); } 100% { transform: rotateY(0); } }
+@keyframes auth-fold-bottom { 0% { transform: rotateX(0); } 60% { transform: rotateX(-48deg); } 100% { transform: rotateX(0); } }
+@keyframes auth-fold-crease { 0% { transform: scaleX(.1); opacity: 0; } 60% { transform: scaleX(1); opacity: .6; } 100% { transform: scaleX(.1); opacity: 0; } }
+@keyframes auth-plane-launch {
+  0% { opacity: 0; transform: translate(-50%,-50%) translate3d(0,0,0) scale(.24) rotate(1deg); }
+  14% { opacity: 1; transform: translate(-50%,-50%) translate3d(0,-4px,0) scale(1.04) rotate(-2deg); }
+  24% { transform: translate(-50%,-50%) translate3d(0,0,0) scale(1) rotate(0); }
+  45% { opacity: 1; transform: translate(-50%,-50%) translate3d(12vw,-13vh,0) scale(.82) rotate(-9deg); }
+  70% { opacity: .92; transform: translate(-50%,-50%) translate3d(27vw,-38vh,0) scale(.48) rotate(-18deg); }
+  100% { opacity: .12; transform: translate(-50%,-50%) translate3d(46vw,-72vh,0) scale(.16) rotate(-30deg); }
+}
+@keyframes auth-plane-fold-open { 0% { opacity: .45; transform: scale(.6) rotate(-12deg); } 25% { opacity: 1; transform: scale(1.04) rotate(2deg); } 52%, 100% { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes auth-wing-flex-back { from { transform: rotateY(-2deg) rotateX(0); } to { transform: rotateY(2deg) rotateX(2deg); } }
+@keyframes auth-wing-flex-front { from { transform: rotateY(2deg) rotateX(0); } to { transform: rotateY(-2deg) rotateX(-1.5deg); } }
+@keyframes auth-plane-trail { from { opacity: .32; transform: translateX(0); } to { opacity: .8; transform: translateX(-4px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .finance-bar { animation: none; }
   .auth-brand-reveal,
-  .auth-story-copy > *, .auth-bread-art, .auth-benefit, .auth-footer,
+  .auth-story-copy > *, .auth-benefit, .auth-footer,
   .auth-form-reveal,
   .auth-loading-card, .auth-loading-progress span,
   .ms-mark-bar, .ms-mark-line, .ms-mark-point,
-  .auth-ledger-bar, .auth-ledger-line, .auth-ledger-point { animation: none !important; }
+  .auth-plane-flight, .auth-plane-flight svg,
+  .auth-plane-wing-back, .auth-plane-wing-front, .auth-plane-trail,
+  .auth-form-panel--folding, .auth-form-panel--folding > :not(.auth-paper-fold),
+  .auth-paper-fold, .auth-paper-fold > span { animation: none !important; }
+  .auth-form-panel--folding { transform: none !important; opacity: 1 !important; }
+}
+
+@media (max-width: 1023px) {
+  .auth-baker-overlay { position: relative; inset: auto; width: 100%; height: 200px; margin-bottom: .25rem; }
+  .auth-baker-overlay > div { min-height: 200px; }
 }
 
 @media (max-height: 820px) and (min-width: 1024px) {
-  .auth-bread-art { max-width: 390px; margin-top: 1.25rem; }
   .auth-story-copy { padding-block: 1rem; }
   .auth-story-title { font-size: clamp(2.25rem, 4.1vw, 3.2rem); }
   .auth-story-description { margin-top: 1rem; }

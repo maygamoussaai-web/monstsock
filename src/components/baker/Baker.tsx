@@ -145,6 +145,7 @@ export function Baker({
     const s = state.current;
     s.t += dt;
     if (flying && s.f < 0) s.f = 0;
+    else if (!flying && s.f >= 0) s.f = -1;
     if (s.f >= 0) s.f += dt;
 
     const p = basePose();
@@ -268,28 +269,28 @@ export function Baker({
     const f = s.f;
     if (f >= 0) {
       // 1) il suit l'avion des yeux
-      const follow = seg(f, 0, 0.5);
+      const follow = seg(f, 0, 0.3);
       p.headY = lerp(p.headY, 0.55, easeOutCubic(follow));
       p.headX = lerp(p.headX, -0.42, easeOutCubic(follow));
       p.torsoX = lerp(p.torsoX, -0.14, easeOutCubic(follow));
       // 2) il regarde l'emplacement vide et réalise
-      const realize = seg(f, 0.55, 0.3);
+      const realize = seg(f, 0.32, 0.22);
       p.headX = lerp(p.headX, 0.2, easeInOutCubic(realize));
       p.headY = lerp(p.headY, 0.42, easeInOutCubic(realize));
       // 3) déséquilibre : le ventre entraîne le corps
-      const tip = seg(f, 0.85, 0.32);
+      const tip = seg(f, 0.55, 0.2);
       p.rootZ += lerp(0, 0.3, easeInOutCubic(tip));
       p.torsoZ += lerp(0, 0.14, easeInOutCubic(tip));
       // 4) il tente de se rattraper (bras qui battent l'air)
-      const save = seg(f, 1.05, 0.35);
-      const flail = Math.sin((f - 1.05) * 16) * 0.5 * save;
+      const save = seg(f, 0.72, 0.22);
+      const flail = Math.sin((f - 0.72) * 16) * 0.5 * save;
       p.shL.z = lerp(p.shL.z, -1.5 + flail, save);
       p.shR.z = lerp(p.shR.z, 1.3 - flail, save);
       p.rootZ += lerp(0, -0.12, save) + flail * 0.05;
       p.hipR = lerp(p.hipR, 0.5, save);
       p.kneeR = lerp(p.kneeR, -0.6, save);
       // 5) il trébuche et tombe sur les fesses, avec du poids
-      const fall = easeInCubicSoft(seg(f, 1.4, 0.55));
+      const fall = easeInCubicSoft(seg(f, 0.94, 0.42));
       p.rootZ = lerp(p.rootZ, 0.62, fall);
       p.rootY = lerp(p.rootY, -0.52, fall);
       p.hipL = lerp(p.hipL, 1.35, fall);
@@ -303,11 +304,11 @@ export function Baker({
       p.elbR = lerp(p.elbR, -0.5, fall);
       p.headX = lerp(p.headX, -0.18, fall);
       p.headY = lerp(p.headY, 0.1, fall);
-      p.mouth = Math.max(p.mouth, 0.7 * clamp01(seg(f, 0.9, 0.4)) * (1 - seg(f, 2.6, 0.6)));
+      p.mouth = Math.max(p.mouth, 0.7 * clamp01(seg(f, 0.72, 0.3)) * (1 - seg(f, 1.55, 0.3)));
       p.bagZ = lerp(p.bagZ, -1.35, fall);
       // Rebond au contact du sol (petit, sans violence) + baguette qui ballotte
-      if (f > 1.9) {
-        const b = Math.exp(-(f - 1.9) * 5.5) * Math.sin((f - 1.9) * 15);
+      if (f > 1.36) {
+        const b = Math.exp(-(f - 1.36) * 5.5) * Math.sin((f - 1.36) * 15);
         p.rootY += b * 0.05;
         p.torsoZ += b * 0.09;
         p.bagZ += b * 0.35;

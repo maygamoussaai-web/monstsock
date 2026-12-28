@@ -8,14 +8,18 @@
  */
 
 import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { choosePostAuthDestination, isGoogleAuthUser } from "@/lib/auth-flow";
 import { toast } from "sonner";
 import { Wheat, Loader2, Eye, EyeOff, CheckCircle2, ArrowLeft } from "lucide-react";
-import { BaguetteFlourish } from "@/components/baker/BaguetteFlourish";
+import { PaperPlaneFlight } from "@/components/baker/PaperPlaneFlight";
 import { BaguetteLoader } from "@/components/Loader";
+
+const BakerScene = lazy(() =>
+  import("@/components/baker/BakerScene").then((module) => ({ default: module.BakerScene }))
+);
 
 export const Route = createFileRoute("/auth/")({
   ssr: false,
@@ -49,6 +53,9 @@ const COUNTRY_CODES = [
 
 type AuthMode   = "signin" | "signup" | "forgot" | "reset";
 type SignupPath = "trial" | "code";
+
+const LOGIN_FLIGHT_MS = 1900;
+const BAKER_REACTION_DELAY_MS = 440;
 
 function firstNameOf(s?: string | null) {
   if (!s) return null;
@@ -94,12 +101,33 @@ function AuthPage() {
   const [countryCode, setCC]          = useState("+223");
   const [phone, setPhone]             = useState("");
   const [loading, setLoading]         = useState(false);
+  const [flying, setFlying]           = useState(false);
+  const [bakerFalling, setBakerFalling] = useState(false);
+  const [flightOrigin, setFlightOrigin] = useState<{ x: number; y: number } | null>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [forgotSent, setForgotSent]   = useState(false);
   const [resolvingSession, setResolvingSession] = useState(true);
   const [routingError, setRoutingError] = useState(false);
   const [sessionAttempt, setSessionAttempt] = useState(0);
   const routingRef = useRef(false);
+  const formPanelRef = useRef<HTMLDivElement>(null);
+  const flightStartRef = useRef<number | null>(null);
+  const bakerFallTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [compactScene, setCompactScene] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1023px)");
+    const update = () => setCompactScene(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => () => {
+    if (bakerFallTimerRef.current) clearTimeout(bakerFallTimerRef.current);
+  }, []);
 
   // A single post-auth router for password, Google and invitation flows.
   // Supabase may emit SIGNED_IN before the OAuth callback has finished
@@ -206,6 +234,17 @@ function AuthPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animateLogin = mode === "signin" && !reducedMotion;
+    if (animateLogin) {
+      const rect = formPanelRef.current?.getBoundingClientRect();
+      if (rect) {
+        flightStartRef.current = performance.now();
+        setFlightOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+        setFlying(true);
+        bakerFallTimerRef.current = setTimeout(() => setBakerFalling(true), BAKER_REACTION_DELAY_MS);
+      }
+    }
     setLoading(true);
     try {
       if (mode === "signup") {
@@ -242,6 +281,10 @@ function AuthPage() {
               .replace(/\s+/g, " ").trim();
         } catch { /* salut générique */ }
         toast.success(greeting);
+        if (animateLogin && flightStartRef.current !== null) {
+          const remaining = Math.max(0, LOGIN_FLIGHT_MS - (performance.now() - flightStartRef.current));
+          if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
+        }
         await routeAfterAuth(data.user);
 
       } else if (mode === "forgot") {
@@ -259,6 +302,14 @@ function AuthPage() {
       }
 
     } catch (err: any) {
+      if (flightStartRef.current !== null) {
+        if (bakerFallTimerRef.current) clearTimeout(bakerFallTimerRef.current);
+        bakerFallTimerRef.current = null;
+        flightStartRef.current = null;
+        setFlying(false);
+        setBakerFalling(false);
+        setFlightOrigin(null);
+      }
       const raw = typeof err?.message === "string" ? err.message : "";
       if (mode === "signup") {
         if (isNetworkIssue(err))
@@ -330,7 +381,12 @@ function AuthPage() {
   }
 
   return (
-    <div className="auth-shell min-h-screen bg-background lg:grid lg:grid-cols-[1.05fr_.95fr]">
+    <div className="auth-shell relative min-h-screen bg-background lg:grid lg:grid-cols-[1.05fr_.95fr]">
+      <div className="auth-baker-overlay" aria-hidden="true">
+        <Suspense fallback={null}>
+          <BakerScene flying={bakerFalling} compact={compactScene} />
+        </Suspense>
+      </div>
       <aside className="auth-story relative hidden min-h-screen overflow-hidden border-r border-border lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="finance-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative flex items-center gap-3 auth-brand-reveal">
@@ -345,19 +401,25 @@ function AuthPage() {
           <div className="auth-benefit-row mt-8 grid grid-cols-3 gap-px overflow-hidden border border-border bg-border">
             {["Marge lisible", "Pertes ciblées", "Stock maîtrisé"].map((item, index) => <div key={item} style={{ animationDelay: `${520 + index * 100}ms` }} className="auth-benefit bg-background/80 px-4 py-4 text-center text-xs font-medium backdrop-blur-sm">{item}</div>)}
           </div>
-          <div className="auth-bread-art mt-9 max-w-md"><BaguetteFlourish /></div>
         </div>
         <div className="auth-footer relative flex items-center justify-between text-xs text-muted-foreground"><span>© {new Date().getFullYear()} MonStock</span><span>Conçu au Mali</span></div>
       </aside>
 
       <main className="flex min-h-screen items-start justify-center px-5 py-6 sm:px-8 sm:py-10 lg:items-center lg:overflow-y-auto lg:px-12">
-        <div className="auth-form-reveal w-full max-w-md xl:max-w-lg">
+        <div className="auth-form-reveal relative z-10 w-full max-w-md xl:max-w-lg">
           <div className="mb-7 flex items-center justify-between lg:hidden">
             <div className="flex items-center gap-2.5"><div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Wheat className="h-4 w-4" /></div><div><p className="font-display leading-none">MonStock</p><p className="mt-1 text-caption uppercase tracking-[0.2em] text-muted-foreground">Gestion pour boulangeries</p></div></div>
             <span className="rounded-full border border-border bg-card px-3 py-1.5 text-caption font-medium text-muted-foreground">Essai 7 jours</span>
           </div>
 
-          <div className="auth-form-panel border border-border bg-card/75 p-5 shadow-[var(--shadow-lift)] backdrop-blur-xl sm:p-8">
+          <div ref={formPanelRef} className={`auth-form-panel border border-border bg-card/75 p-5 shadow-[var(--shadow-lift)] backdrop-blur-xl sm:p-8${flying ? " auth-form-panel--folding" : ""}`}>
+            <div className="auth-paper-fold" aria-hidden="true">
+              <span className="auth-paper-back" />
+              <span className="auth-paper-left" />
+              <span className="auth-paper-right" />
+              <span className="auth-paper-bottom" />
+              <span className="auth-paper-crease" />
+            </div>
             {(mode === "forgot" || mode === "reset") && (
               <button type="button" onClick={() => { setMode("signin"); setForgotSent(false); }} className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
                 <ArrowLeft className="h-4 w-4" /> Retour à la connexion
@@ -445,6 +507,7 @@ function AuthPage() {
           <p className="mt-5 text-center text-caption leading-relaxed text-muted-foreground lg:hidden">Suivez vos ventes, vos coûts, vos pertes et votre marge depuis un seul espace.</p>
         </div>
       </main>
+      <PaperPlaneFlight active={flying} origin={flightOrigin} />
     </div>
   );
 }
