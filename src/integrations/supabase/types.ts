@@ -50,6 +50,40 @@ export type Database = {
           },
         ]
       }
+      admin_audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          details: NonNullable<Json>
+          id: string
+          target_id: string | null
+          target_label: string | null
+          target_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          target_id?: string | null
+          target_label?: string | null
+          target_type: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          target_id?: string | null
+          target_label?: string | null
+          target_type?: string
+        }
+        Relationships: []
+      }
       admin_email_allowlist: {
         Row: {
           created_at: string
@@ -134,6 +168,39 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      bakery_admin_notes: {
+        Row: {
+          bakery_id: string
+          created_at: string
+          notes: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bakery_id: string
+          created_at?: string
+          notes?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          bakery_id?: string
+          created_at?: string
+          notes?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bakery_admin_notes_bakery_id_fkey"
+            columns: ["bakery_id"]
+            isOneToOne: true
+            referencedRelation: "bakeries"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       bakery_invitations: {
         Row: {
@@ -1213,6 +1280,76 @@ export type Database = {
           },
         ]
       }
+      subscription_payments: {
+        Row: {
+          amount_xof: number
+          bakery_id: string
+          created_at: string
+          currency: string
+          id: string
+          method: string
+          notes: string | null
+          paid_at: string
+          period_end: string | null
+          period_start: string | null
+          plan: string
+          recorded_by: string | null
+          reference: string | null
+          subscription_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_xof: number
+          bakery_id: string
+          created_at?: string
+          currency?: string
+          id?: string
+          method?: string
+          notes?: string | null
+          paid_at?: string
+          period_end?: string | null
+          period_start?: string | null
+          plan: string
+          recorded_by?: string | null
+          reference?: string | null
+          subscription_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_xof?: number
+          bakery_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          method?: string
+          notes?: string | null
+          paid_at?: string
+          period_end?: string | null
+          period_start?: string | null
+          plan?: string
+          recorded_by?: string | null
+          reference?: string | null
+          subscription_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_payments_bakery_id_fkey"
+            columns: ["bakery_id"]
+            isOneToOne: false
+            referencedRelation: "bakeries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_payments_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscriptions: {
         Row: {
           bakery_id: string | null
@@ -1302,7 +1439,19 @@ export type Database = {
     }
     Functions: {
       accept_bakery_invitation: { Args: { _token: string }; Returns: string }
+      admin_attach_user_to_bakery: {
+        Args: {
+          _bakery_id: string
+          _role?: Database["public"]["Enums"]["bakery_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
       admin_delete_bakery: { Args: { _bakery_id: string }; Returns: undefined }
+      admin_delete_orphan_user: {
+        Args: { _user_id: string }
+        Returns: undefined
+      }
       admin_get_user: {
         Args: { _user_id: string }
         Returns: {
@@ -1342,6 +1491,16 @@ export type Database = {
           user_id: string
         }[]
       }
+      admin_log_action: {
+        Args: {
+          _action: string
+          _details?: Json
+          _target_id?: string
+          _target_label?: string
+          _target_type: string
+        }
+        Returns: string
+      }
       admin_set_subscription_status: {
         Args: { _status: string; _subscription_id: string }
         Returns: string
@@ -1366,15 +1525,6 @@ export type Database = {
         Args: { _bakery_name: string; _code: string }
         Returns: string
       }
-      complete_google_signup: {
-        Args: {
-          _bakery_name: string
-          _full_name: string
-          _invitation_code?: string | null
-          _phone: string
-        }
-        Returns: string
-      }
       claim_client_ref: { Args: { _ref: string }; Returns: boolean }
       cleanup_old_client_refs: {
         Args: Record<PropertyKey, never>
@@ -1383,6 +1533,15 @@ export type Database = {
       close_sales_session: {
         Args: { _client_ref?: string; _session_id: string }
         Returns: undefined
+      }
+      complete_google_signup: {
+        Args: {
+          _bakery_name: string
+          _full_name: string
+          _invitation_code?: string
+          _phone: string
+        }
+        Returns: string
       }
       create_bakery_invitation: {
         Args: { _bakery_id: string }

@@ -25,6 +25,7 @@ import { Route as AuthenticatedRawMaterialsRouteImport } from './routes/_authent
 import { Route as AuthenticatedSalesRouteImport } from './routes/_authenticated/sales'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as AuthenticatedSyncRouteImport } from './routes/_authenticated/sync'
+import { Route as AuthIndexRouteImport } from './routes/auth.index'
 import { Route as AuthSetupRouteImport } from './routes/auth.setup'
 import { Route as GuideCalculerMargeBoulangerieRouteImport } from './routes/guide.calculer-marge-boulangerie'
 import { Route as GuideGestionFourneesBoulangerieRouteImport } from './routes/guide.gestion-fournees-boulangerie'
@@ -113,6 +114,11 @@ const AuthenticatedSyncRoute = AuthenticatedSyncRouteImport.update({
   path: '/sync',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthIndexRoute = AuthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthSetupRoute = AuthSetupRouteImport.update({
   id: '/setup',
   path: '/setup',
@@ -163,10 +169,10 @@ export interface FileRoutesByFullPath {
   '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
   '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
   '/join/$token': typeof JoinTokenRoute
+  '/auth/': typeof AuthIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRouteWithChildren
   '/announcements': typeof AuthenticatedAnnouncementsRoute
   '/batch-templates': typeof AuthenticatedBatchTemplatesRoute
   '/batches': typeof AuthenticatedBatchesRoute
@@ -185,6 +191,7 @@ export interface FileRoutesByTo {
   '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
   '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
   '/join/$token': typeof JoinTokenRoute
+  '/auth': typeof AuthIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -209,6 +216,7 @@ export interface FileRoutesById {
   '/guide/gestion-fournees-boulangerie': typeof GuideGestionFourneesBoulangerieRoute
   '/guide/gestion-stock-boulangerie': typeof GuideGestionStockBoulangerieRoute
   '/join/$token': typeof JoinTokenRoute
+  '/auth/': typeof AuthIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -233,10 +241,10 @@ export interface FileRouteTypes {
     | '/guide/gestion-fournees-boulangerie'
     | '/guide/gestion-stock-boulangerie'
     | '/join/$token'
+    | '/auth/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/auth'
     | '/announcements'
     | '/batch-templates'
     | '/batches'
@@ -255,6 +263,7 @@ export interface FileRouteTypes {
     | '/guide/gestion-fournees-boulangerie'
     | '/guide/gestion-stock-boulangerie'
     | '/join/$token'
+    | '/auth'
   id:
     | '__root__'
     | '/'
@@ -278,6 +287,7 @@ export interface FileRouteTypes {
     | '/guide/gestion-fournees-boulangerie'
     | '/guide/gestion-stock-boulangerie'
     | '/join/$token'
+    | '/auth/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -404,6 +414,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSyncRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/auth/': {
+      id: '/auth/'
+      path: '/'
+      fullPath: '/auth/'
+      preLoaderRoute: typeof AuthIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/auth/setup': {
       id: '/auth/setup'
       path: '/setup'
@@ -479,10 +496,12 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface AuthRouteChildren {
   AuthSetupRoute: typeof AuthSetupRoute
+  AuthIndexRoute: typeof AuthIndexRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthSetupRoute: AuthSetupRoute,
+  AuthIndexRoute: AuthIndexRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)

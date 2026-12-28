@@ -1,19 +1,21 @@
-import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, Loader2, Wheat } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { hasLocalSession } from "@/lib/auth-local";
 
 export const Route = createFileRoute("/auth/setup")({
   ssr: false,
-  beforeLoad: async () => {
-    // Keep this guard aligned with /auth's synchronous guard. Awaiting an
-    // independent Supabase session refresh here can report no user while the
-    // OAuth callback is still persisting the session, sending /auth back to
-    // /auth/setup and creating a redirect loop.
-    if (!hasLocalSession()) throw redirect({ to: "/auth" });
-  },
+  head: () => ({
+    meta: [
+      { title: "Finaliser votre boulangerie — MonStock" },
+      { name: "description", content: "Finalisez votre espace MonStock après la connexion Google." },
+      { property: "og:title", content: "Finaliser votre boulangerie — MonStock" },
+      { property: "og:description", content: "Configurez votre boulangerie et commencez à suivre vos opérations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: GoogleSignupSetup,
 });
 
@@ -66,21 +68,17 @@ function GoogleSignupSetup() {
     void (async () => {
       try {
         setLoadError(false);
-        // OAuth PKCE may have just returned while the auth client is still
-        // restoring the session. Prefer the locally persisted session first,
-        // then refresh the user with Supabase when the network is available.
+        setReady(false);
+        // getSession() attends l'initialisation de supabase-js, y compris
+        // l'échange PKCE du retour Google. Aucun appel réseau supplémentaire
+        // ne doit transformer une session en cours de restauration en échec.
         const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
         if (sessionError) throw sessionError;
-        let authUser = sessionData.session?.user ?? null;
-        if (!authUser) {
-          const { data, error } = await supabase.auth.getUser();
-          if (error) throw error;
-          authUser = data.user;
-        }
+        const authUser = sessionData.session?.user ?? null;
         if (!active) return;
         if (!authUser) {
           sessionStorage.removeItem("google_auth_pending");
-          router.navigate({ to: "/auth", replace: true });
+          setLoadError(true);
           return;
         }
         const { data: member, error: memberError } = await supabase
@@ -140,9 +138,10 @@ function GoogleSignupSetup() {
         _full_name: `${firstName.trim()} ${lastName.trim()}`.trim(),
         _bakery_name: bakeryName.trim(),
         _phone: `${countryCode} ${phone.trim()}`,
-        _invitation_code: signupPath === "code" ? invitationCode.trim().toUpperCase() : null,
+        _invitation_code: signupPath === "code" ? invitationCode.trim().toUpperCase() : undefined,
       });
       if (error) throw error;
+      sessionStorage.removeItem("google_auth_pending");
       sessionStorage.removeItem("google_signup_details");
       toast.success(
         signupPath === "trial"
@@ -257,7 +256,7 @@ function GoogleSignupSetup() {
             {!ready ? (
               loadError ? (
                 <div className="mt-6 rounded-lg border border-border bg-background p-5 text-center">
-                  <p className="text-sm text-foreground">La session Google n’a pas pu être restaurée.</p>
+                  <p className="text-sm text-foreground">La session Google n’a pas pu être vérifiée.</p>
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                     Vérifiez votre connexion, puis relancez la vérification ou reconnectez-vous.
                   </p>
