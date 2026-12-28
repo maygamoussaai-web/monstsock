@@ -1,29 +1,19 @@
 import type { ReactNode } from "react";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// BaguetteLoader — fournil miniature qui s’allume et fait lever une fournée.
+// BaguetteLoader — marque MonStock animée, sobre et légère.
 // ─────────────────────────────────────────────────────────────────────────────
 export function BaguetteLoader({ size = 56 }: { size?: number }) {
   return (
     <div className="ms-loader" style={{ width: size, height: size }} aria-hidden="true">
       <svg viewBox="0 0 120 120" fill="none">
-        <circle className="ms-oven-aura" cx="60" cy="60" r="48" />
-        <circle className="ms-oven-orbit ms-oven-orbit-one" cx="60" cy="60" r="52" />
-        <circle className="ms-oven-orbit ms-oven-orbit-two" cx="60" cy="60" r="44" />
-        <path d="M24 96V57C24 37.1 40.1 21 60 21S96 37.1 96 57V96H24Z" className="ms-oven-body" />
-        <path d="M34 94V59C34 44.6 45.6 33 60 33S86 44.6 86 59V94H34Z" className="ms-oven-mouth" />
-        <ellipse className="ms-oven-glow" cx="60" cy="73" rx="26" ry="20" />
-        <path className="ms-oven-flame" d="M43 80C39 70 50 65 48 55C57 61 60 68 58 73C65 68 65 60 72 54C71 65 81 70 77 80C73 89 49 90 43 80Z" />
-        <g className="ms-oven-bread">
-          <path d="M43 76C44 69 49 65 56 65H64C71 65 76 69 77 76L78 81H42L43 76Z" className="ms-oven-loaf" />
-          <path d="M51 68L55 75M61 67L65 74M70 69L73 75" className="ms-oven-score" />
-        </g>
-        <path d="M22 96H98" className="ms-oven-sill" />
-        <path className="ms-oven-steam ms-oven-steam-one" d="M49 51C44 45 53 41 48 35" />
-        <path className="ms-oven-steam ms-oven-steam-two" d="M64 48C59 42 68 38 63 32" />
-        <path className="ms-oven-steam ms-oven-steam-three" d="M76 52C71 46 80 42 75 36" />
-        <circle className="ms-oven-ember ms-oven-ember-one" cx="38" cy="55" r="1.7" />
-        <circle className="ms-oven-ember ms-oven-ember-two" cx="83" cy="61" r="1.4" />
+        <circle cx="60" cy="60" r="48" className="ms-mark-ring" />
+        <path d="M31 83H89" className="ms-mark-baseline" />
+        <rect x="37" y="66" width="8" height="17" rx="2" className="ms-mark-bar ms-mark-bar-one" />
+        <rect x="51" y="57" width="8" height="26" rx="2" className="ms-mark-bar ms-mark-bar-two" />
+        <rect x="65" y="61" width="8" height="22" rx="2" className="ms-mark-bar ms-mark-bar-three" />
+        <path d="M35 62C47 62 49 48 60 52S72 42 85 37" className="ms-mark-line" />
+        <circle cx="85" cy="37" r="3.5" className="ms-mark-point" />
       </svg>
     </div>
   );
