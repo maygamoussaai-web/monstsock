@@ -123,11 +123,16 @@ export function Baker({
     const object = root.current;
     if (!object) return;
 
+    if (reduced && fallElapsed.current < 0) {
+      object.position.set(standX - 0.55, 0, 0);
+      object.rotation.set(0, 0, 0);
+    }
+
     if (!reduced && fallElapsed.current < 0) {
       if (t < 1.9) {
         const progress = Math.max(0, Math.min(1, t / 1.9));
         const eased = progress * progress * (3 - 2 * progress);
-        object.position.x = standX - 4.8 + 4.25 * eased;
+        object.position.x = standX - 2.5 + 1.95 * eased;
       } else if (t < 2.18) {
         object.position.x = standX - 0.55 + Math.sin(((t - 1.9) / 0.28) * Math.PI) * 0.12;
       } else {

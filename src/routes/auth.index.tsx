@@ -15,6 +15,7 @@ import { choosePostAuthDestination, isGoogleAuthUser } from "@/lib/auth-flow";
 import { toast } from "sonner";
 import { Wheat, Loader2, Eye, EyeOff, CheckCircle2, ArrowLeft } from "lucide-react";
 import { PaperPlaneFlight } from "@/components/baker/PaperPlaneFlight";
+import { BaguetteFlourish } from "@/components/baker/BaguetteFlourish";
 import { BaguetteLoader } from "@/components/Loader";
 
 const BakerScene = lazy(() =>
@@ -409,6 +410,9 @@ function AuthPage() {
           <p className="auth-story-description mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">Retrouvez ventes, coûts matières, pertes et marge brute estimée dans un espace conçu pour la réalité quotidienne de votre boulangerie.</p>
           <div className="auth-benefit-row mt-8 grid grid-cols-3 gap-px overflow-hidden border border-border bg-border">
             {["Marge lisible", "Pertes ciblées", "Stock maîtrisé"].map((item, index) => <div key={item} style={{ animationDelay: `${520 + index * 100}ms` }} className="auth-benefit bg-background/80 px-4 py-4 text-center text-xs font-medium backdrop-blur-sm">{item}</div>)}
+          </div>
+          <div className="auth-bread-art mt-6 max-w-xs">
+            <BaguetteFlourish />
           </div>
         </div>
         <div className="auth-footer relative flex items-center justify-between text-xs text-muted-foreground"><span>© {new Date().getFullYear()} MonStock</span><span>Conçu au Mali</span></div>

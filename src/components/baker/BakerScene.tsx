@@ -82,7 +82,7 @@ export function BakerScene({ flying, compact = false, onGreeting }: Props) {
           </Environment>
 
           <Baker
-            standX={compact ? 0.05 : 0.18}
+            standX={compact ? 0.05 : -0.95}
             scale={compact ? 0.96 : 1.06}
             flying={flying}
             reduced={reducedMotion}
