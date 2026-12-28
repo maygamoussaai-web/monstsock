@@ -394,7 +394,7 @@ function AuthPage() {
         aria-live="polite"
         aria-atomic="true"
       >
-        Bonjour ! Bienvenue chez MonStock.
+        Bonjour ! Bienvenue dans votre boulangerie.
       </div>
       <aside className="auth-story relative hidden min-h-screen overflow-hidden border-r border-border lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="finance-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
