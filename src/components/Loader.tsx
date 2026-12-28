@@ -1,42 +1,18 @@
 import type { ReactNode } from "react";
+import { Wheat } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// BaguetteLoader — loader unique de l'application. Une baguette (couleur croûte)
-// tourne en orbite autour d'un halo chaud, avec une traînée de farine.
-// Couleurs locales, indépendantes des tokens oklch du thème.
+// BaguetteLoader — sigle de blé animé dans une orbite chaude, partagé par les chargements de l’application.
 // ─────────────────────────────────────────────────────────────────────────────
 export function BaguetteLoader({ size = 56 }: { size?: number }) {
   return (
-    <div className="relative" aria-hidden="true">
-      <style>{`
-        .ms-loader {
-          --crust: #a8541f;
-          --crust-dark: #7d3c14;
-          --accent: #c97c3d;
-          --glow: #e8b06b;
-        }
-        @keyframes ms-orbit-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        @keyframes ms-glow-breathe {
-          0%, 100% { opacity: 0.35; transform: scale(1); }
-          50%      { opacity: 0.6;  transform: scale(1.08); }
-        }
-        .ms-orbit { animation: ms-orbit-spin 1.6s linear infinite; transform-origin: 50px 50px; }
-        .ms-loader-glow { animation: ms-glow-breathe 1.6s ease-in-out infinite; transform-origin: 50px 50px; }
-      `}</style>
-      <svg className="ms-loader" width={size} height={size} viewBox="0 0 100 100" fill="none">
-        <circle className="ms-loader-glow" cx="50" cy="50" r="34" fill="var(--glow)" opacity={0.4} />
-        <g className="ms-orbit">
-          <circle cx="50" cy="20" r="2.4" fill="var(--accent)" opacity={0.15} transform="rotate(24 50 50)" />
-          <circle cx="50" cy="20" r="2.8" fill="var(--accent)" opacity={0.3} transform="rotate(14 50 50)" />
-          <circle cx="50" cy="20" r="3.2" fill="var(--accent)" opacity={0.5} transform="rotate(7 50 50)" />
-          <g transform="translate(50 16) rotate(90)">
-            <rect x="-11" y="-3.4" width="22" height="6.8" rx="3.4" fill="var(--crust)" />
-            <line x1="-6" y1="-2" x2="-4" y2="2" stroke="var(--crust-dark)" strokeWidth="1.1" strokeLinecap="round" />
-            <line x1="-1.5" y1="-2.2" x2="0.5" y2="2.2" stroke="var(--crust-dark)" strokeWidth="1.1" strokeLinecap="round" />
-            <line x1="3" y1="-2" x2="5" y2="2" stroke="var(--crust-dark)" strokeWidth="1.1" strokeLinecap="round" />
-          </g>
-        </g>
-      </svg>
+    <div className="ms-loader" style={{ width: size, height: size }} aria-hidden="true">
+      <span className="ms-loader-halo" />
+      <span className="ms-loader-ring" />
+      <span className="ms-loader-orbit"><span>✦</span></span>
+      <span className="ms-loader-core"><Wheat strokeWidth={1.8} /></span>
+      <span className="ms-loader-steam ms-loader-steam-one" />
+      <span className="ms-loader-steam ms-loader-steam-two" />
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { choosePostAuthDestination, isGoogleAuthUser } from "@/lib/auth-flow";
 import { toast } from "sonner";
 import { Wheat, Loader2, Eye, EyeOff, CheckCircle2, ArrowLeft } from "lucide-react";
 import { BaguetteFlourish } from "@/components/baker/BaguetteFlourish";
+import { BaguetteLoader } from "@/components/Loader";
 
 export const Route = createFileRoute("/auth/")({
   ssr: false,
@@ -314,10 +315,15 @@ function AuthPage() {
 
   if (resolvingSession) {
     return (
-      <div className="grid min-h-screen place-items-center bg-background px-6">
-        <div className="text-center" role="status" aria-live="polite">
-          <Loader2 className="mx-auto h-7 w-7 animate-spin text-accent" />
-          <p className="mt-3 text-sm text-muted-foreground">Vérification de votre session…</p>
+      <div className="auth-loading-screen grid min-h-screen place-items-center overflow-hidden bg-background px-6">
+        <div className="auth-loading-card relative text-center" role="status" aria-live="polite">
+          <div className="auth-loading-mark mx-auto grid h-24 w-24 place-items-center rounded-[2rem] border border-accent/20 bg-card/70 shadow-[var(--shadow-lift)] backdrop-blur-xl sm:h-28 sm:w-28">
+            <BaguetteLoader size={72} />
+          </div>
+          <p className="mt-8 text-caption font-semibold uppercase tracking-[0.24em] text-accent">MonStock</p>
+          <p className="mt-2 font-display text-2xl text-foreground">On prépare votre espace</p>
+          <p className="mt-2 text-sm text-muted-foreground">Vérification de votre session…</p>
+          <div className="auth-loading-progress mx-auto mt-7 h-1 w-40 overflow-hidden rounded-full bg-secondary" aria-hidden="true"><span className="block h-full w-1/2 rounded-full bg-accent" /></div>
         </div>
       </div>
     );
@@ -327,25 +333,29 @@ function AuthPage() {
     <div className="auth-shell min-h-screen bg-background lg:grid lg:grid-cols-[1.05fr_.95fr]">
       <aside className="auth-story relative hidden min-h-screen overflow-hidden border-r border-border lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="finance-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        <div className="relative flex items-center gap-3">
+        <div className="auth-aurora auth-aurora-one" aria-hidden="true" />
+        <div className="auth-aurora auth-aurora-two" aria-hidden="true" />
+        <div className="auth-grain auth-grain-one" aria-hidden="true" />
+        <div className="auth-grain auth-grain-two" aria-hidden="true" />
+        <div className="relative flex items-center gap-3 auth-brand-reveal">
           <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-soft)]"><Wheat className="h-5 w-5" /></div>
           <div><p className="font-display text-lg leading-none">MonStock</p><p className="mt-1 text-caption font-semibold uppercase tracking-[0.22em] text-muted-foreground">Gestion pour boulangeries</p></div>
         </div>
 
-        <div className="relative max-w-xl py-10">
-          <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">Votre fournil. Vos chiffres. Vos décisions.</p>
-          <h2 className="mt-5 font-display text-5xl leading-[1.02] xl:text-6xl">La maîtrise financière commence par des opérations bien suivies.</h2>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">Retrouvez ventes, coûts matières, pertes et marge brute estimée dans un espace conçu pour la réalité quotidienne de votre boulangerie.</p>
-          <div className="mt-8 grid grid-cols-3 gap-px overflow-hidden border border-border bg-border">
-            {["Marge lisible", "Pertes ciblées", "Stock maîtrisé"].map((item) => <div key={item} className="bg-background/80 px-4 py-4 text-center text-xs font-medium backdrop-blur-sm">{item}</div>)}
+        <div className="relative max-w-xl py-10 auth-story-copy">
+          <p className="auth-story-eyebrow text-caption font-semibold uppercase tracking-[0.22em] text-accent">Votre fournil. Vos chiffres. Vos décisions.</p>
+          <h2 className="auth-story-title mt-5 font-display text-5xl leading-[1.02] xl:text-6xl">La maîtrise financière commence par des opérations bien suivies.</h2>
+          <p className="auth-story-description mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">Retrouvez ventes, coûts matières, pertes et marge brute estimée dans un espace conçu pour la réalité quotidienne de votre boulangerie.</p>
+          <div className="auth-benefit-row mt-8 grid grid-cols-3 gap-px overflow-hidden border border-border bg-border">
+            {["Marge lisible", "Pertes ciblées", "Stock maîtrisé"].map((item, index) => <div key={item} style={{ animationDelay: `${520 + index * 100}ms` }} className="auth-benefit bg-background/80 px-4 py-4 text-center text-xs font-medium backdrop-blur-sm">{item}</div>)}
           </div>
-          <div className="mt-9 max-w-md"><BaguetteFlourish /></div>
+          <div className="auth-bread-art mt-9 max-w-md"><BaguetteFlourish /></div>
         </div>
-        <div className="relative flex items-center justify-between text-xs text-muted-foreground"><span>© {new Date().getFullYear()} MonStock</span><span>Conçu au Mali</span></div>
+        <div className="auth-footer relative flex items-center justify-between text-xs text-muted-foreground"><span>© {new Date().getFullYear()} MonStock</span><span>Conçu au Mali</span></div>
       </aside>
 
       <main className="flex min-h-screen items-start justify-center px-5 py-6 sm:px-8 sm:py-10 lg:items-center lg:overflow-y-auto lg:px-12">
-        <div className="w-full max-w-md xl:max-w-lg animate-fade-up">
+        <div className="auth-form-reveal w-full max-w-md xl:max-w-lg">
           <div className="mb-7 flex items-center justify-between lg:hidden">
             <div className="flex items-center gap-2.5"><div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Wheat className="h-4 w-4" /></div><div><p className="font-display leading-none">MonStock</p><p className="mt-1 text-caption uppercase tracking-[0.2em] text-muted-foreground">Gestion pour boulangeries</p></div></div>
             <span className="rounded-full border border-border bg-card px-3 py-1.5 text-caption font-medium text-muted-foreground">Essai 7 jours</span>
