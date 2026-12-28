@@ -31,9 +31,12 @@ function JoinPage() {
   const accept = useAcceptInvitation();
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user ?? null);
-      if (data.user) sessionStorage.removeItem("pending_join_token");
+    // getSession() consomme la session déjà restaurée par supabase-js au
+    // retour de Google, sans transformer une panne réseau en déconnexion.
+    void supabase.auth.getSession().then(({ data }) => {
+      const authUser = data.session?.user ?? null;
+      setUser(authUser);
+      if (authUser) sessionStorage.removeItem("pending_join_token");
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user ?? null);
