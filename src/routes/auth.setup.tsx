@@ -53,12 +53,15 @@ function GoogleSignupSetup() {
   const [invitationCode, setInvitationCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
     const saved = getSavedDetails();
     void (async () => {
       try {
+        setLoadError(false);
         // OAuth PKCE may have just returned while the auth client is still
         // restoring the session. Prefer the locally persisted session first,
         // then refresh the user with Supabase when the network is available.
@@ -116,13 +119,14 @@ function GoogleSignupSetup() {
         if (active) {
           toast.error("Impossible de charger la session Google. Rechargez cette page ou reconnectez-vous.");
           setReady(false);
+          setLoadError(true);
         }
       }
     })();
     return () => {
       active = false;
     };
-  }, [router]);
+  }, [router, loadAttempt]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -236,9 +240,33 @@ function GoogleSignupSetup() {
               Google ne nous est communiqué.
             </p>
             {!ready ? (
-              <div className="grid min-h-56 place-items-center">
-                <Loader2 className="h-6 w-6 animate-spin text-accent" />
-              </div>
+              loadError ? (
+                <div className="mt-6 rounded-lg border border-border bg-background p-5 text-center">
+                  <p className="text-sm text-foreground">La session Google n’a pas pu être restaurée.</p>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    Vérifiez votre connexion, puis relancez la vérification ou reconnectez-vous.
+                  </p>
+                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+                      className="min-h-10 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+                    >Réessayer</button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sessionStorage.removeItem("google_auth_pending");
+                        router.navigate({ to: "/auth", replace: true });
+                      }}
+                      className="min-h-10 rounded-lg border border-border px-4 py-2 text-sm"
+                    >Retour à la connexion</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="grid min-h-56 place-items-center" role="status" aria-label="Restauration de la session Google">
+                  <Loader2 className="h-6 w-6 animate-spin text-accent" />
+                </div>
+              )
             ) : (
               <form onSubmit={submit} className="mt-6 space-y-4">
                 <div className="grid grid-cols-2 gap-3">

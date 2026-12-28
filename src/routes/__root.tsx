@@ -48,9 +48,9 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  const router = useRouter();
+function ErrorComponent({ error }: ErrorComponentProps) {
   useEffect(() => { reportLovableError(error, { boundary: "root" }); }, [error]);
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -58,7 +58,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <p className="mt-2 text-sm text-muted-foreground">Réessayez ou revenez à l'accueil.</p>
         <div className="mt-6 flex justify-center gap-2">
           <button
-            onClick={() => { router.invalidate(); reset(); }}
+            onClick={() => window.location.reload()}
             className="rounded-full bg-primary px-5 py-2 text-sm text-primary-foreground"
           >Réessayer</button>
           <a href="/" className="rounded-full border px-5 py-2 text-sm">Accueil</a>
