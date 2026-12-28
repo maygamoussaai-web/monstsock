@@ -1,7 +1,7 @@
 /**
  * src/routes/auth.tsx — MonStock auth page
  *
- *  ✓ BaguetteFlourish SVG améliorée (animation originale enrichie)
+ *  ✓ Four en mouvement pour la signature visuelle de MonStock
  *  ✓ Mot de passe oublié + réinitialisation
  *  ✓ Essai gratuit 7 jours direct (sans code)
  *  ✓ Responsive : mobile / tablette / desktop
@@ -317,12 +317,12 @@ function AuthPage() {
     return (
       <div className="auth-loading-screen grid min-h-screen place-items-center overflow-hidden bg-background px-6">
         <div className="auth-loading-card relative text-center" role="status" aria-live="polite">
-          <div className="auth-loading-mark mx-auto grid h-24 w-24 place-items-center rounded-[2rem] border border-accent/20 bg-card/70 shadow-[var(--shadow-lift)] backdrop-blur-xl sm:h-28 sm:w-28">
-            <BaguetteLoader size={72} />
+          <div className="auth-loading-portal mx-auto grid h-44 w-44 place-items-center sm:h-52 sm:w-52">
+            <BaguetteLoader size={164} />
           </div>
           <p className="mt-8 text-caption font-semibold uppercase tracking-[0.24em] text-accent">MonStock</p>
-          <p className="mt-2 font-display text-2xl text-foreground">On prépare votre espace</p>
-          <p className="mt-2 text-sm text-muted-foreground">Vérification de votre session…</p>
+          <p className="mt-2 font-display text-2xl text-foreground">Le fournil s’éveille</p>
+          <p className="mt-2 text-sm text-muted-foreground">On vérifie votre accès à MonStock…</p>
           <div className="auth-loading-progress mx-auto mt-7 h-1 w-40 overflow-hidden rounded-full bg-secondary" aria-hidden="true"><span className="block h-full w-1/2 rounded-full bg-accent" /></div>
         </div>
       </div>
@@ -335,8 +335,6 @@ function AuthPage() {
         <div className="finance-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="auth-aurora auth-aurora-one" aria-hidden="true" />
         <div className="auth-aurora auth-aurora-two" aria-hidden="true" />
-        <div className="auth-grain auth-grain-one" aria-hidden="true" />
-        <div className="auth-grain auth-grain-two" aria-hidden="true" />
         <div className="relative flex items-center gap-3 auth-brand-reveal">
           <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-soft)]"><Wheat className="h-5 w-5" /></div>
           <div><p className="font-display text-lg leading-none">MonStock</p><p className="mt-1 text-caption font-semibold uppercase tracking-[0.22em] text-muted-foreground">Gestion pour boulangeries</p></div>
