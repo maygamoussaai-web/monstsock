@@ -165,6 +165,17 @@ function GoogleSignupSetup() {
     }
   }
 
+  async function cancelSignup() {
+    sessionStorage.removeItem("google_auth_pending");
+    sessionStorage.removeItem("google_signup_details");
+    const { error } = await supabase.auth.signOut({ scope: "local" });
+    if (error) {
+      toast.error("Impossible d’annuler maintenant. Réessayez dans un instant.");
+      return;
+    }
+    await router.navigate({ to: "/auth", replace: true });
+  }
+
   return (
     <div className="auth-shell min-h-screen bg-background lg:grid lg:grid-cols-[1.05fr_.95fr]">
       <aside className="auth-story relative hidden min-h-screen overflow-hidden border-r border-border lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
@@ -225,7 +236,7 @@ function GoogleSignupSetup() {
           <section className="auth-form-panel relative border border-border bg-card/75 p-5 shadow-[var(--shadow-lift)] backdrop-blur-xl sm:p-8">
             <button
               type="button"
-              onClick={() => router.navigate({ to: "/auth", replace: true })}
+              onClick={() => void cancelSignup()}
               className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" /> Annuler
