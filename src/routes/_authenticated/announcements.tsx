@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef } from "react";
 import { toast } from "sonner";
 import {
@@ -38,8 +38,9 @@ function AnnouncementsPage() {
   const list = query.data ?? [];
   const unread = unreadCount(list);
   const notifiedIds = useRef<Set<string>>(new Set());
+  const autoMarkedRef = useRef<Set<string>>(new Set());
 
-  // Toast à l'arrivée de nouvelles annonces non lues (après le premier chargement).
+  // Toast pour nouvelles annonces (pas au premier affichage de la page)
   useEffect(() => {
     if (!query.data) return;
     const fresh = query.data.filter((a) => isUnread(a) && !notifiedIds.current.has(a.id));
@@ -47,21 +48,9 @@ function AnnouncementsPage() {
       query.data.forEach((a) => notifiedIds.current.add(a.id));
       return;
     }
-    // Premier chargement : mémoriser sans spammer
     const isFirstPaint = notifiedIds.current.size === 0 && query.data.length > 0;
     query.data.forEach((a) => notifiedIds.current.add(a.id));
-    if (isFirstPaint) {
-      if (fresh.length > 0) {
-        // Un seul toast d'accueil si des non-lus existent déjà
-        toast.message(
-          fresh.length === 1
-            ? "Vous avez 1 annonce non lue de l'équipe MonStock"
-            : `Vous avez ${fresh.length} annonces non lues de l'équipe MonStock`,
-          { description: "Ouvrez-les ci-dessous pour les marquer comme lues." },
-        );
-      }
-      return;
-    }
+    if (isFirstPaint) return;
     for (const a of fresh) {
       toast("Nouvelle annonce de l'équipe MonStock", {
         description: a.title,
@@ -70,40 +59,34 @@ function AnnouncementsPage() {
     }
   }, [query.data]);
 
-  const markOne = useMutation({
-    mutationFn: (id: string) => markAnnouncementRead(id),
-    onSuccess: (_readAt, id) => {
-      qc.setQueryData<MonstockAnnouncement[]>(announcementsQueryKey, (prev) =>
-        (prev ?? []).map((a) =>
-          a.id === id
-            ? {
-                ...a,
-                read_at: a.read_at ?? new Date().toISOString(),
-                remove_at:
-                  a.remove_at ??
-                  new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-              }
-            : a,
-        ),
-      );
-    },
-    onError: (e: Error) => toast.error(e.message || "Impossible de marquer comme lu."),
-  });
+  // Style WhatsApp : ouverture de la page = tout marquer lu automatiquement
+  useEffect(() => {
+    if (!query.data || query.isFetching) return;
+    const toMark = query.data.filter(
+      (a) => isUnread(a) && !autoMarkedRef.current.has(a.id),
+    );
+    if (toMark.length === 0) return;
 
-  const markAll = useMutation({
-    mutationFn: async () => {
-      const unreadItems = (query.data ?? []).filter(isUnread);
-      for (const a of unreadItems) {
-        await markAnnouncementRead(a.id);
+    let cancelled = false;
+    (async () => {
+      for (const a of toMark) {
+        if (cancelled) return;
+        autoMarkedRef.current.add(a.id);
+        try {
+          await markAnnouncementRead(a.id);
+        } catch {
+          autoMarkedRef.current.delete(a.id);
+        }
       }
-      return unreadItems.length;
-    },
-    onSuccess: (n) => {
-      qc.invalidateQueries({ queryKey: announcementsQueryKey });
-      if (n > 0) toast.success(n === 1 ? "Annonce marquée comme lue" : `${n} annonces marquées comme lues`);
-    },
-    onError: (e: Error) => toast.error(e.message || "Erreur"),
-  });
+      if (!cancelled) {
+        qc.invalidateQueries({ queryKey: announcementsQueryKey });
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [query.data, query.isFetching, qc]);
 
   const sorted = useMemo(() => {
     return [...list].sort((a, b) => {
@@ -142,8 +125,8 @@ function AnnouncementsPage() {
               <h1 className="mt-1 font-display text-2xl sm:text-3xl leading-tight">Annonces de l'admin</h1>
               <p className="mt-1.5 text-sm text-muted-foreground">
                 {unread > 0
-                  ? `${unread} non lue${unread > 1 ? "s" : ""} · disparaît 7 jours après lecture`
-                  : "Toutes vos annonces visibles · 7 jours après lecture"}
+                  ? `${unread} non lue${unread > 1 ? "s" : ""} · marquées lues à l'ouverture`
+                  : "Toutes vos annonces · visibles 7 jours après lecture"}
               </p>
             </div>
           </div>
@@ -154,17 +137,6 @@ function AnnouncementsPage() {
         <p className="text-sm text-muted-foreground">
           {query.isLoading ? "Chargement…" : `${list.length} annonce${list.length !== 1 ? "s" : ""}`}
         </p>
-        {unread > 0 && (
-          <button
-            type="button"
-            disabled={markAll.isPending}
-            onClick={() => markAll.mutate()}
-            className="btn-press inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs hover:bg-secondary disabled:opacity-50"
-          >
-            <CheckCheck className="h-3.5 w-3.5" />
-            Tout marquer comme lu
-          </button>
-        )}
       </div>
 
       {query.isLoading && (
@@ -175,7 +147,8 @@ function AnnouncementsPage() {
 
       {query.isError && (
         <div className="card-elegant p-6 text-sm text-destructive">
-          Impossible de charger les annonces. Réessayez plus tard.
+          Impossible de charger les annonces. Si le message parle de « recursive policy »,
+          appliquez le correctif SQL fourni, puis réessayez.
         </div>
       )}
 
@@ -191,14 +164,7 @@ function AnnouncementsPage() {
 
       <div className="space-y-4">
         {sorted.map((a, i) => (
-          <AnnouncementCard
-            key={a.id}
-            announcement={a}
-            index={i}
-            onOpen={() => {
-              if (isUnread(a)) markOne.mutate(a.id);
-            }}
-          />
+          <AnnouncementCard key={a.id} announcement={a} index={i} />
         ))}
       </div>
     </div>
@@ -208,11 +174,9 @@ function AnnouncementsPage() {
 function AnnouncementCard({
   announcement: a,
   index,
-  onOpen,
 }: {
   announcement: MonstockAnnouncement;
   index: number;
-  onOpen: () => void;
 }) {
   const unread = isUnread(a);
 
@@ -222,8 +186,6 @@ function AnnouncementCard({
         unread ? "ring-1 ring-accent/35 shadow-[var(--shadow-soft)]" : ""
       }`}
       style={stagger(index)}
-      onClick={onOpen}
-      onFocus={onOpen}
       role="article"
     >
       <div className="p-5 sm:p-6 space-y-3">
@@ -274,9 +236,6 @@ function AnnouncementCard({
               <Clock className="h-3.5 w-3.5" />
               Visible jusqu'au {formatAnnouncementDate(a.remove_at)}
             </span>
-          )}
-          {!a.read_at && (
-            <span className="text-accent">Ouvrez cette carte pour la marquer comme lue</span>
           )}
         </div>
       </div>
