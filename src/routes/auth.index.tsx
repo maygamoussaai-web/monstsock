@@ -103,6 +103,7 @@ function AuthPage() {
   const [loading, setLoading]         = useState(false);
   const [flying, setFlying]           = useState(false);
   const [bakerFalling, setBakerFalling] = useState(false);
+  const [bakerGreeting, setBakerGreeting] = useState(false);
   const [flightOrigin, setFlightOrigin] = useState<{ x: number; y: number } | null>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [forgotSent, setForgotSent]   = useState(false);
@@ -382,10 +383,18 @@ function AuthPage() {
 
   return (
     <div className="auth-shell relative min-h-screen bg-background lg:grid lg:grid-cols-[1.05fr_.95fr]">
-      <div className="auth-baker-overlay" aria-hidden="true">
+      <div className="auth-baker-overlay">
         <Suspense fallback={null}>
-          <BakerScene flying={bakerFalling} compact={compactScene} />
+          <BakerScene flying={bakerFalling} compact={compactScene} onGreeting={setBakerGreeting} />
         </Suspense>
+      </div>
+      <div
+        className={`auth-baker-speech${bakerGreeting ? " auth-baker-speech--visible" : ""}`}
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        Bonjour ! Bienvenue chez MonStock.
       </div>
       <aside className="auth-story relative hidden min-h-screen overflow-hidden border-r border-border lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="finance-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />

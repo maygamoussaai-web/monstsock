@@ -1,6 +1,6 @@
 import { useAnimations, useGLTF } from "@react-three/drei";
 import { createPortal, useFrame } from "@react-three/fiber";
-import { LoopOnce, LoopRepeat, type AnimationAction, type Group, type Material, type Mesh, type Object3D } from "three";
+import { LoopOnce, LoopRepeat, type AnimationAction, type BufferGeometry, type Group, type Material, type Mesh, type Object3D } from "three";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 
 const MODEL_URL = "/models/cozy-villager-baker.glb";
@@ -11,11 +11,13 @@ export function Baker({
   scale = 1,
   flying,
   reduced = false,
+  onGreeting,
 }: {
   standX: number;
   scale?: number;
   flying: boolean;
   reduced?: boolean;
+  onGreeting?: (visible: boolean) => void;
 }) {
   const root = useRef<Group>(null);
   const elapsed = useRef(0);
@@ -25,15 +27,30 @@ export function Baker({
   const { scene, animations } = useGLTF(MODEL_URL);
   const { actions } = useAnimations(animations, root);
   const hand = useMemo(() => scene.getObjectByName("hand.L") ?? null, [scene]);
+  const pointingArm = useMemo(() => scene.getObjectByName("upperArm.L"), [scene]);
+  const pointingForearm = useMemo(() => scene.getObjectByName("lowerArm.L"), [scene]);
 
   useEffect(() => {
-    const replaced: Array<{ mesh: Mesh; original: Material | Material[] }> = [];
+    const replaced: Array<{
+      mesh: Mesh;
+      original: Material | Material[];
+      geometry: BufferGeometry;
+      originalGroups: BufferGeometry["groups"];
+    }> = [];
     scene.traverse((object: Object3D) => {
       const mesh = object as Mesh;
       if (!mesh.isMesh) return;
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      if (!materials.some((material) => material.name.startsWith("handL_"))) return;
-      replaced.push({ mesh, original: mesh.material });
+      const hidden = new Set(materials.flatMap((material, index) =>
+        material.name.startsWith("handL_") ? [index] : []
+      ));
+      if (!hidden.size) return;
+      replaced.push({
+        mesh,
+        original: mesh.material,
+        geometry: mesh.geometry,
+        originalGroups: mesh.geometry.groups.map((group) => ({ ...group })),
+      });
       const edited = materials.map((material) => {
         if (!material.name.startsWith("handL_")) return material;
         const copy = material.clone();
@@ -41,9 +58,23 @@ export function Baker({
         return copy;
       });
       mesh.material = Array.isArray(mesh.material) ? edited : edited[0];
+      if (mesh.geometry.groups.length) {
+        const groups = mesh.geometry.groups.filter((group) => !hidden.has(group.materialIndex));
+        mesh.geometry.clearGroups();
+        for (const group of groups) mesh.geometry.addGroup(group.start, group.count, group.materialIndex);
+      } else if (!Array.isArray(mesh.material) && hidden.has(0)) {
+        mesh.visible = false;
+      }
     });
     return () => {
-      for (const item of replaced) item.mesh.material = item.original;
+      for (const item of replaced) {
+        item.mesh.material = item.original;
+        item.mesh.visible = true;
+        item.geometry.clearGroups();
+        for (const group of item.originalGroups) {
+          item.geometry.addGroup(group.start, group.count, group.materialIndex);
+        }
+      }
     };
   }, [scene]);
 
@@ -63,24 +94,27 @@ export function Baker({
     elapsed.current = 0;
     fallElapsed.current = -1;
     phase.current = "walk";
+    onGreeting?.(reduced);
     play(reduced ? "idle" : "walk");
     return () => {
       current.current?.stop();
       current.current = null;
     };
-  }, [play, reduced]);
+  }, [onGreeting, play, reduced]);
 
   useEffect(() => {
     if (flying) {
       fallElapsed.current = 0;
       phase.current = "react";
+      onGreeting?.(false);
       play("idle");
     } else if (fallElapsed.current >= 0) {
       fallElapsed.current = -1;
       phase.current = "settled";
+      onGreeting?.(true);
       play("idle");
     }
-  }, [flying, play]);
+  }, [flying, onGreeting, play]);
 
   useFrame((_, rawDelta) => {
     const dt = Math.min(rawDelta, 0.04);
@@ -109,11 +143,19 @@ export function Baker({
         play("idle");
       } else if (phase.current === "idle-before-gesture" && t >= 2.62) {
         phase.current = "wave";
+        onGreeting?.(true);
         play("wave", true);
       } else if (phase.current === "wave" && t >= 3.72) {
         phase.current = "settled";
         play("idle");
       }
+
+      const pointIn = Math.max(0, Math.min(1, (t - 3.82) / 0.34));
+      const pointOut = 1 - Math.max(0, Math.min(1, (t - 5.16) / 0.38));
+      const pointLinear = Math.min(pointIn, pointOut);
+      const point = pointLinear * pointLinear * (3 - 2 * pointLinear);
+      if (pointingArm) pointingArm.rotation.z += point * 0.96;
+      if (pointingForearm) pointingForearm.rotation.z += point * 0.12;
     }
 
     const fall = fallElapsed.current;

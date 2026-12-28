@@ -1,7 +1,7 @@
 /**
  * src/components/baker/BakerScene.tsx
  * ─────────────────────────────────────────────────────────────
- * Scène Three.js dédiée au boulanger 3D procédural.
+ * Scène Three.js du personnage boulanger animé.
  *
  * Props :
  *  flying   – true quand la carte commence à s'envoler (déclenche sa chute)
@@ -21,9 +21,10 @@ import { Baker } from "./Baker";
 interface Props {
   flying: boolean;
   compact?: boolean;
+  onGreeting?: (visible: boolean) => void;
 }
 
-export function BakerScene({ flying, compact = false }: Props) {
+export function BakerScene({ flying, compact = false, onGreeting }: Props) {
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
@@ -43,7 +44,6 @@ export function BakerScene({ flying, compact = false }: Props) {
 
   return (
     <div
-      aria-hidden="true"
       style={{
         position: "relative",
         width: "100%",
@@ -54,6 +54,7 @@ export function BakerScene({ flying, compact = false }: Props) {
       }}
     >
       <Canvas
+        aria-hidden="true"
         style={{ width: "100%", height: "100%", background: "transparent" }}
         camera={cam}
         shadows="soft"
@@ -85,6 +86,7 @@ export function BakerScene({ flying, compact = false }: Props) {
             scale={compact ? 0.96 : 1.06}
             flying={flying}
             reduced={reducedMotion}
+            onGreeting={onGreeting}
           />
         </Suspense>
 
@@ -103,7 +105,6 @@ export function BakerScene({ flying, compact = false }: Props) {
           <shadowMaterial opacity={0.14} color="#4a3728" />
         </mesh>
       </Canvas>
-
     </div>
   );
 }
