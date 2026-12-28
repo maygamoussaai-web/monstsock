@@ -8,10 +8,8 @@
  *  compact  – cadrage mobile (hauteur réduite, caméra rapprochée)
  *
  * Garanties :
- *  • Aucune dépendance CDN — tout est bundlé.
+ *  • Le modèle et ses animations sont servis avec l'application.
  *  • dpr plafonné à 1.5 sur mobile pour la fluidité.
- *  • L'avion est position:absolute dans le conteneur (pas fixed)
- *    → il ne déborde jamais hors de son panneau.
  *  • prefers-reduced-motion respecté.
  */
 
