@@ -16,13 +16,16 @@ dist-ssr
 .nitro
 *.local
 
-# .env contient uniquement l'URL et la clé publique Supabase (nécessaires au build)
+# Environment files — ne jamais versionner de secrets
+.env
 .env.*
 !.env.example
+!.env.production
 
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.dev.vars*
 
 # Editor directories and files
 .vscode/*
