@@ -31,7 +31,15 @@ const args =
     ? ["dev", "--local", "--port", "8787"]
     : action === "check"
       ? ["deploy", "--dry-run", "--outdir", ".wrangler/dry-run"]
-      : ["deploy"];
+      : [
+          "deploy",
+          "--domain",
+          "monstockapp.com",
+          "--domain",
+          "www.monstockapp.com",
+          "--domain",
+          "app.monstockapp.com",
+        ];
 const result = spawnSync(process.execPath, [cli, ...args, "--config", configPath], {
   stdio: "inherit",
   env: { ...process.env, WRANGLER_SEND_METRICS: "false" },

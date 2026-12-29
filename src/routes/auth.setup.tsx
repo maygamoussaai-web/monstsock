@@ -9,6 +9,7 @@ export const Route = createFileRoute("/auth/setup")({
   head: () => ({
     meta: [
       { title: "Finaliser votre boulangerie — MonStock" },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Finalisez votre espace MonStock après la connexion Google." },
       { property: "og:title", content: "Finaliser votre boulangerie — MonStock" },
       { property: "og:description", content: "Configurez votre boulangerie et commencez à suivre vos opérations." },

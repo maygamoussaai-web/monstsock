@@ -73,8 +73,8 @@ function ErrorComponent({ error }: ErrorComponentProps) {
   );
 }
 
-const TITLE = "MonStock — Gestion pour boulangeries artisanales";
-const DESC = "MonStock, l'outil de gestion d'inventaire, de fournées et de ventes conçu pour les boulangeries artisanales et PME.";
+const TITLE = "MonStock — Logiciel de gestion pour boulangerie au Mali";
+const DESC = "Le logiciel de gestion pour boulangeries artisanales au Mali : suivez stocks, fournées, ventes, pertes et marge brute, même sans connexion.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -93,46 +93,59 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "MonStock" },
+      { property: "og:locale", content: "fr_ML" },
+      { property: "og:image", content: absoluteUrl("/og-image.png") },
+      { property: "og:image:alt", content: "MonStock, logiciel de gestion pour boulangeries" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
+      { name: "twitter:image", content: absoluteUrl("/og-image.png") },
     ],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: "MonStock",
-          alternateName: "MonStock Boulangerie",
-          description: "Application de gestion pour boulangeries artisanales : stocks, fournées, ventes, marge brute et finances. Fonctionne hors ligne.",
-          url: absoluteUrl("/"),
-          applicationCategory: "BusinessApplication",
-          operatingSystem: "Web, Android, iOS",
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "XOF",
-            description: "Essai gratuit de 7 jours, sans carte bancaire",
-          },
-          featureList: [
-            "Gestion des stocks de matières premières",
-            "Suivi des fournées et recettes",
-            "Enregistrement des ventes",
-            "Calcul de la marge brute",
-            "Mode hors ligne",
-            "Gestion multi-utilisateurs",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": absoluteUrl("/#organization"),
+              name: "MonStock",
+              url: absoluteUrl("/"),
+              logo: absoluteUrl("/icon-512.png"),
+              description:
+                "MonStock accompagne les boulangeries artisanales dans le suivi de leurs stocks, de leur production et de leur rentabilité.",
+            },
+            {
+              "@type": "WebSite",
+              "@id": absoluteUrl("/#website"),
+              name: "MonStock",
+              url: absoluteUrl("/"),
+              inLanguage: "fr-ML",
+              publisher: { "@id": absoluteUrl("/#organization") },
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": absoluteUrl("/#software"),
+              name: "MonStock",
+              description: DESC,
+              url: absoluteUrl("/"),
+              image: absoluteUrl("/og-image.png"),
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
+              inLanguage: "fr-ML",
+              featureList: [
+                "Gestion des stocks de matières premières",
+                "Suivi des fournées et recettes",
+                "Enregistrement des ventes",
+                "Calcul de la marge brute",
+                "Mode hors ligne",
+                "Gestion multi-utilisateurs",
+              ],
+              publisher: { "@id": absoluteUrl("/#organization") },
+            },
           ],
-          inLanguage: "fr",
-          audience: {
-            "@type": "Audience",
-            audienceType: "Boulangers, artisans boulangers, gérants de boulangerie",
-          },
-          provider: {
-            "@type": "Organization",
-            name: "MonStock",
-            url: absoluteUrl("/"),
-          },
         }),
       },
     ],

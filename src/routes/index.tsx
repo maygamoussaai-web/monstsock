@@ -25,18 +25,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: absoluteUrl("/") }],
     meta: [
-      { title: "MonStock — Pilotez la rentabilité de votre boulangerie" },
+      { title: "MonStock — Logiciel de gestion pour boulangerie au Mali" },
       {
         name: "description",
         content:
-          "MonStock est l’outil de gestion conçu pour les boulangeries artisanales. Suivez vos stocks, fournées, ventes et marge brute — même sans connexion internet.",
+          "Le logiciel de gestion pour boulangeries artisanales au Mali : suivez stocks, fournées, ventes, pertes et marge brute, même sans connexion.",
       },
       { name: "robots", content: "index, follow" },
-      { name: "keywords", content: "gestion boulangerie, logiciel boulangerie, stock boulangerie, marge boulangerie, gestion inventaire Mali, application boulangerie Afrique" },
       // Open Graph
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "MonStock" },
-      { property: "og:title", content: "MonStock — Pilotez la rentabilité de votre boulangerie" },
+      { property: "og:title", content: "MonStock — Logiciel de gestion pour boulangerie au Mali" },
       {
         property: "og:description",
         content: "Des chiffres clairs pour mieux acheter, mieux produire et protéger la marge de votre boulangerie.",
@@ -49,7 +48,7 @@ export const Route = createFileRoute("/")({
       { property: "og:locale", content: "fr_FR" },
       // Twitter
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "MonStock — Pilotez la rentabilité de votre boulangerie" },
+      { name: "twitter:title", content: "MonStock — Logiciel de gestion pour boulangerie au Mali" },
       { name: "twitter:description", content: "Stocks, fournées, ventes, marge brute : MonStock rend les chiffres de votre boulangerie lisibles et actionnables." },
       { name: "twitter:image", content: absoluteUrl("/og-image.png") },
     ],

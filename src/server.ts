@@ -46,10 +46,40 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+    if (url.hostname === "www.monstockapp.com") {
+      return Response.redirect(
+        `https://monstockapp.com${url.pathname}${url.search}`,
+        301,
+      );
+    }
+    if (url.hostname === "app.monstockapp.com" && url.pathname === "/") {
+      return Response.redirect("https://app.monstockapp.com/auth", 302);
+    }
+
     try {
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      let response = await normalizeCatastrophicSsrResponse(
+        await handler.fetch(request, env, ctx),
+      );
+
+      const publicPaths = new Set([
+        "/",
+        "/guide/gestion-stock-boulangerie",
+        "/guide/calculer-marge-boulangerie",
+        "/guide/gestion-fournees-boulangerie",
+      ]);
+      if (url.hostname === "app.monstockapp.com" || !publicPaths.has(url.pathname)) {
+        const headers = new Headers(response.headers);
+        headers.set("X-Robots-Tag", "noindex, nofollow");
+        response = new Response(response.body, {
+          status: response.status,
+          statusText: response.statusText,
+          headers,
+        });
+      }
+
+      return response;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

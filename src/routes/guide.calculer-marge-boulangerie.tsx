@@ -1,18 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Wheat, TrendingUp, TrendingDown, Calculator, PieChart } from "lucide-react";
+import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/guide/calculer-marge-boulangerie")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://monstockapp.com/guide/calculer-marge-boulangerie" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/guide/calculer-marge-boulangerie") }],
     meta: [
       { title: "Comment calculer la marge de votre boulangerie — MonStock" },
       { name: "description", content: "Marge brute, marge nette, seuil de rentabilité : apprenez à calculer et piloter la rentabilité de votre boulangerie artisanale étape par étape." },
       { name: "robots", content: "index, follow" },
-      { name: "twitter:card", content: "summary" },
       { property: "og:title", content: "Comment calculer la marge de votre boulangerie — MonStock" },
       { property: "og:description", content: "Marge brute, marge nette, seuil de rentabilité : pilotez la rentabilité de votre boulangerie." },
-      { property: "og:url", content: "https://monstockapp.com/guide/calculer-marge-boulangerie" },
+      { property: "og:url", content: absoluteUrl("/guide/calculer-marge-boulangerie") },
+      { property: "og:site_name", content: "MonStock" },
+      { property: "og:image", content: absoluteUrl("/og-image.png") },
+      { property: "og:image:alt", content: "MonStock, marge et rentabilité en boulangerie" },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Comment calculer la marge de votre boulangerie — MonStock" },
+      { name: "twitter:description", content: "Marge brute, coûts et seuil de rentabilité : calculez la rentabilité de votre boulangerie." },
+      { name: "twitter:image", content: absoluteUrl("/og-image.png") },
     ],
   }),
   component: GuideMargeCalcul,

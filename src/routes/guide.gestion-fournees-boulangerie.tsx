@@ -1,18 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Wheat, Clock, Flame, ClipboardList, AlertTriangle } from "lucide-react";
+import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/guide/gestion-fournees-boulangerie")({ 
   head: () => ({
-    links: [{ rel: "canonical", href: "https://monstockapp.com/guide/gestion-fournees-boulangerie" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/guide/gestion-fournees-boulangerie") }],
     meta: [
       { title: "Gestion des fournées en boulangerie : planification et suivi — MonStock" },
       { name: "description", content: "Comment planifier, suivre et optimiser vos fournées en boulangerie ? Modèles, consommation matières, coûts de production : le guide complet." },
       { name: "robots", content: "index, follow" },
-      { name: "twitter:card", content: "summary" },
       { property: "og:title", content: "Gestion des fournées en boulangerie : planification et suivi" },
       { property: "og:description", content: "Planifiez, suivez et optimisez vos fournées pour réduire les coûts et améliorer votre rentabilité." },
-      { property: "og:url", content: "https://monstockapp.com/guide/gestion-fournees-boulangerie" },
+      { property: "og:url", content: absoluteUrl("/guide/gestion-fournees-boulangerie") },
+      { property: "og:site_name", content: "MonStock" },
+      { property: "og:image", content: absoluteUrl("/og-image.png") },
+      { property: "og:image:alt", content: "MonStock, planification des fournées en boulangerie" },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Gestion des fournées en boulangerie : planification et suivi — MonStock" },
+      { name: "twitter:description", content: "Planifiez vos fournées, maîtrisez les matières et suivez les coûts de production." },
+      { name: "twitter:image", content: absoluteUrl("/og-image.png") },
     ],
   }),
   component: GuideGestionFournees,

@@ -24,6 +24,7 @@ const ADMIN_WA_URL =
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
+  head: () => ({ meta: [{ name: "robots", content: "noindex, nofollow" }] }),
   beforeLoad: async () => {
     const user = await getResilientUser();
     if (!user) throw redirect({ to: "/auth" });

@@ -1,77 +1,52 @@
-# MonStock — préparation Cloudflare Workers
+# MonStock — Cloudflare et visibilité Google
 
-## Configuration retenue
+## Architecture publique
 
-Le domaine officiel est **https://monstockapp.com**. La configuration Vite conserve le wrapper Lovable et un seul plugin Nitro, avec le preset `cloudflare-module`. `nodejs_compat` est conservé car Nitro l’active pour ses modules serveur. La date de compatibilité est le 29 décembre 2026.
+- `https://monstockapp.com` sert le site public et reste l’unique origine canonique.
+- `https://www.monstockapp.com` redirige définitivement vers le domaine racine.
+- `https://app.monstockapp.com` ouvre l’écran de connexion et n’est pas indexable.
+- Cloudflare Workers sert l’application et ses fichiers statiques. Les guides publics sont listés dans `public/sitemap.xml`.
 
-`wrangler.jsonc` définit uniquement les paramètres stables. Nitro génère les chemins de l’entrée et des assets : `.output/server/wrangler.json` hors Lovable et `dist/server/wrangler.json` dans Lovable. Les scripts lisent `.wrangler/deploy/config.json` pour utiliser le bon fichier, sans hypothèse sur ces chemins.
+Le Worker conserve l’unique plugin Nitro intégré au wrapper Lovable. Les scripts Cloudflare lisent la configuration générée par Nitro pour supporter les sorties Lovable et hors Lovable. Lors d’un déploiement, Wrangler attache les trois domaines ci-dessus au Worker `monstock`.
 
-## Commandes
+## Développement et déploiement
 
 ```sh
-bun install --frozen-lockfile
 npm run build
 npm run check:cloudflare
 npm run preview:cloudflare
-```
-
-Le contrôle effectue uniquement un `deploy --dry-run` : aucun Worker n’est publié. L’aperçu fonctionne localement sur `http://localhost:8787`.
-
-Après validation explicite, depuis un poste connecté au compte Cloudflare :
-
-```sh
 npm run deploy:cloudflare
 ```
 
-Ne pas utiliser `wrangler dev` ou `wrangler deploy` directement avec le fichier racine : il ne contient volontairement pas les chemins générés.
+`check:cloudflare` effectue un dry-run sans publication. `deploy:cloudflare` publie le Worker et associe les trois domaines. La taille gzip annoncée par Wrangler donne une indication de quota; elle ne remplace pas le contrôle de l’usage réel.
 
-## Variables et secrets
+## Authentification Supabase
 
-Configurer au **build** `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY`, avec les valeurs publiques du projet existant. `VITE_SITE_URL=https://monstockapp.com` figure dans `.env.production`. Les URL canoniques ont également un domaine fixe afin que l’aperçu ne soit jamais indexé comme site officiel.
+Dans **Supabase → Authentication → URL Configuration**, conserver l’URL du site `https://monstockapp.com` et autoriser les retours depuis :
 
-Le fichier `.env` reste suivi : Lovable refuse sa désindexation et protège `.gitignore`, car sa publication en dépend. Pour le dépôt destiné au déploiement externe, effectuer séparément le retrait du suivi sans supprimer le fichier local, après avoir configuré les variables publiques au build. Ne pas retirer ce fichier de la branche Lovable sans valider ce remplacement. Ajouter dans le dépôt externe :
+- `https://monstockapp.com/**`
+- `https://www.monstockapp.com/**`
+- `https://app.monstockapp.com/**`
 
-```gitignore
-.env
-.dev.vars.*
-```
+Conserver les URL Lovable nécessaires au développement. Le callback du fournisseur Google reste celui du projet Supabase existant.
 
-Conserver `!.env.example`. `.env.production` ne contient qu’une URL publique et peut être versionné explicitement.
+## Référencement
 
-Ne jamais préfixer une clé service-role par `VITE_`, l’insérer dans `wrangler.jsonc` ou l’envoyer au navigateur. Aucune nouvelle opération privilégiée n’est ajoutée et aucune clé service-role n’est nécessaire pour les parcours clients actuels. Si une future opération serveur en exige une, la définir uniquement comme secret runtime Cloudflare, avec `SUPABASE_URL`, et vérifier son contrôle d’accès avant activation.
+- Les pages publiques utilisent le domaine canonique fixe `monstockapp.com`.
+- `public/robots.txt` référence `https://monstockapp.com/sitemap.xml` et exclut les routes applicatives privées.
+- Le sitemap contient l’accueil et les trois guides publics; l’authentification et les écrans de l’application n’y figurent pas.
+- Les pages de connexion, d’inscription, d’invitation et d’application portent `noindex`; les guides et l’accueil restent indexables.
+- Les métadonnées Open Graph et Twitter, l’image de partage, et les données structurées Organization, WebSite et SoftwareApplication sont définies dans les routes.
+- Le fichier `public/googleb3ccdc7173bacc24.html` confirme la propriété Google Search Console. Ne pas le supprimer.
 
-## Google OAuth et Supabase
+Le sitemap a été envoyé à Google Search Console pour la propriété `https://monstockapp.com`. Une nouvelle propriété peut mettre du temps à fournir des rapports ou à indexer les pages. La présence dans le sitemap ne garantit ni l’indexation ni une position donnée.
 
-Aucune table, donnée, politique, RPC ou configuration Auth n’est modifiée par ce lot. Avant le passage en production, dans **Supabase → Authentication → URL Configuration**, ajouter :
+## DNS et e-mail LWS
 
-- `https://monstockapp.com/auth`
-- `https://monstockapp.com/auth/setup`
-- `https://monstockapp.com/join/**`
+Le domaine utilise les serveurs DNS Cloudflare. Garder les enregistrements MX, SPF, DKIM et DMARC fournis par LWS pour la messagerie. Ne pas activer le proxy Cloudflare sur les hôtes mail/IMAP/POP/SMTP.
 
-Ne pas retirer les URL Lovable tant qu’elles servent au développement. Passer la Site URL à `https://monstockapp.com` au basculement validé. Le callback du provider Google reste celui du projet Supabase existant ; ne pas le remplacer par une URL Cloudflare.
+Le compte LWS consulté ne contient que le service « domaine » pour `monstockapp.com`. Le panneau affiche les boîtes mail incluses dans une formule d’hébergement payante. Aucun achat ou changement d’offre n’est nécessaire pour servir l’application; ne pas choisir cette offre si le budget doit rester nul. Les deux adresses de messagerie ne sont pas actives dans ce compte à ce jour.
 
-## Domaine LWS
+## Variables et sécurité
 
-Aucun DNS n’est changé. Après validation, ajouter la zone `monstockapp.com` au compte Cloudflare, examiner les enregistrements importés (notamment MX et TXT de messagerie), puis effectuer séparément le changement des serveurs DNS chez LWS. Quand la zone est active, associer `monstockapp.com` comme Custom Domain au Worker dans Cloudflare. Décider séparément du comportement de `www` et des redirections des anciennes adresses.
-
-L’image publique `/og-image.png` est disponible en 1200 × 630 pixels. Les balises de partage et le référencement ne changeront sur le site en ligne qu’après sa prochaine publication.
-
-## Avant toute publication
-
-Vérifier les quotas de l’offre gratuite dans Cloudflare, notamment la taille compressée totale donnée par Wrangler et le temps CPU SSR ; une compilation réussie ne garantit pas que la charge réelle reste dans ces limites. Tester Google avec un vrai compte, les invitations, le changement de mot de passe et les parcours hors ligne sur le nouveau domaine. Les sessions et le cache local de l’ancien domaine ne sont pas transférés automatiquement.
-
-Le lint ciblé des nouveaux scripts et de la configuration passe sans erreur.
-
-Une branche dédiée doit être créée sur GitHub ou votre poste pour intégrer ce lot : les changements de branche sont gérés par la plateforme dans l’environnement Lovable.
-## Résultats vérifiés le 29 décembre 2026
-
-- `npm run build` : succès dans Lovable (`dist/server` / `dist/client`).
-- Même compilation hors variables de détection Lovable : succès (`.output/server` / `.output/public`).
-- Wrangler `deploy --dry-run` : succès, **4 645,59 KiB non compressés / 960,90 KiB gzip**, 69 modules et 85 assets ; aucun déploiement.
-- Chromium sur le Worker local : accueil, trois guides, connexion et finalisation Google accessibles ; six pages métier redirigent correctement vers la connexion sans session. Image et sitemap accessibles.
-- Tests existants : **20 succès, 0 échec** (accès, orientation après authentification, enregistrement PWA).
-- Vérification TypeScript Lovable : `build OK`. Une erreur préexistante de typage d’un groupe Three.js a été corrigée sans modifier l’animation.
-- ESLint global exécuté : **2 603 erreurs / 12 avertissements**, principalement formatage et problèmes existants hors du lot ; le lint global n’est pas validé. Aucun nettoyage global ni changement métier n’a été entrepris.
-- Non vérifiés : vrai échange OAuth Google sur le domaine futur, sessions authentifiées et opérations métier sur le Worker, fonctionnement hors ligne après migration de domaine, CPU sous charge, DNS et production.
-
-La taille dry-run ne garantit pas à elle seule le respect de tous les quotas gratuits. La mise en ligne reste bloquée volontairement sur votre validation et vos réglages Cloudflare/DNS/OAuth.
+Configurer au build `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` à partir du projet existant. `VITE_SITE_URL=https://monstockapp.com` est l’origine publique. Ne jamais exposer de clé `service_role` dans le navigateur, dans une variable `VITE_*` ou dans le dépôt.

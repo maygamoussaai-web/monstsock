@@ -8,7 +8,11 @@ import { useAcceptInvitation } from "@/lib/queries";
 import { Loader2, Wheat, CheckCircle2, XCircle } from "lucide-react";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/join/$token")({ ssr: false, component: JoinPage });
+export const Route = createFileRoute("/join/$token")({
+  ssr: false,
+  head: () => ({ meta: [{ name: "robots", content: "noindex, nofollow" }] }),
+  component: JoinPage,
+});
 
 function usePreview(token: string) {
   return useQuery({

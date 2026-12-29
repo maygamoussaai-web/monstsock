@@ -27,6 +27,7 @@ export const Route = createFileRoute("/auth/")({
   head: () => ({
     meta: [
       { title: "Connexion et inscription — MonStock" },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Accédez à MonStock ou créez votre espace pour piloter les finances, les stocks et la production de votre boulangerie." },
       { property: "og:title", content: "Connexion et inscription — MonStock" },
       { property: "og:description", content: "Votre espace de gestion financière et opérationnelle pour la boulangerie." },
