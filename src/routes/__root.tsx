@@ -267,7 +267,14 @@ function RootComponent() {
     return () => sub.subscription.unsubscribe();
   }, [router, queryClient]);
 
-  if (isRestoring) {
+  // Public pages need their real HTML in the server response so search engines
+  // and link preview crawlers can read them without waiting for client hydration.
+  // Keep cache restoration blocking for the signed-in application screens.
+  const isPublicContentRoute =
+    router.state.location.pathname === "/" ||
+    router.state.location.pathname.startsWith("/guide/");
+
+  if (isRestoring && !isPublicContentRoute) {
     return (
       <div className="grid min-h-screen place-items-center bg-background">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
