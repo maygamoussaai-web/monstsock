@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the Lovable Vite wrapper as the only Nitro plugin; Cloudflare scripts use Nitro’s generated Wrangler config to respect both external and Lovable output paths.
+- Keep canonical public URLs fixed to the official domain, never the request host, to avoid preview URLs being indexed.

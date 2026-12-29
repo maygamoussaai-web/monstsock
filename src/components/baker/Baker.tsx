@@ -59,7 +59,7 @@ export function Baker({
       });
       mesh.material = Array.isArray(mesh.material) ? edited : edited[0];
       if (mesh.geometry.groups.length) {
-        const groups = mesh.geometry.groups.filter((group) => !hidden.has(group.materialIndex));
+        const groups = mesh.geometry.groups.filter((group) => !hidden.has(group.materialIndex ?? 0));
         mesh.geometry.clearGroups();
         for (const group of groups) mesh.geometry.addGroup(group.start, group.count, group.materialIndex);
       } else if (!Array.isArray(mesh.material) && hidden.has(0)) {

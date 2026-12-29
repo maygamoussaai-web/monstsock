@@ -1,5 +1,5 @@
 # robots.txt — MonStock
-# Update the Sitemap URL when you set a stable production domain (VITE_SITE_URL).
+# Domaine officiel : https://monstockapp.com
 
 User-agent: *
 Allow: /
@@ -18,5 +18,4 @@ Disallow: /batch-templates
 Disallow: /join/
 Disallow: /api/
 
-# Prefer an absolute Sitemap once the production origin is fixed.
-Sitemap: /sitemap.xml
+Sitemap: https://monstockapp.com/sitemap.xml

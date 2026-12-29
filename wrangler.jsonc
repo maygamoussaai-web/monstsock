@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monstock",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // Nitro génère main, assets, no_bundle et rules au build.
+  // Les scripts utilisent uniquement cette configuration générée.
+  // Aucun domaine ni secret n'est activé avant validation.
+}

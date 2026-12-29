@@ -3,7 +3,7 @@ import { ArrowRight, Wheat, TrendingUp, TrendingDown, Calculator, PieChart } fro
 
 export const Route = createFileRoute("/guide/calculer-marge-boulangerie")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://monstock-mali.lovable.app/guide/calculer-marge-boulangerie" }],
+    links: [{ rel: "canonical", href: "https://monstockapp.com/guide/calculer-marge-boulangerie" }],
     meta: [
       { title: "Comment calculer la marge de votre boulangerie — MonStock" },
       { name: "description", content: "Marge brute, marge nette, seuil de rentabilité : apprenez à calculer et piloter la rentabilité de votre boulangerie artisanale étape par étape." },
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/guide/calculer-marge-boulangerie")({
       { name: "twitter:card", content: "summary" },
       { property: "og:title", content: "Comment calculer la marge de votre boulangerie — MonStock" },
       { property: "og:description", content: "Marge brute, marge nette, seuil de rentabilité : pilotez la rentabilité de votre boulangerie." },
-      { property: "og:url", content: "https://monstock-mali.lovable.app/guide/calculer-marge-boulangerie" },
+      { property: "og:url", content: "https://monstockapp.com/guide/calculer-marge-boulangerie" },
       { property: "og:type", content: "article" },
     ],
   }),
@@ -42,8 +42,8 @@ function GuideMargeCalcul() {
           "headline": "Comment calculer la marge de votre boulangerie",
           "description": "Marge brute, marge nette, seuil de rentabilité : pilotez la rentabilité de votre boulangerie artisanale.",
           "author": { "@type": "Organization", "name": "MonStock" },
-          "publisher": { "@type": "Organization", "name": "MonStock", "url": "https://monstock-mali.lovable.app" },
-          "url": "https://monstock-mali.lovable.app/guide/calculer-marge-boulangerie",
+          "publisher": { "@type": "Organization", "name": "MonStock", "url": "https://monstockapp.com" },
+          "url": "https://monstockapp.com/guide/calculer-marge-boulangerie",
           "inLanguage": "fr",
           "datePublished": "2026-09-05",
           "dateModified": "2026-09-05",

@@ -3,7 +3,7 @@ import { ArrowRight, Wheat, Clock, Flame, ClipboardList, AlertTriangle } from "l
 
 export const Route = createFileRoute("/guide/gestion-fournees-boulangerie")({ 
   head: () => ({
-    links: [{ rel: "canonical", href: "https://monstock-mali.netlify.app/guide/gestion-fournees-boulangerie" }],
+    links: [{ rel: "canonical", href: "https://monstockapp.com/guide/gestion-fournees-boulangerie" }],
     meta: [
       { title: "Gestion des fournées en boulangerie : planification et suivi — MonStock" },
       { name: "description", content: "Comment planifier, suivre et optimiser vos fournées en boulangerie ? Modèles, consommation matières, coûts de production : le guide complet." },
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/guide/gestion-fournees-boulangerie")({
       { name: "twitter:card", content: "summary" },
       { property: "og:title", content: "Gestion des fournées en boulangerie : planification et suivi" },
       { property: "og:description", content: "Planifiez, suivez et optimisez vos fournées pour réduire les coûts et améliorer votre rentabilité." },
-      { property: "og:url", content: "https://monstock-mali.netlify.app/guide/gestion-fournees-boulangerie" },
+      { property: "og:url", content: "https://monstockapp.com/guide/gestion-fournees-boulangerie" },
       { property: "og:type", content: "article" },
     ],
   }),
@@ -42,8 +42,8 @@ function GuideGestionFournees() {
           "headline": "Gestion des fournées en boulangerie : planification et suivi",
           "description": "Comment planifier, suivre et optimiser vos fournées en boulangerie.",
           "author": { "@type": "Organization", "name": "MonStock" },
-          "publisher": { "@type": "Organization", "name": "MonStock", "url": "https://monstock-mali.netlify.app" },
-          "url": "https://monstock-mali.netlify.app/guide/gestion-fournees-boulangerie",
+          "publisher": { "@type": "Organization", "name": "MonStock", "url": "https://monstockapp.com" },
+          "url": "https://monstockapp.com/guide/gestion-fournees-boulangerie",
           "inLanguage": "fr",
           "datePublished": "2026-09-05",
           "dateModified": "2026-09-05",
