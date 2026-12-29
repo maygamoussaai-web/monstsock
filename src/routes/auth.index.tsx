@@ -22,6 +22,8 @@ const BakerScene = lazy(() =>
   import("@/components/baker/BakerScene").then((module) => ({ default: module.BakerScene }))
 );
 
+const BAKER_GREETING = "Bonjour ! Bienvenue dans votre boulangerie.";
+
 export const Route = createFileRoute("/auth/")({
   ssr: false,
   head: () => ({
@@ -106,6 +108,7 @@ function AuthPage() {
   const [flying, setFlying]           = useState(false);
   const [bakerFalling, setBakerFalling] = useState(false);
   const [bakerGreeting, setBakerGreeting] = useState(false);
+  const [visibleGreeting, setVisibleGreeting] = useState("");
   const [flightOrigin, setFlightOrigin] = useState<{ x: number; y: number } | null>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [forgotSent, setForgotSent]   = useState(false);
@@ -119,6 +122,28 @@ function AuthPage() {
   const [compactScene, setCompactScene] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches
   );
+
+  useEffect(() => {
+    if (!bakerGreeting) {
+      setVisibleGreeting("");
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisibleGreeting(BAKER_GREETING);
+      return;
+    }
+
+    let character = 0;
+    setVisibleGreeting("");
+    const timer = window.setInterval(() => {
+      character += 1;
+      setVisibleGreeting(BAKER_GREETING.slice(0, character));
+      if (character >= BAKER_GREETING.length) window.clearInterval(timer);
+    }, 36);
+
+    return () => window.clearInterval(timer);
+  }, [bakerGreeting]);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 1023px)");
@@ -396,7 +421,8 @@ function AuthPage() {
         aria-live="polite"
         aria-atomic="true"
       >
-        Bonjour ! Bienvenue dans votre boulangerie.
+        <span aria-hidden="true">{visibleGreeting}</span>
+        <span className="sr-only">{bakerGreeting ? BAKER_GREETING : ""}</span>
       </div>
       <aside className="auth-story relative hidden min-h-screen overflow-hidden border-r border-border lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="finance-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
