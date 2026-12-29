@@ -106,7 +106,7 @@ function GuideMargeCalcul() {
               </div>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              En boulangerie artisanale, une marge brute saine se situe entre 60 % et 72 %. En dessous de 55 %, vos prix de vente sont trop bas ou vos achats trop coûteux.
+              Il n’existe pas de taux de marge universel valable pour toutes les boulangeries : le résultat dépend de vos recettes, de vos prix d’achat, de vos charges et de vos pertes. Comparez vos produits entre eux et suivez l’évolution de vos propres coûts avant de modifier un prix.
             </p>
           </section>
 
@@ -185,7 +185,7 @@ function GuideMargeCalcul() {
               {([
                 [TrendingUp, "Négocier les prix fournisseurs", "Une réduction de 5 % sur la farine peut représenter plusieurs dizaines de milliers de francs par an."],
                 [TrendingDown, "Réduire les pertes", "Chaque pain invendu ou raté est une perte directe. Suivre et analyser les pertes permet d'ajuster la production."],
-                [Calculator, "Revoir les prix de vente", "Si votre marge sur un produit est inférieure à 55 %, soit vous augmentez le prix, soit vous reformulez la recette."],
+                [Calculator, "Revoir les prix de vente", "Si la marge d’un produit baisse, vérifiez d’abord son coût matière, son prix de vente et les pertes associées."],
                 [PieChart, "Mettre en avant les produits rentables", "Boostez les ventes de vos produits à forte marge en les positionnant mieux en vitrine."],
               ] as const).map(([Icon, titre, texte]) => (
                 <div key={titre} className="flex gap-4 rounded-xl border border-border bg-card p-4">

@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "MonStock — tableau de bord financier pour boulangeries" },
-      { property: "og:locale", content: "fr_FR" },
+      { property: "og:locale", content: "fr_ML" },
       // Twitter
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "MonStock — Logiciel de gestion pour boulangerie au Mali" },
@@ -139,6 +139,7 @@ function Header() {
         <Brand />
         <nav className="flex items-center gap-2" aria-label="Navigation principale">
           <a href="#solutions" className="hidden px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">Solutions</a>
+          <a href="#guides" className="hidden px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">Guides pratiques</a>
           <Link to="/auth" className="btn-press inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground sm:px-5">
             Se connecter <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -296,6 +297,28 @@ function Landing() {
           </div>
         </section>
 
+        <section id="guides" className="mx-auto page-frame px-6 py-24 sm:py-32" aria-labelledby="guides-title">
+          <Reveal className="max-w-3xl">
+            <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">Ressources gratuites</p>
+            <h2 id="guides-title" className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Des méthodes concrètes pour mieux piloter votre boulangerie.</h2>
+            <p className="mt-5 text-muted-foreground">Stock, production et rentabilité : retrouvez des repères pratiques pour organiser votre fournil et prendre vos décisions à partir de vos propres chiffres.</p>
+          </Reveal>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              { href: "/guide/gestion-stock-boulangerie", label: "Gestion du stock", text: "Organiser l’inventaire, les entrées et sorties de matières, et les seuils d’alerte." },
+              { href: "/guide/gestion-fournees-boulangerie", label: "Suivi des fournées", text: "Relier recettes, consommation de matières et quantités réellement produites." },
+              { href: "/guide/calculer-marge-boulangerie", label: "Calcul de la marge", text: "Distinguer marge brute, taux de marge et taux de marque avec des exemples." },
+            ].map((guide) => (
+              <Link key={guide.href} to={guide.href} className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent/50 hover:bg-secondary/30">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Guide MonStock</span>
+                <h3 className="mt-3 font-display text-2xl">{guide.label}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{guide.text}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">Lire le guide <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section className="mx-auto page-frame px-6 py-24 sm:py-32">
           <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
             <Reveal>
@@ -333,7 +356,7 @@ function Landing() {
 
       <footer className="mx-auto flex page-frame flex-col gap-4 px-6 py-10 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <Brand />
-        <p>© {new Date().getFullYear()} MonStock · Conçu pour les boulangeries artisanales et industrielles.</p>
+        <p>© {new Date().getFullYear()} MonStock · Logiciel de gestion pour boulangeries.</p>
       </footer>
     </div>
   );

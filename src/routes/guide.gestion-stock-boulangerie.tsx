@@ -46,7 +46,7 @@ function GuideGestionStock() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Article",
-          "headline": "Gestion de stock boulangerie : le guide complet 2026",
+          "headline": "Gestion de stock en boulangerie : guide pratique",
           "description": "Comment gérer efficacement le stock d'une boulangerie artisanale ?",
           "author": { "@type": "Organization", "name": "MonStock" },
           "publisher": { "@type": "Organization", "name": "MonStock", "url": absoluteUrl("/") },
