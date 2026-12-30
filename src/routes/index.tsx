@@ -25,20 +25,20 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: absoluteUrl("/") }],
     meta: [
-      { title: "MonStock — Logiciel de gestion pour boulangerie au Mali" },
+      { title: "MonStock — Gestion de boulangerie en Afrique de l’Ouest" },
       {
         name: "description",
         content:
-          "Le logiciel de gestion pour boulangeries artisanales au Mali : suivez stocks, fournées, ventes, pertes et marge brute, même sans connexion.",
+          "Stocks, production, ventes et marges : MonStock aide les boulangeries modernes d’Afrique de l’Ouest à piloter leur activité, même hors connexion.",
       },
-      { name: "robots", content: "index, follow" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       // Open Graph
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "MonStock" },
-      { property: "og:title", content: "MonStock — Logiciel de gestion pour boulangerie au Mali" },
+      { property: "og:title", content: "MonStock — Gestion de boulangerie en Afrique de l’Ouest" },
       {
         property: "og:description",
-        content: "Des chiffres clairs pour mieux acheter, mieux produire et protéger la marge de votre boulangerie.",
+        content: "Stocks, production, ventes et marges : MonStock aide les boulangeries modernes d’Afrique de l’Ouest à piloter leur activité, même hors connexion.",
       },
       { property: "og:url", content: absoluteUrl("/") },
       { property: "og:image", content: absoluteUrl("/og-image.png") },
@@ -48,8 +48,8 @@ export const Route = createFileRoute("/")({
       { property: "og:locale", content: "fr_ML" },
       // Twitter
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "MonStock — Logiciel de gestion pour boulangerie au Mali" },
-      { name: "twitter:description", content: "Stocks, fournées, ventes, marge brute : MonStock rend les chiffres de votre boulangerie lisibles et actionnables." },
+      { name: "twitter:title", content: "MonStock — Gestion de boulangerie en Afrique de l’Ouest" },
+      { name: "twitter:description", content: "Stocks, production, ventes et marges : MonStock aide les boulangeries modernes d’Afrique de l’Ouest à piloter leur activité, même hors connexion." },
       { name: "twitter:image", content: absoluteUrl("/og-image.png") },
     ],
   }),
@@ -234,7 +234,7 @@ function Landing() {
               </div>
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-accent" /> Sans carte bancaire</span>
-                <span className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-accent" /> Pensé pour le Mali</span>
+                <span className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-accent" /> Pour les boulangeries d’Afrique de l’Ouest</span>
                 <span className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-accent" /> Fonctionne hors connexion</span>
               </div>
             </div>
@@ -324,7 +324,7 @@ function Landing() {
             <Reveal>
               <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">Diriger avec confiance</p>
               <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Une boulangerie moderne, sans perdre votre manière de travailler.</h2>
-              <p className="mt-5 text-muted-foreground">Adoptez les mêmes réflexes de contrôle que les grandes maisons internationales, avec un outil simple, adapté à votre quotidien et accessible depuis le Mali.</p>
+              <p className="mt-5 text-muted-foreground">Adoptez les mêmes réflexes de pilotage que les grandes maisons, avec un outil pensé pour les réalités des boulangeries d’Afrique de l’Ouest et accessible partout où vous travaillez.</p>
             </Reveal>
             <div className="space-y-4">
               {trustPoints.map((item, index) => (

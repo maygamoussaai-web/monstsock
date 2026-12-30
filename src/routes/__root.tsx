@@ -73,8 +73,8 @@ function ErrorComponent({ error }: ErrorComponentProps) {
   );
 }
 
-const TITLE = "MonStock — Logiciel de gestion pour boulangerie au Mali";
-const DESC = "Le logiciel de gestion pour boulangeries artisanales au Mali : suivez stocks, fournées, ventes, pertes et marge brute, même sans connexion.";
+const TITLE = "MonStock — Gestion de boulangerie en Afrique de l’Ouest";
+const DESC = "Stocks, production, ventes et marges : MonStock aide les boulangeries modernes d’Afrique de l’Ouest à piloter leur activité, même hors connexion.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -83,6 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" },
       { title: TITLE },
       { name: "description", content: DESC },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "theme-color", content: "#c98a3d" },
       { name: "google-site-verification", content: "iWyrzuDVSs1IRCnXvL1KLKCJ1itcMd8yTb4cUrKyisY" },
       { name: "author", content: "MonStock" },
@@ -115,14 +116,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               url: absoluteUrl("/"),
               logo: absoluteUrl("/icon-512.png"),
               description:
-                "MonStock accompagne les boulangeries artisanales dans le suivi de leurs stocks, de leur production et de leur rentabilité.",
+                "MonStock aide les boulangeries modernes d’Afrique de l’Ouest à maîtriser leurs stocks, leur production, leurs ventes et leur rentabilité.",
             },
             {
               "@type": "WebSite",
               "@id": absoluteUrl("/#website"),
               name: "MonStock",
               url: absoluteUrl("/"),
-              inLanguage: "fr-ML",
+              inLanguage: "fr",
               publisher: { "@id": absoluteUrl("/#organization") },
             },
             {
@@ -134,7 +135,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               image: absoluteUrl("/og-image.png"),
               applicationCategory: "BusinessApplication",
               operatingSystem: "Web",
-              inLanguage: "fr-ML",
+              inLanguage: "fr",
               featureList: [
                 "Gestion des stocks de matières premières",
                 "Suivi des fournées et recettes",
