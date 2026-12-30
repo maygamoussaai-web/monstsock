@@ -8,7 +8,7 @@
  */
 
 import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { choosePostAuthDestination, isGoogleAuthUser } from "@/lib/auth-flow";
@@ -17,12 +17,6 @@ import { Wheat, Loader2, Eye, EyeOff, CheckCircle2, ArrowLeft } from "lucide-rea
 import { PaperPlaneFlight } from "@/components/baker/PaperPlaneFlight";
 import { BaguetteFlourish } from "@/components/baker/BaguetteFlourish";
 import { BaguetteLoader } from "@/components/Loader";
-
-const BakerScene = lazy(() =>
-  import("@/components/baker/BakerScene").then((module) => ({ default: module.BakerScene }))
-);
-
-const BAKER_GREETING = "Bonjour ! Bienvenue dans votre boulangerie.";
 
 export const Route = createFileRoute("/auth/")({
   ssr: false,
@@ -59,7 +53,6 @@ type AuthMode   = "signin" | "signup" | "forgot" | "reset";
 type SignupPath = "trial" | "code";
 
 const LOGIN_FLIGHT_MS = 1900;
-const BAKER_REACTION_DELAY_MS = 440;
 
 function firstNameOf(s?: string | null) {
   if (!s) return null;
@@ -106,9 +99,6 @@ function AuthPage() {
   const [phone, setPhone]             = useState("");
   const [loading, setLoading]         = useState(false);
   const [flying, setFlying]           = useState(false);
-  const [bakerFalling, setBakerFalling] = useState(false);
-  const [bakerGreeting, setBakerGreeting] = useState(false);
-  const [visibleGreeting, setVisibleGreeting] = useState("");
   const [flightOrigin, setFlightOrigin] = useState<{ x: number; y: number } | null>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [forgotSent, setForgotSent]   = useState(false);
@@ -118,44 +108,6 @@ function AuthPage() {
   const routingRef = useRef(false);
   const formPanelRef = useRef<HTMLDivElement>(null);
   const flightStartRef = useRef<number | null>(null);
-  const bakerFallTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [compactScene, setCompactScene] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches
-  );
-
-  useEffect(() => {
-    if (!bakerGreeting) {
-      setVisibleGreeting("");
-      return;
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisibleGreeting(BAKER_GREETING);
-      return;
-    }
-
-    let character = 0;
-    setVisibleGreeting("");
-    const timer = window.setInterval(() => {
-      character += 1;
-      setVisibleGreeting(BAKER_GREETING.slice(0, character));
-      if (character >= BAKER_GREETING.length) window.clearInterval(timer);
-    }, 36);
-
-    return () => window.clearInterval(timer);
-  }, [bakerGreeting]);
-
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 1023px)");
-    const update = () => setCompactScene(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => () => {
-    if (bakerFallTimerRef.current) clearTimeout(bakerFallTimerRef.current);
-  }, []);
 
   // A single post-auth router for password, Google and invitation flows.
   // Supabase may emit SIGNED_IN before the OAuth callback has finished
@@ -270,7 +222,6 @@ function AuthPage() {
         flightStartRef.current = performance.now();
         setFlightOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
         setFlying(true);
-        bakerFallTimerRef.current = setTimeout(() => setBakerFalling(true), BAKER_REACTION_DELAY_MS);
       }
     }
     setLoading(true);
@@ -331,11 +282,8 @@ function AuthPage() {
 
     } catch (err: any) {
       if (flightStartRef.current !== null) {
-        if (bakerFallTimerRef.current) clearTimeout(bakerFallTimerRef.current);
-        bakerFallTimerRef.current = null;
         flightStartRef.current = null;
         setFlying(false);
-        setBakerFalling(false);
         setFlightOrigin(null);
       }
       const raw = typeof err?.message === "string" ? err.message : "";
@@ -409,43 +357,29 @@ function AuthPage() {
   }
 
   return (
-    <div className="auth-shell relative min-h-screen bg-background lg:grid lg:grid-cols-[1.05fr_.95fr]">
-      <div className="auth-baker-overlay">
-        <Suspense fallback={null}>
-          <BakerScene flying={bakerFalling} compact={compactScene} onGreeting={setBakerGreeting} />
-        </Suspense>
-      </div>
-      <div
-        className={`auth-baker-speech${bakerGreeting ? " auth-baker-speech--visible" : ""}`}
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        <span aria-hidden="true">{visibleGreeting}</span>
-        <span className="sr-only">{bakerGreeting ? BAKER_GREETING : ""}</span>
-      </div>
-      <aside className="auth-story relative hidden min-h-screen overflow-hidden border-r border-border lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+    <div className="auth-shell relative flex min-h-screen flex-col bg-background lg:grid lg:grid-cols-[1.05fr_.95fr]">
+      <aside className="auth-story relative flex w-full flex-col overflow-hidden border-b border-border px-5 pt-6 pb-3 lg:min-h-screen lg:justify-between lg:border-r lg:border-b-0 lg:px-12 lg:py-12 xl:px-16">
         <div className="finance-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative flex items-center gap-3 auth-brand-reveal">
           <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-soft)]"><Wheat className="h-5 w-5" /></div>
           <div><p className="font-display text-lg leading-none">MonStock</p><p className="mt-1 text-caption font-semibold uppercase tracking-[0.22em] text-muted-foreground">Gestion pour boulangeries</p></div>
         </div>
 
-        <div className="relative max-w-xl py-10 auth-story-copy">
-          <p className="auth-story-eyebrow text-caption font-semibold uppercase tracking-[0.22em] text-accent">Votre fournil. Vos chiffres. Vos décisions.</p>
-          <h2 className="auth-story-title mt-5 font-display text-5xl leading-[1.02] xl:text-6xl">La maîtrise financière commence par des opérations bien suivies.</h2>
-          <p className="auth-story-description mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">Retrouvez ventes, coûts matières, pertes et marge brute estimée dans un espace conçu pour la réalité quotidienne de votre boulangerie.</p>
-          <div className="auth-benefit-row mt-8 grid grid-cols-3 gap-px overflow-hidden border border-border bg-border">
+        <div className="relative mt-3 w-full max-w-xl py-2 auth-story-copy lg:mt-0 lg:py-10">
+          <p className="auth-story-eyebrow hidden text-caption font-semibold uppercase tracking-[0.22em] text-accent lg:block">Votre fournil. Vos chiffres. Vos décisions.</p>
+          <h2 className="auth-story-title mt-5 hidden font-display text-5xl leading-[1.02] xl:text-6xl lg:block">La maîtrise financière commence par des opérations bien suivies.</h2>
+          <p className="auth-story-description mt-6 hidden max-w-lg text-base leading-relaxed text-muted-foreground lg:block">Retrouvez ventes, coûts matières, pertes et marge brute estimée dans un espace conçu pour la réalité quotidienne de votre boulangerie.</p>
+          <div className="auth-benefit-row mt-8 hidden grid-cols-3 gap-px overflow-hidden border border-border bg-border lg:grid">
             {["Marge lisible", "Pertes ciblées", "Stock maîtrisé"].map((item, index) => <div key={item} style={{ animationDelay: `${520 + index * 100}ms` }} className="auth-benefit bg-background/80 px-4 py-4 text-center text-xs font-medium backdrop-blur-sm">{item}</div>)}
           </div>
-          <div className="auth-bread-art mt-6 max-w-xs">
+          <div className="auth-bread-art mt-1 max-w-xl lg:mt-6">
             <BaguetteFlourish />
           </div>
         </div>
-        <div className="auth-footer relative flex items-center justify-between text-xs text-muted-foreground"><span>© {new Date().getFullYear()} MonStock</span><span>Conçu au Mali</span></div>
+        <div className="auth-footer relative hidden items-center justify-between text-xs text-muted-foreground lg:flex"><span>© {new Date().getFullYear()} MonStock</span><span>Conçu au Mali</span></div>
       </aside>
 
-      <main className="flex min-h-screen items-start justify-center px-5 py-6 sm:px-8 sm:py-10 lg:items-center lg:overflow-y-auto lg:px-12">
+      <main className="flex min-h-[calc(100svh-18rem)] items-start justify-center px-5 py-6 sm:px-8 sm:py-10 lg:min-h-screen lg:items-center lg:overflow-y-auto lg:px-12">
         <div className="auth-form-reveal relative z-10 w-full max-w-md xl:max-w-lg">
           <div className="mb-7 flex items-center justify-between lg:hidden">
             <div className="flex items-center gap-2.5"><div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Wheat className="h-4 w-4" /></div><div><p className="font-display leading-none">MonStock</p><p className="mt-1 text-caption uppercase tracking-[0.2em] text-muted-foreground">Gestion pour boulangeries</p></div></div>
