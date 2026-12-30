@@ -22,7 +22,8 @@ export const Route = createFileRoute("/_authenticated/batch-templates")({
 
 function TemplatesPage() {
   const { data: bakery } = useBakery();
-  const { data: templates = [] } = useBatchTemplates();
+  const templatesQuery = useBatchTemplates();
+  const templates = templatesQuery.data ?? [];
   const [showNew, setShowNew] = useState(false);
   const del = useDeleteBatchTemplate();
 
@@ -43,7 +44,9 @@ function TemplatesPage() {
               <p className="text-caption uppercase tracking-[0.28em] text-accent">Modèles de fournée</p>
               <h1 className="mt-1 font-display text-3xl sm:text-4xl">Vos fournées récurrentes</h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                {templates.length} modèle{templates.length > 1 ? "s" : ""} prêt{templates.length > 1 ? "s" : ""} à réutiliser
+                {templatesQuery.isPending || (templatesQuery.isFetching && templates.length === 0)
+                  ? "Chargement des modèles…"
+                  : `${templates.length} modèle${templates.length > 1 ? "s" : ""} prêt${templates.length > 1 ? "s" : ""} à réutiliser`}
               </p>
             </div>
           </div>
@@ -57,7 +60,17 @@ function TemplatesPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {templates.length === 0 && (
+        {(templatesQuery.isPending || (templatesQuery.isFetching && templates.length === 0)) && (
+          <div className="card-elegant p-10 text-center col-span-full text-sm text-muted-foreground" role="status">
+            Chargement des modèles…
+          </div>
+        )}
+        {templatesQuery.isError && templates.length === 0 && (
+          <div className="card-elegant p-10 text-center col-span-full text-sm text-destructive" role="alert">
+            Impossible de charger les modèles. Vérifiez la connexion puis rechargez la page.
+          </div>
+        )}
+        {!templatesQuery.isPending && !templatesQuery.isFetching && !templatesQuery.isError && templates.length === 0 && (
           <div className="card-elegant p-10 text-center col-span-full text-sm text-muted-foreground">
             <Layers className="mx-auto mb-2 h-6 w-6 opacity-40" />
             Aucun modèle. Créez-en un pour accélérer la saisie de vos fournées.

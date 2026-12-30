@@ -23,7 +23,8 @@ export const Route = createFileRoute("/_authenticated/products")({ component: Pr
 
 function ProductsPage() {
   const { data: bakery } = useBakery();
-  const { data: products = [] } = useProducts();
+  const productsQuery = useProducts();
+  const products = productsQuery.data ?? [];
   const [q, setQ] = useState("");
   const [showNew, setShowNew] = useState(false);
   const [detailFor, setDetailFor] = useState<string | null>(null);
@@ -100,7 +101,21 @@ function ProductsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {filtered.length === 0 && (
+              {(productsQuery.isPending || (productsQuery.isFetching && products.length === 0)) && (
+                <tr>
+                  <td colSpan={4} className="px-4 py-8 text-center text-sm text-muted-foreground" role="status">
+                    Chargement des produits…
+                  </td>
+                </tr>
+              )}
+              {productsQuery.isError && products.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="px-4 py-8 text-center text-sm text-destructive" role="alert">
+                    Impossible de charger les produits. Vérifiez la connexion puis rechargez la page.
+                  </td>
+                </tr>
+              )}
+              {!productsQuery.isPending && !productsQuery.isFetching && !productsQuery.isError && filtered.length === 0 && (
                 <tr>
                   <td colSpan={4} className="px-4">
                     <EmptyState icon={Croissant} title="Aucun produit" description="Créez votre premier produit fabriqué pour lancer une fournée." />

@@ -377,6 +377,8 @@ export function useRecordLoss() {
 export function useProducts() {
   return useQuery({
     queryKey: ["products"],
+    // A persisted empty result must not hide products created since the last visit.
+    refetchOnMount: "always",
     queryFn: async () => {
       const { data, error } = await supabase
         .from("products").select("*").eq("is_active", true).order("name");
@@ -518,6 +520,8 @@ export function useDeleteRecipeLine() {
 export function useBatchTemplates() {
   return useQuery({
     queryKey: ["batch_templates"],
+    // Templates are also persisted for offline use; refresh them when the app opens.
+    refetchOnMount: "always",
     queryFn: async () => {
       const { data, error } = await supabase.from("batch_templates")
         .select(`*,
