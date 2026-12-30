@@ -11,7 +11,8 @@ export const Route = createFileRoute("/_authenticated/batches")({ component: Bat
 
 function BatchesPage() {
   const { data: bakery } = useBakery();
-  const { data: batches = [] } = useBatches(100);
+  const batchesQuery = useBatches(100);
+  const batches = batchesQuery.data ?? [];
   const { data: products = [] } = useProducts();
   const [showNew, setShowNew] = useState(false);
   const [q, setQ] = useState("");
@@ -96,7 +97,17 @@ function BatchesPage() {
       </div>
 
       <div className="space-y-3">
-        {filtered.length === 0 && (
+        {(batchesQuery.isPending || (batchesQuery.isFetching && batches.length === 0)) && (
+          <div className="card-elegant p-8 text-center text-sm text-muted-foreground" role="status">
+            Chargement des fournées…
+          </div>
+        )}
+        {batchesQuery.isError && batches.length === 0 && (
+          <div className="card-elegant p-8 text-center text-sm text-destructive" role="alert">
+            Impossible de charger les fournées. Vérifiez la connexion puis rechargez la page.
+          </div>
+        )}
+        {!batchesQuery.isPending && !batchesQuery.isFetching && !batchesQuery.isError && filtered.length === 0 && (
           <div className="card-elegant p-10 text-center text-sm text-muted-foreground">
             <Flame className="mx-auto mb-2 h-6 w-6 opacity-40" />
             Aucune fournée pour ces filtres.

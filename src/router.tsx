@@ -11,8 +11,8 @@ export const getRouter = () => {
         // 48 h : données en mémoire longtemps pour garantir le hors ligne sur 2 jours.
         gcTime: 48 * 60 * 60_000,
         refetchOnWindowFocus: false,
-        // false globalement : chaque useQuery qui a besoin de rafraîchir peut surcharger.
-        refetchOnMount: false,
+        // Revalidate stale persisted data whenever a page mounts; never leave an old empty cache indefinitely.
+        refetchOnMount: true,
         networkMode: "offlineFirst",
         retry: 1,
         // Évite les re-renders inutiles : React Query compare profondément les données.

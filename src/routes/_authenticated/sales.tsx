@@ -12,7 +12,8 @@ export const Route = createFileRoute("/_authenticated/sales")({ component: Sales
 
 function SalesPage() {
   const { data: bakery } = useBakery();
-  const { data: ledger = [] } = useLedger(200);
+  const ledgerQuery = useLedger(200);
+  const ledger = ledgerQuery.data ?? [];
   const pendingSales = useOfflineQueue().filter((a) => a.kind.startsWith("sale."));
   const [showNew, setShowNew] = useState(false);
   const [q, setQ] = useState("");
@@ -142,7 +143,17 @@ function SalesPage() {
         <div className="border-b border-border px-5 py-3 text-xs uppercase tracking-widest text-muted-foreground">
           Journal des ventes récentes
         </div>
-        {recentSales.length === 0 && (
+        {(ledgerQuery.isPending || (ledgerQuery.isFetching && ledger.length === 0)) && (
+          <div className="p-8 text-center text-sm text-muted-foreground" role="status">
+            Chargement des ventes…
+          </div>
+        )}
+        {ledgerQuery.isError && ledger.length === 0 && (
+          <div className="p-8 text-center text-sm text-destructive" role="alert">
+            Impossible de charger les ventes. Vérifiez la connexion puis rechargez la page.
+          </div>
+        )}
+        {!ledgerQuery.isPending && !ledgerQuery.isFetching && !ledgerQuery.isError && recentSales.length === 0 && (
           <div className="p-10 text-center text-sm text-muted-foreground">
             <ShoppingBag className="mx-auto mb-2 h-6 w-6 opacity-40" />
             Aucune vente enregistrée.

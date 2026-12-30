@@ -32,7 +32,8 @@ const PERIODS = [
 ] as const;
 
 function HistoryPage() {
-  const { data: ledger = [] } = useLedger(300);
+  const ledgerQuery = useLedger(300);
+  const ledger = ledgerQuery.data ?? [];
   const [kind, setKind] = useState<string>("all");
   const [period, setPeriod] = useState<(typeof PERIODS)[number]["key"]>("all");
   const [q, setQ] = useState("");
@@ -151,7 +152,17 @@ function HistoryPage() {
         </div>
       </div>
 
-      {groups.length === 0 && (
+      {(ledgerQuery.isPending || (ledgerQuery.isFetching && ledger.length === 0)) && (
+        <div className="card-elegant p-8 text-center text-sm text-muted-foreground" role="status">
+          Chargement de l’historique…
+        </div>
+      )}
+      {ledgerQuery.isError && ledger.length === 0 && (
+        <div className="card-elegant p-8 text-center text-sm text-destructive" role="alert">
+          Impossible de charger l’historique. Vérifiez la connexion puis rechargez la page.
+        </div>
+      )}
+      {!ledgerQuery.isPending && !ledgerQuery.isFetching && !ledgerQuery.isError && groups.length === 0 && (
         <div className="card-elegant p-10 text-center text-sm text-muted-foreground">
           <History className="mx-auto mb-2 h-6 w-6 opacity-40" />
           Aucun mouvement pour ces filtres.

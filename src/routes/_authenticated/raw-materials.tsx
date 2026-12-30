@@ -31,7 +31,8 @@ export const Route = createFileRoute("/_authenticated/raw-materials")({
 
 function RawMaterialsPage() {
   const { data: bakery } = useBakery();
-  const { data: materials = [] } = useRawMaterials();
+  const materialsQuery = useRawMaterials();
+  const materials = materialsQuery.data ?? [];
   const { data: allUnits = [] } = useAllRawMaterialUnits(bakery?.id);
   const [q, setQ] = useState("");
   const [showNew, setShowNew] = useState(false);
@@ -128,7 +129,21 @@ function RawMaterialsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {filtered.length === 0 && (
+              {(materialsQuery.isPending || (materialsQuery.isFetching && materials.length === 0)) && (
+                <tr>
+                  <td colSpan={7} className="px-4 py-8 text-center text-sm text-muted-foreground" role="status">
+                    Chargement des matières…
+                  </td>
+                </tr>
+              )}
+              {materialsQuery.isError && materials.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="px-4 py-8 text-center text-sm text-destructive" role="alert">
+                    Impossible de charger les matières. Vérifiez la connexion puis rechargez la page.
+                  </td>
+                </tr>
+              )}
+              {!materialsQuery.isPending && !materialsQuery.isFetching && !materialsQuery.isError && filtered.length === 0 && (
                 <tr>
                   <td colSpan={7} className="px-4">
                     <EmptyState icon={Package2} title="Aucune matière" description="Commencez par ajouter une matière première à votre inventaire." />
